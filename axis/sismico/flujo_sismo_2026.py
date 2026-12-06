@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from axis.data.source import DataSource
+from axis.sismico.sistema_clasificacion import verificar_r0
 from axis.core.exceptions import InvalidInput
 from axis.sismico.etapa2_edificio import coeficiente_reduccion_r
 from axis.sismico.etapa1_peligro_2026 import tabla_c_vs_t
@@ -42,16 +43,16 @@ def ejecutar_pasos_con_fuente(
     k = "x" if sentido == "X" else "y"
 
     res_per = source.get_periodo_fundamental(log=log)
-    periodo = (res_per["periodo_x"] if sentido == "X" else res_per["periodo_y"]) if res_per else 0.0
-    tbl_per = res_per.get("tabla_case_period") if res_per else None
-    tbl_modal = res_per.get("tabla_modal_periods") if res_per else None
+    periodo = (res_per["periodo_x"] if sentido == "X" else res_per["periodo_y"]) if res_per else None
+    tbl_per = res_per.get("tablas_case_period", {}).get(k, res_per.get("tabla_case_period")) if res_per else None
+    tbl_modal = res_per.get("tablas_modal_periods", {}).get(k, res_per.get("tabla_modal_periods")) if res_per else None
 
     res_masa = source.get_masa_participante(log=log)
     cumple_masa = (
         (res_masa["cumple_90_x"] if sentido == "X" else res_masa["cumple_90_y"])
         if res_masa else False
     )
-    tbl_masa = res_masa.get("tabla") if res_masa else None
+    tbl_masa = res_masa.get("tablas", {}).get(k, res_masa.get("tabla")) if res_masa else None
 
     df_peso = source.get_peso_edificio(log=log)
 
@@ -66,6 +67,7 @@ def ejecutar_pasos_con_fuente(
     datos_cort = cort.get(k) if cort else None
 
     cl = source.get_clasificacion_sistema(log=log)
+    verificacion = verificar_r0(cl, k, r0, material)
     dr = source.get_distorsion(r, material, factor_drift=factor_drift, log=log)
 
     return {
@@ -80,6 +82,7 @@ def ejecutar_pasos_con_fuente(
         "cort": cort,
         "datos_cort": datos_cort,
         "cl": cl,
+        "verificacion_sistema": verificacion,
         "dr": dr,
         "r": r,
         "k": k,
@@ -138,6 +141,9 @@ def ejecutar_analisis_sismico(
     datos = ejecutar_pasos_con_fuente(
         source, sentido, zona, categoria, perfil, r0, ia, ip, material, log=log
     )
+    verificacion = datos["verificacion_sistema"]
+    if verificacion["estado"] != "compatible":
+        advertencias.append("Sistema/R0 " + verificacion["estado"] + ": " + "; ".join(verificacion["motivos"]))
     return {
         **datos,
         "z": z,

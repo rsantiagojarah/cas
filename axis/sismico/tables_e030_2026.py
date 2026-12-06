@@ -121,7 +121,7 @@ TABLA_SISTEMA = [
 ]
 
 TABLA_CLASIFICACION = [
-    {"Sistema": "Portico", "% Cortante Muros": "< 20%", "% Cortante Porticos": ">= 80%"},
+    {"Sistema": "Portico", "% Cortante Muros": "<= 20%", "% Cortante Porticos": ">= 80%"},
     {"Sistema": "Dual", "% Cortante Muros": "> 20% y < 70%", "% Cortante Porticos": "Complementario"},
     {"Sistema": "Muros estructurales", "% Cortante Muros": ">= 70%", "% Cortante Porticos": "<= 30%"},
 ]

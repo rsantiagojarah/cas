@@ -19,14 +19,15 @@ from axis.sismico.etapa3_analisis import (
     story_forces_dinamico_etabs,
     verificar_cortante_minima_etabs,
 )
-from axis.sismico.etapa4_validacion import (
-    clasificar_sistema_estructural_etabs,
-    distorsion_admisible_etabs,
-)
+from axis.sismico.etapa4_validacion import distorsion_admisible_etabs
+from axis.sismico.sistema_estructural import clasificar_sistema_estructural_etabs
 
 
 class EtabsSource(DataSource):
     """Fuente de datos que lee desde ETABS (tablas Database Tables vía COM)."""
+
+    def __init__(self, materiales_muros=None):
+        self.materiales_muros = materiales_muros
 
     def get_periodo_fundamental(self, log: bool = True) -> Optional[dict[str, Any]]:
         return periodo_fundamental_etabs(log=log)
@@ -60,6 +61,7 @@ class EtabsSource(DataSource):
         return clasificar_sistema_estructural_etabs(
             cortante_basal_x=cortante_basal_x,
             cortante_basal_y=cortante_basal_y,
+            materiales_muros=self.materiales_muros,
             log=log,
         )
 

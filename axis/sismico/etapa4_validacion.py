@@ -12,157 +12,16 @@ import pandas as pd
 from axis.data.etabs_table_reader import get_table
 from axis.sismico.tables_e030 import obtener_distorsion_maxima, DISTORSION_MAXIMA
 
+from axis.sismico.sistema_estructural import clasificar_sistema_estructural_etabs
+from axis.sismico.sistema_clasificacion import clasificar_porcentaje as _clasificar_porcentaje
+
 NOMBRE_TABLA_STORY_DRIFTS = "Story Drifts"
-NOMBRE_TABLA_ELEMENT_FORCES = "Element Forces - Columns"
-ALTERNATE_TABLAS_ELEMENT_FORCES = ["Element Forces - Frames", "Frame Forces", "Section Cut Forces"]
-STORY_PISO_1 = "Story1"
-ESTACION_BASE = "0"
 
 
 def _normalizar_columnas(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     df.columns = [str(c).strip().lower() for c in df.columns]
     return df
-
-
-def _obtener_tabla_element_forces(log: bool = True) -> Optional[pd.DataFrame]:
-    """Obtiene tabla de fuerzas en elementos (columnas/frames) probando nombres alternativos."""
-    df = get_table(
-        NOMBRE_TABLA_ELEMENT_FORCES,
-        log=log,
-        alternate_names=ALTERNATE_TABLAS_ELEMENT_FORCES,
-    )
-    if df is None or df.empty:
-        return None
-    return _normalizar_columnas(df)
-
-
-def _columna_elemento(df: pd.DataFrame) -> str:
-    """Nombre de columna que identifica el elemento (Column, Frame, Element)."""
-    for c in ("column", "frame", "element", "name"):
-        if c in df.columns:
-            return c
-    return "column"
-
-
-def clasificar_sistema_estructural_etabs(
-    cortante_basal_x: Optional[float] = None,
-    cortante_basal_y: Optional[float] = None,
-    story_cortante: str = STORY_PISO_1,
-    log: bool = True,
-) -> Optional[dict[str, Any]]:
-    """
-    Paso 12 E.030: Tabla ETABS Story=Story1, OutputCase=SPX/SPY, Station=0.
-    Columnas: Story, Column, OutputCase, V3 (X) o V2 (Y). Suma V3 y V2; % de cortante basal paso 10.
-    Clasifica: Pórtico (<20% muros), Dual (20-70%), Muros estructurales (≥70%).
-    Si cortante_basal_x/y no se pasan, se obtienen de Story Forces SISMOX/SISMOY en Story1 (paso 10).
-    """
-    from axis.sismico.etapa3_analisis import cortante_basal_paso10_etabs
-    if cortante_basal_x is None or cortante_basal_y is None:
-        basal = cortante_basal_paso10_etabs(story_name=story_cortante, log=log)
-        if basal:
-            if cortante_basal_x is None:
-                cortante_basal_x = basal["cortante_basal_x"]
-            if cortante_basal_y is None:
-                cortante_basal_y = basal["cortante_basal_y"]
-        if cortante_basal_x is None:
-            cortante_basal_x = 0.0
-        if cortante_basal_y is None:
-            cortante_basal_y = 0.0
-    cortante_basal_x = float(cortante_basal_x)
-    cortante_basal_y = float(cortante_basal_y)
-    df = _obtener_tabla_element_forces(log=log)
-    if df is None or df.empty:
-        return None
-    col_elem = _columna_elemento(df)
-    for c in ("story", "outputcase", "v2", "v3"):
-        if c not in df.columns:
-            if log:
-                print(f"⚠ Tabla Element Forces sin columna '{c}'")
-            return None
-    station_col = "station" if "station" in df.columns else next(
-        (x for x in ["sta", "objsta", "elmsta"] if x in df.columns), "station"
-    )
-    if station_col not in df.columns:
-        if log:
-            print("⚠ Tabla sin columna Station/Sta. Se asume Station=0.")
-        mask_station = pd.Series(True, index=df.index)
-    else:
-        mask_station = df[station_col].astype(str) == ESTACION_BASE
-    df_x = df[
-        (df["story"].astype(str) == story_cortante)
-        & (df["outputcase"].astype(str).str.upper() == "SPX")
-        & mask_station
-    ].copy()
-    df_y = df[
-        (df["story"].astype(str) == story_cortante)
-        & (df["outputcase"].astype(str).str.upper() == "SPY")
-        & mask_station
-    ].copy()
-    sum_v3 = pd.to_numeric(df_x["v3"], errors="coerce").sum()
-    sum_v2 = pd.to_numeric(df_y["v2"], errors="coerce").sum()
-    abs_basal_x = abs(cortante_basal_x)
-    abs_basal_y = abs(cortante_basal_y)
-    abs_col_x = abs(sum_v3)
-    abs_col_y = abs(sum_v2)
-    pct_columnas_x = min(100.0, (abs_col_x / abs_basal_x * 100.0)) if abs_basal_x else 0.0
-    pct_columnas_y = min(100.0, (abs_col_y / abs_basal_y * 100.0)) if abs_basal_y else 0.0
-    pct_muros_x = 100.0 - pct_columnas_x
-    pct_muros_y = 100.0 - pct_columnas_y
-    cortante_muros_x = max(0.0, abs_basal_x - abs_col_x)
-    cortante_muros_y = max(0.0, abs_basal_y - abs_col_y)
-    sistema_x = _clasificar_porcentaje(pct_muros_x)
-    sistema_y = _clasificar_porcentaje(pct_muros_y)
-    tabla_x_out = df_x[["story", col_elem, "outputcase", "v3"]].copy()
-    tabla_x_out.columns = ["Story", "Column", "OutputCase", "V3"]
-    tabla_y_out = df_y[["story", col_elem, "outputcase", "v2"]].copy()
-    tabla_y_out.columns = ["Story", "Column", "OutputCase", "V2"]
-    tabla_clasif = _tabla_clasificacion_e030(pct_muros_x, pct_muros_y, sistema_x, sistema_y)
-    return {
-        "porcentaje_muros_x": pct_muros_x,
-        "porcentaje_muros_y": pct_muros_y,
-        "pct_porticos_x": pct_columnas_x,
-        "pct_porticos_y": pct_columnas_y,
-        "sistema_x": sistema_x,
-        "sistema_y": sistema_y,
-        "tabla_x": tabla_x_out,
-        "tabla_y": tabla_y_out,
-        "tabla_clasificacion": tabla_clasif,
-        "sum_v3": float(sum_v3),
-        "sum_v2": float(sum_v2),
-        "cortante_basal_x": abs_basal_x,
-        "cortante_basal_y": abs_basal_y,
-        "cortante_columnas_x": abs_col_x,
-        "cortante_columnas_y": abs_col_y,
-        "cortante_muros_x": cortante_muros_x,
-        "cortante_muros_y": cortante_muros_y,
-    }
-
-
-def _clasificar_porcentaje(pct_muros: float) -> str:
-    if pct_muros < 20:
-        return "portico"
-    if pct_muros < 70:
-        return "dual"
-    return "muros_estructurales"
-
-
-def _tabla_clasificacion_e030(
-    pct_muros_x: float,
-    pct_muros_y: float,
-    sistema_x: str,
-    sistema_y: str,
-) -> list[dict]:
-    """Tabla E.030: Sistema | % Cortante Muros | % Cortante Pórticos | Aplica X | Aplica Y."""
-    filas = [
-        {"Sistema": "Pórtico", "% Cortante Muros": "< 20%", "% Cortante Pórticos": "≥ 80%",
-         "Aplica X": sistema_x == "portico", "Aplica Y": sistema_y == "portico"},
-        {"Sistema": "Dual", "% Cortante Muros": "> 20% y < 70%", "% Cortante Pórticos": "Complementario",
-         "Aplica X": sistema_x == "dual", "Aplica Y": sistema_y == "dual"},
-        {"Sistema": "Muros estructurales", "% Cortante Muros": "≥ 70%", "% Cortante Pórticos": "≤ 30%",
-         "Aplica X": sistema_x == "muros_estructurales", "Aplica Y": sistema_y == "muros_estructurales"},
-    ]
-    return filas
 
 
 def distorsion_admisible_etabs(

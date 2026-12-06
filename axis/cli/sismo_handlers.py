@@ -102,7 +102,7 @@ def _construir_salida_pasos(result: dict, sentido: str, zona: int, perfil: str,
         paso1_zona, paso2_perfil_desc, paso3_perfil_stptl, paso4_categoria_c_spectrum,
         paso6_sistema, paso7_irregularidad, paso8_coeficiente_r, paso9_periodo,
         paso10_masa, paso11_peso, paso12_estatico, paso12_dinamico, paso13_espectro,
-        paso14_cortante_minima, paso15_hipotesis, paso16_distorsion,
+        paso14_cortante_minima, paso16_distorsion,
     )
     z, u = result["z"], result["u"]
     filas_ct, filas_espectro = result["filas_ct"], result["filas_espectro"]
@@ -133,19 +133,11 @@ def _construir_salida_pasos(result: dict, sentido: str, zona: int, perfil: str,
     p14 = paso14_cortante_minima(sentido, datos_cort, tbl_base)
     salidas.append(sep + p14)
     md_partes.append(_paso_a_markdown(p14))
-    cl, k = result["cl"], result["k"]
-    if cl:
-        p15 = paso15_hipotesis(
-            sentido,
-            cl["cortante_basal_x"] if k == "x" else cl["cortante_basal_y"],
-            cl["cortante_columnas_x"] if k == "x" else cl["cortante_columnas_y"],
-            cl["cortante_muros_x"] if k == "x" else cl["cortante_muros_y"],
-            cl["pct_porticos_x"] if k == "x" else cl["pct_porticos_y"],
-            cl["porcentaje_muros_x"] if k == "x" else cl["porcentaje_muros_y"],
-            cl["sistema_x"] if k == "x" else cl["sistema_y"],
-        )
-        salidas.append(sep + p15)
-        md_partes.append(_paso_a_markdown(p15))
+    cl = result["cl"]
+    from axis.sismico.sistema_salida import paso15_sistema
+    p15 = paso15_sistema(cl, sentido, result.get("verificacion_sistema"))
+    salidas.append(sep + p15)
+    md_partes.append(_paso_a_markdown(p15))
     dr = result["dr"]
     tbl_d = (dr["tabla_x"] if sentido == "X" else dr.get("tabla_y")) if dr else None
     tbl_v = (dr["tabla_verificacion_x"] if sentido == "X" else dr.get("tabla_verificacion_y")) if dr else None
