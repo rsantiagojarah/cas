@@ -1,11 +1,12 @@
 """Presentacion compartida de espectro, cortante minimo y reparto de fuerzas."""
+
 from __future__ import annotations
 
 from typing import Optional, Any
 import pandas as pd
 
-from axis.cli.tables import format_table
-from axis.cli.colors import heading, arrow, ok, fail, table_label, dim, bold
+from axis.presentation.tables import format_table
+from axis.presentation.colors import heading, arrow, ok, fail, table_label, dim, bold
 from axis.sismico.cortante_minima import DECIMALES_CORTANTE_TN
 from axis.sismico.tables_e030_2026 import TABLA_CLASIFICACION
 
@@ -70,7 +71,10 @@ def _ascii_plot_sa(filas_espectro: list[dict]) -> str:
 
 
 def paso13_espectro(
-    z: float, u: float, s_val: float, r: float,
+    z: float,
+    u: float,
+    s_val: float,
+    r: float,
     filas_espectro: list[dict],
 ) -> str:
     """Paso 13: Espectro Sa vs T mostrado como grafico CLI (no tabla)."""

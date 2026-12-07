@@ -1,3 +1,5 @@
+> Documento histórico de la fase inicial. Las reglas vigentes están en [AGENTS.md](../../AGENTS.md) y [docs/architecture.md](../../docs/architecture.md). Las restricciones de la fase inicial ya no describen el estado actual.
+
 # AXIS — Core Architecture Specification
 
 ## 🎯 Objetivo

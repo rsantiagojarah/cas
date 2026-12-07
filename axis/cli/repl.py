@@ -18,6 +18,7 @@ from axis.cli.handlers import get_base_path
 REPL_EXIT = frozenset({"exit", "quit", "q"})
 
 SLASH_COMMANDS = [
+    ("placas ", "/placas <etapa>", "CAD, fibras, diseño en lote y Word"),
     ("help", "/help", "Ayuda general o por comando"),
     ("new ", "/new <project>", "Crear y activar proyecto"),
     ("use ", "/use <project>", "Activar proyecto"),
@@ -25,6 +26,7 @@ SLASH_COMMANDS = [
     ("resume ", "/resume [project]", "Reanudar sesión o activar otra"),
     ("tree", "/tree", "Estructura del proyecto"),
     ("info", "/info", "Proyecto activo"),
+    ("modules", "/modules", "Inventario de funcionalidades"),
     ("add viga ", "/add viga <...>", "Añadir viga: nombre fc fy b h rec Mu [Vu]"),
     ("list vigas", "/list vigas", "Ver vigas del proyecto"),
     ("edit viga ", "/edit viga <i> <param> <valor>", "Editar viga por índice"),
@@ -39,16 +41,18 @@ SLASH_COMMANDS = [
     ("exit", "/exit", "Salir del REPL"),
 ]
 
-CURSOR_STYLE = Style.from_dict({
-    "": "#cccccc",
-    "completion-menu": "#cccccc bg:default",
-    "completion-menu.completion": "#cccccc bg:default",
-    "completion-menu.completion.current": "#ffffff bold noreverse bg:default",
-    "completion-menu.meta.completion": "#888888 bg:default",
-    "completion-menu.meta.completion.current": "#ffffff bold noreverse bg:default",
-    "scrollbar.background": "bg:default",
-    "scrollbar.button": "bg:default",
-})
+CURSOR_STYLE = Style.from_dict(
+    {
+        "": "#cccccc",
+        "completion-menu": "#cccccc bg:default",
+        "completion-menu.completion": "#cccccc bg:default",
+        "completion-menu.completion.current": "#ffffff bold noreverse bg:default",
+        "completion-menu.meta.completion": "#888888 bg:default",
+        "completion-menu.meta.completion.current": "#ffffff bold noreverse bg:default",
+        "scrollbar.background": "bg:default",
+        "scrollbar.button": "bg:default",
+    }
+)
 
 
 def _menu_bullet() -> str:
@@ -108,6 +112,7 @@ def get_slash_commands_text() -> str:
 
 def _create_content_no_cursor(original_create_content):
     """Wrapper que oculta cursor en menú de completado (solo resaltar letras)."""
+
     def wrapper(self, width: int, height: int) -> UIContent:
         content = original_create_content(self, width, height)
         if content.line_count:
@@ -119,6 +124,7 @@ def _create_content_no_cursor(original_create_content):
                 show_cursor=False,
             )
         return content
+
     return wrapper
 
 

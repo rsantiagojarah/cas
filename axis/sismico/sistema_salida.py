@@ -1,6 +1,7 @@
 """Salida auditable de la clasificacion y la compatibilidad de R0."""
-from axis.cli.colors import heading
-from axis.cli.tables import format_table
+
+from axis.presentation.colors import heading
+from axis.presentation.tables import format_table
 
 
 def paso15_sistema(clasificacion, sentido, verificacion=None):
@@ -9,10 +10,14 @@ def paso15_sistema(clasificacion, sentido, verificacion=None):
     salida = heading(f"15 - Revision del sistema estructural (sentido {sentido})\n")
     salida += f"Caso: {datos.get('caso', 'sin verificar')} | Piso: {datos.get('story', 'sin verificar')}\n"
     if "pct_columnas" in datos:
-        filas = [{"Elemento": nombre, "Cortante (tonf)": round(datos[clave], 4), "% del basal": pct}
-                 for nombre, clave, pct in (("Basal", "basal", "100"),
-                     ("Columnas", "columnas", f"{datos['pct_columnas']:.2f}"),
-                     ("Muros", "muros", f"{datos['pct_muros']:.2f}"))]
+        filas = [
+            {"Elemento": nombre, "Cortante (tonf)": round(datos[clave], 4), "% del basal": pct}
+            for nombre, clave, pct in (
+                ("Basal", "basal", "100"),
+                ("Columnas", "columnas", f"{datos['pct_columnas']:.2f}"),
+                ("Muros", "muros", f"{datos['pct_muros']:.2f}"),
+            )
+        ]
         salida += format_table(filas) + "\n"
         salida += f"Error de equilibrio: {datos['error_equilibrio']:.6g} tonf\n"
     salida += f"Estado: {datos.get('estado', 'pendiente')}\n"

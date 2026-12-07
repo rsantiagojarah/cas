@@ -1,1 +1,5 @@
-"""AXIS - Motor modular de diseño estructural."""
+"""AXIS - Monolito modular de diseño estructural."""
+
+from axis.bootstrap import install_operations
+
+install_operations()
