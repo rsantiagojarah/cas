@@ -8,6 +8,7 @@ from ezdxf.path import make_path
 def read_dxf(path, layers, tolerance):
     document = ezdxf.readfile(str(path))
     result = []
+    selected = {layer.casefold() for layer in layers}
 
     def visit(entity, inherited=None, prefix=""):
         layer = entity.dxf.layer
@@ -18,7 +19,7 @@ def read_dxf(path, layers, tolerance):
             for i, virtual in enumerate(entity.virtual_entities()):
                 visit(virtual, layer, handle + f"/{i}/")
             return
-        if layer not in layers:
+        if layer.casefold() not in selected:
             return
         if kind == "CIRCLE":
             center = tuple(entity.dxf.center)

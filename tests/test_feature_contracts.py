@@ -18,7 +18,7 @@ def test_original_commands_and_all_entry_points_remain_available():
     baseline = json.loads((Path(__file__).parent / "fixtures/cli_commands.json").read_text(encoding="utf-8"))
     original = {tuple(key) if isinstance(key, list) else key for key in baseline}
     handlers = build_commands()
-    assert set(handlers) == original | {"modules", "placas"}
+    assert set(handlers) == original | {"modules", "muros", "placas"}
     features, problems = discover_features()
     assert not problems
     for handler in handlers.values():

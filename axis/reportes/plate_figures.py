@@ -48,25 +48,10 @@ def figures(data, output):
         ax.margins(0.15)
         fig.tight_layout()
         geometry_path = output / f"section_{index}_geometry.png"
-        fig.savefig(geometry_path, dpi=160, bbox_inches="tight",pad_inches=0.1)
+        fig.savefig(geometry_path, dpi=160, bbox_inches="tight", pad_inches=0.1)
         plt.close(fig)
-        fig = plt.figure(figsize=(8, 4.3))
-        for subplot, kind in enumerate(("nominal", "ultimate"), 1):
-            ax = fig.add_subplot(1, 2, subplot, projection="3d")
-            curves = {}
-            for point in section[kind]:
-                curves.setdefault(point["angle"], []).append(point)
-            for curve in curves.values():
-                ax.plot([p["m3"] for p in curve], [p["m2"] for p in curve], [p["p"] for p in curve], color="#24678b", alpha=0.55, lw=0.6)
-            if cases:
-                forces = [c["force"] for c in cases]
-                ax.scatter([f["M3"] for f in forces], [f["M2"] for f in forces], [f["P"] for f in forces], c="#c23b22", s=12)
-            ax.set(xlabel="M3 [tf m]", ylabel="M2 [tf m]", zlabel="P [tf]", title="Nominal" if kind == "nominal" else "Diseño (phi)")
-            ax.tick_params(labelsize=8)
-        fig.suptitle(f"{name}: interacción y demandas firmadas")
-        fig.tight_layout()
-        diagram_path = output / f"section_{index}_interaction.png"
-        fig.savefig(diagram_path, dpi=160, bbox_inches="tight",pad_inches=0.15)
-        plt.close(fig)
-        paths[name] = (geometry_path, diagram_path)
+        from axis.reportes.plate_surface_plot import draw_surfaces
+
+        diagram_path, principal_path = draw_surfaces(name, section, cases, output, index)
+        paths[name] = (geometry_path, diagram_path, principal_path)
     return paths

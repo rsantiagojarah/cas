@@ -2,13 +2,15 @@
 
 from axis.core.exceptions import InvalidInput
 
-HELP = """Flujo de placas:
-  cas placas iniciar <config.json>          Crear plantilla, con ejes pendientes de confirmar
-  cas placas predimensionar <config.json>   Acero preliminar por núcleo, placa y piso
-  cas placas verificar <config.json>        Leer CAD, generar PMM/c, verificar todo el lote y emitir Word
-  cas placas reporte <results.json>         Regenerar Word desde resultados guardados, sin consultar modelos
-  cas placas ejemplo <carpeta_nueva>         Crear DXF, CSV y configuración sintéticos de demostración
+HELP = """Flujo de muros estructurales:
+  cas muros iniciar <config.json>          Asistente guiado en terminal; sin terminal crea una plantilla
+  cas muros editar <config.json>           Editar materiales, tipos, factores, asignaciones y ejes mediante preguntas
+  cas muros predimensionar <config.json>   Acero preliminar por núcleo, muro y piso
+  cas muros verificar <config.json>        Leer CAD, generar PMM/c, verificar todo el lote y emitir Word
+  cas muros reporte <results.json>         Regenerar Word desde resultados guardados, sin consultar modelos
+  cas muros ejemplo <carpeta_nueva>         Crear un DXF con dos tipos, CSV y configuración sintéticos
 
+iniciar/editar: --asistente fuerza las preguntas; iniciar --plantilla conserva la plantilla sin preguntas.
 Unidades y capas están documentadas en docs/flujo-placas.md. No ejecuta análisis ETABS ni edita CAD.
 """
 
@@ -16,18 +18,32 @@ Unidades y capas están documentadas en docs/flujo-placas.md. No ejecuta anális
 def handle_plates(arguments):
     if not arguments or arguments[0].lower() in ("help", "-h", "--help"):
         return HELP
-    if len(arguments) != 2:
+    if len(arguments) not in (2, 3):
         raise InvalidInput(HELP)
-    action, path = arguments
+    action, path = arguments[:2]
+    option = arguments[2] if len(arguments) == 3 else None
+    if option and (action not in ("iniciar", "editar") or option not in ("--asistente", "--plantilla")):
+        raise InvalidInput(HELP)
+    if action == "editar" and option == "--plantilla":
+        raise InvalidInput("editar requiere el asistente; --plantilla solo está disponible para iniciar.")
     try:
-        if action == "iniciar":
+        if action in ("iniciar", "editar"):
+            import sys
+
+            interactive = option == "--asistente" or (option != "--plantilla" and sys.stdin.isatty())
+            if interactive:
+                from axis.cli.wall_setup import run_setup
+
+                return run_setup(path, edit=action == "editar")
+            if action == "editar":
+                raise InvalidInput("Use una terminal interactiva o cas muros editar <config.json> --asistente.")
             from axis.data.plate_example import write_template
 
-            return f"Plantilla creada: {write_template(path)}\nComplete las correspondencias y confirme los ejes antes de calcular."
+            return f"Plantilla creada: {write_template(path)}\nPara completarla con preguntas: cas muros editar \"{path}\" --asistente"
         if action == "ejemplo":
             from axis.data.plate_example import create_example
 
-            return f"Ejemplo sintético creado: {create_example(path)}"
+            return f"Ejemplo sintético creado: {create_example(path, multiple_types=True)}"
         if action in ("verificar", "predimensionar"):
             from axis.application.plate_workflow import run_workflow
 

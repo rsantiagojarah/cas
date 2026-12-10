@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 HELP_MAP = {
-    "placas": "cas placas iniciar|predimensionar|verificar|reporte|ejemplo\n  Flujo CAD, fibras, verificaciones por pisos y Word.",
+    "muros": (
+        "cas muros iniciar|editar|predimensionar|verificar|reporte|ejemplo\n"
+        "  Flujo CAD, fibras, verificaciones por pisos y Word. Detalle: cas muros help."
+    ),
+    "placas": "Alias compatible de cas muros. Consulte cas muros help.",
     "new": "cas new <project>\n  Crear y activar un nuevo proyecto.",
     "use": "cas use <project>\n  Activar un proyecto existente.",
     "sessions": "cas sessions ls\n  Listar todos los proyectos (sesiones disponibles).",

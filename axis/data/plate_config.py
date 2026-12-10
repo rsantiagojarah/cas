@@ -18,6 +18,11 @@ def read_config(path):
         raise ValueError(f"Número JSON inválido: {value}")
 
     config = json.loads(path.read_text(encoding="utf-8-sig"), parse_constant=invalid_constant)
+    return validate_config(config), path.parent
+
+
+def validate_config(config):
+    """Valida el contrato compartido sin leer archivos ni completar datos ficticios."""
     if config.get("version") != 1 or not config.get("walls") or not isinstance(config.get("sections"), dict):
         raise ValueError("Configuración versión 1: se requieren walls y sections.")
     if not config.get("combinations") or not all(isinstance(v, str) and v.strip() for v in config["combinations"]):
@@ -35,11 +40,11 @@ def read_config(path):
         for floor in floors:
             if not floor.get("name") or floor.get("section") not in config["sections"]:
                 raise ValueError(f"Piso o sección sin correspondencia en {wall['pier']}.")
-    return config, path.parent
+    return config
 
 
-def check_axes(axes):
-    if axes.get("confirmed") is not True or not {"rotation_deg", "d2_m", "d3_m"}.issubset(axes):
+def check_axes(axes, *, require_confirmation=True):
+    if (require_confirmation and axes.get("confirmed") is not True) or not {"rotation_deg", "d2_m", "d3_m"}.issubset(axes):
         raise ValueError("Confirme los ejes y el origen ETABS respecto al centroide de la sección CAD.")
     values = {name: float(axes[name]) for name in ("rotation_deg", "d2_m", "d3_m")}
     if not all(math.isfinite(value) for value in values.values()):

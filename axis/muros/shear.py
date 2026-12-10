@@ -30,26 +30,18 @@ def _alpha_c(hm: float, lm: float) -> float:
     return 0.80 + (r - 1.5) * (0.53 - 0.80) / 0.5
 
 
-def _Vc(
-    geo: WallGeometry,
-    mat: WallMaterials,
-    Pu: float,
-    hm_for_alpha_c: Optional[float] = None,
-) -> float:
-    """Resistencia al corte del concreto Vc (Art. 11.10.5 / 11.10.6).
-
-    Si hm_for_alpha_c está dado (altura desde el nivel hasta el tope), se usa para αc
-    en lugar de geo.hm, de modo que TABLA 4 y TABLA 4A coincidan (E.060).
-    """
-    hm_alpha = hm_for_alpha_c if hm_for_alpha_c is not None else geo.hm
+def concrete_shear(geo, mat, Pu, height=None):
+    """Resultado y desarrollo de Vc en una única fuente para cálculo y reportes."""
+    hm_alpha = height if height is not None else geo.hm
     ac = _alpha_c(hm_alpha, geo.lm)
-    Vc = geo.Acw * ac * mat.sqrt_fc
+    initial = geo.Acw * ac * mat.sqrt_fc
+    factor = max(0.0, 1.0 - Pu / (35.0 * geo.Acw)) if Pu > 0 else 1.0
+    return dict(height_cm=hm_alpha, length_cm=geo.lm, ratio_h_l=hm_alpha / geo.lm, alpha_c=ac,
+                Vc_initial_kg=initial, tension_factor=factor, Vc_kg=initial * factor)
 
-    # Factor de reducción por tracción (11.10.6)
-    if Pu > 0:
-        factor = max(0.0, 1.0 - Pu / (35.0 * geo.Acw))
-        Vc *= factor
-    return Vc
+
+def _Vc(geo: WallGeometry, mat: WallMaterials, Pu: float, hm_for_alpha_c: Optional[float] = None) -> float:
+    return concrete_shear(geo, mat, Pu, hm_for_alpha_c)["Vc_kg"]
 
 
 def _Vs(geo: WallGeometry, mat: WallMaterials, reinf: Reinforcement) -> float:
@@ -115,7 +107,8 @@ def design_shear(
         Vu_cap = max(Vu, vu_cap_demand)
     else:
         Vu_cap = _capacity_shear(Vu, flex.Mn, Mua, R=R)
-    Vc = _Vc(geo, mat, loads.Pu, hm_for_alpha_c=hm_for_Vc)
+    concrete = concrete_shear(geo, mat, loads.Pu, hm_for_Vc)
+    Vc = concrete["Vc_kg"]
     Vs = _Vs(geo, mat, reinf)
     Vn = Vc + Vs
     phi_Vn = C.PHI_SHEAR * Vn
@@ -158,5 +151,7 @@ def design_shear(
         phi_Vn=phi_Vn,
         ok=ok,
         vn_limit_ok=vn_ok,
+        details={**concrete, "Vn_kg": Vn, "Vn_max_kg": vn_max, "phi": C.PHI_SHEAR,
+                 "Vu_analysis_kg": Vu, "Vu_capacity_kg": Vu_cap, "fc_kg_cm2": mat.fc, "fyt_kg_cm2": mat.fyt},
     )
     return result, reinf

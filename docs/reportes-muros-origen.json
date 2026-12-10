@@ -1,0 +1,15 @@
+{
+  "commit": "1a4c296",
+  "path": "axis/cli/handlers_muros.py",
+  "source_sha256": "40aa75e6cdc95d5acfc49ab4c9689c3a5e08bbe65cb39779011e785d53fe77e3",
+  "recovered": [
+    "_MUROS_REPORT_HEADER_MAP",
+    "Títulos y columnas de _format_multi_output"
+  ],
+  "generators": [
+    "axis/reportes/wall_docx.py",
+    "axis/reportes/docx_sismo.py",
+    "axis/presentation/table_format.py"
+  ],
+  "note": "Solo presentación. Capacidades y dictámenes proceden de results.json; no se recuperan recálculos del formateador anterior."
+}

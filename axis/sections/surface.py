@@ -3,46 +3,17 @@
 import math
 import numpy as np
 from scipy.optimize import brentq
-from axis.interaction import InteractionSurface
+from axis.sections.axial import axial_state
 
 
-def axial_state(engine, axial, angle, ultimate=False):
-    lower, upper = (-engine.axial_cap, 0.90 * engine.pt) if ultimate else (-engine.p0, engine.pt)
-    tolerance = 1e-9 * max(engine.p0, engine.pt)
-    if not math.isfinite(axial) or axial < lower - tolerance or axial > upper + tolerance:
-        raise ValueError("Axial fuera del dominio de capacidad; no se recorta al diagrama.")
-    if abs(axial - upper) <= tolerance or (not ultimate and abs(axial - lower) <= tolerance):
-        compression = axial < 0
-        return {
-            "vector": engine.uniform(compression, ultimate),
-            "c_cm": None,
-            "normal_angle_deg": math.degrees(angle) % 360,
-            "phi": 0.70 if compression else 0.90,
-        }
-    depth = max(1, float(np.ptp(engine.vertices @ np.array([math.cos(angle), math.sin(angle)]))))
+def generate_surface(engine, angles=24, stations=31, ultimate=False, **options):
+    """API compatible: devuelve una malla refinada o rechaza una precisión no alcanzada."""
+    from axis.sections.refinement import refine_surface
 
-    def residual(log_c):
-        return engine.state(math.exp(log_c), angle, ultimate)["vector"][0] - axial
-
-    c = math.exp(brentq(residual, math.log(depth * 1e-8), math.log(depth * 1e5), xtol=1e-11))
-    return engine.state(c, angle, ultimate)
-
-
-def generate_surface(engine, angles=24, stations=31, ultimate=False):
-    if not isinstance(angles, int) or angles < 12 or angles > 360 or not isinstance(stations, int) or not 15 <= stations <= 401:
-        raise ValueError("Use 12..360 ángulos y 15..401 estaciones axiales.")
-    lower, upper = (-engine.axial_cap, 0.90 * engine.pt) if ultimate else (-engine.p0, engine.pt)
-    axial_values = sorted(set([*np.linspace(lower, upper, stations), 0.0]))
-    points = []
-    for angle in np.linspace(0, 2 * math.pi, angles, endpoint=False):
-        for axial in axial_values:
-            state = axial_state(engine, axial, angle, ultimate)
-            p, m2, m3 = state["vector"]
-            points.append(
-                {"angle": math.degrees(angle), "p": float(p), "m2": float(m2), "m3": float(m3), "c_cm": state["c_cm"], "phi": state["phi"]}
-            )
-    InteractionSurface(points)  # Also validates closure and compatible axial stations.
-    return points
+    result = refine_surface(engine, angles, stations, ultimate, **options)
+    if not result["convergence"]["converged"]:
+        raise ValueError("La superficie no alcanzó la tolerancia: " + result["convergence"]["reason"])
+    return result["points"]
 
 
 def moment_capacity(engine, axial, m2, m3, ultimate=False, angle_samples=24):

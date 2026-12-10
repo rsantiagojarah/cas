@@ -57,12 +57,30 @@ def clipped_triangle(triangle, normal, level):
 
 
 def concrete_integrals(triangles, areas, centroids, normal, level):
+    """Integración vectorizada exacta: una esquina comprimida, o el complemento de una libre."""
     distances = triangles @ normal - level
-    full = distances.min(axis=1) >= 0
-    partial = (distances.max(axis=1) > 0) & ~full
+    inside = distances >= 0
+    counts = inside.sum(axis=1)
+    full = counts == 3
     total = np.array([areas[full].sum(), *(centroids[full] * areas[full, None]).sum(axis=0)])
-    for triangle in triangles[partial]:
-        total += clipped_triangle(triangle, normal, level)
+    for count in (1, 2):
+        mask = counts == count
+        if not np.any(mask):
+            continue
+        vertices, signed = triangles[mask], distances[mask]
+        corner = np.argmax(inside[mask] if count == 1 else ~inside[mask], axis=1)
+        row = np.arange(len(vertices))
+        a, b, c = (vertices[row, (corner + offset) % 3] for offset in (0, 1, 2))
+        da, db, dc = (signed[row, (corner + offset) % 3] for offset in (0, 1, 2))
+        first = da / (da - db)
+        second = da / (da - dc)
+        cut_area = areas[mask] * first * second
+        cut_center = (3 * a + (b - a) * first[:, None] + (c - a) * second[:, None]) / 3
+        integral = np.array([cut_area.sum(), *(cut_area[:, None] * cut_center).sum(axis=0)])
+        if count == 1:
+            total += integral
+        else:
+            total += np.array([areas[mask].sum(), *(areas[mask, None] * centroids[mask]).sum(axis=0)]) - integral
     return total
 
 

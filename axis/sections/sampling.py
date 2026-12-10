@@ -1,0 +1,53 @@
+"""Muestreo reutilizable de estados exactos, con caché durante el refinamiento."""
+
+import math
+from bisect import bisect_left
+import numpy as np
+from axis.sections.axial import axial_state
+
+
+class SurfaceSampler:
+    def __init__(self, engine, ultimate):
+        self.engine, self.ultimate = engine, ultimate
+        self.cache = {}
+        self.curves, self.axial_seed = {}, {}
+        self.bounds = (-engine.axial_cap, 0.90 * engine.pt) if ultimate else (-engine.p0, engine.pt)
+
+    def point(self, angle, axial):
+        angle = angle % (2 * math.pi)
+        key = (round(angle, 12), round(axial, 11))
+        if key not in self.cache:
+            curve = self.curves.setdefault(key[0], [])
+            position = bisect_left([p for p, _ in curve], axial)
+            guess = self.axial_seed.get(key[1])
+            if 0 < position < len(curve):
+                first, second = curve[position - 1], curve[position]
+                fraction = (axial - first[0]) / (second[0] - first[0])
+                guess = math.exp((1 - fraction) * math.log(first[1]) + fraction * math.log(second[1]))
+            elif guess is None and curve:
+                guess = curve[min(position, len(curve) - 1)][1]
+            state = axial_state(self.engine, axial, angle, self.ultimate, c_guess=guess)
+            p, m2, m3 = state["vector"]
+            if abs(p - axial) > 1e-8 * max(1, self.engine.p0, self.engine.pt):
+                raise ValueError("El solver axial no conserva el equilibrio requerido.")
+            self.cache[key] = {
+                "angle": math.degrees(angle),
+                "p": float(axial),
+                "m2": float(m2),
+                "m3": float(m3),
+                "c_cm": state["c_cm"],
+                "phi": state["phi"],
+            }
+            if state["c_cm"] is not None:
+                curve.insert(position, (float(axial), state["c_cm"]))
+                self.axial_seed[key[1]] = state["c_cm"]
+        return self.cache[key]
+
+    def moment(self, angle, axial):
+        point = self.point(angle, axial)
+        return np.array([point["m2"], point["m3"]])
+
+    def grid(self, angles, axials):
+        points = [self.point(angle, axial) for angle in angles for axial in axials]
+        vectors = np.array([[p["p"], p["m2"], p["m3"]] for p in points]).reshape(len(angles), len(axials), 3)
+        return points, vectors

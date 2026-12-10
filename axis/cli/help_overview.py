@@ -4,7 +4,7 @@ from __future__ import annotations
 
 HELP_LINES = [
     "CAS - Motor de diseño estructural",
-    "  placas                    Flujo CAD → fibras → diseño por pisos → Word (placas help)",
+    "  muros                     Asistente iniciar/editar, CAD, fibras y Word (muros help)",
     "",
     "Uso: cas <comando> [args]",
     "     cas                    Entrar en modo interactivo (REPL)",

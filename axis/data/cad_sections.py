@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
+from axis.data.cad_layers import validate_layers
 from axis.sections.models import Section, Bar
 from axis.sections.geometry import properties
 
@@ -18,9 +19,7 @@ def import_section(name, definition, base):
     if cad.get("units") not in SCALES:
         raise ValueError("Indique unidades CAD mm, cm o m; no se infieren de las cotas.")
     scale = SCALES[cad["units"]]
-    layers = cad.get("layers", {})
-    if not {"concrete", "bars"}.issubset(layers) or len(set(layers.values())) != len(layers):
-        raise ValueError("Declare capas distintas concrete, bars y opcionalmente holes/web_bars.")
+    layers = validate_layers(cad.get("layers", {}))
     tolerance_cm = float(cad.get("curve_tolerance_cm", 0.02))
     if not 0 < tolerance_cm <= 0.1:
         raise ValueError("La tolerancia de curvas debe ser >0 y <=0.1 cm.")
@@ -36,7 +35,7 @@ def import_section(name, definition, base):
         raise ValueError("La sección debe provenir de DXF o de un DWG abierto.")
     if not entities or max(e["z"] for e in entities) - min(e["z"] for e in entities) > tolerance_cm / scale:
         raise ValueError("Entidades ausentes o detalles de elevaciones distintas en las mismas capas.")
-    by_role = {role: [e for e in entities if e["layer"] == layer] for role, layer in layers.items()}
+    by_role = {role: [e for e in entities if e["layer"].casefold() == layer.casefold()] for role, layer in layers.items()}
     outers = []
     for role in ("concrete", "holes"):
         for entity in by_role.get(role, []):

@@ -7,7 +7,7 @@ from axis.core.exceptions import InvalidInput
 DESIGN_COMBINATIONS = ("1.4CM+1.7CV", "1.25(CM+CV)+SX", "1.25(CM+CV)+SY", "0.9CM+SX", "0.9CM+SY")
 
 
-def coverage_issues(records, combinations=DESIGN_COMBINATIONS):
+def coverage_issues(records, combinations=DESIGN_COMBINATIONS, locations=("Top", "Bottom")):
     issues = []
     for story in {str(r["Story"]) for r in records}:
         available = {
@@ -16,7 +16,7 @@ def coverage_issues(records, combinations=DESIGN_COMBINATIONS):
             if str(r["Story"]) == story
         }
         required = [str(case).replace(" ", "").upper() for case in combinations]
-        missing = [(case, end) for case in required for end in ("Top", "Bottom") if (case, end) not in available]
+        missing = [(case, end) for case in required for end in locations if (case, end) not in available]
         if missing:
             issues.append(f"Cobertura incompleta de {story}: faltan {len(missing)} combinaciones/extremos configurados.")
     return issues

@@ -90,6 +90,7 @@ class ShearResult:
     phi_Vn: float  # kg
     ok: bool
     vn_limit_ok: bool
+    details: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -106,6 +107,7 @@ class JointResult:
     ok: bool
     Av: float = 0.0
     mu: float = 1.0
+    details: dict = field(default_factory=dict)
 
 
 @dataclass

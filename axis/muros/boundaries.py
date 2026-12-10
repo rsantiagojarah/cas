@@ -20,6 +20,14 @@ from axis.muros.models import (
 from axis.muros.flexure import _c_approx
 
 
+def stress_boundary_required(compression, limit_on, limit_off, previous=False):
+    if compression > limit_on:
+        return True
+    if compression < limit_off:
+        return False
+    return previous
+
+
 def boundary_deformation(
     geo: WallGeometry,
     mat: WallMaterials,
@@ -102,12 +110,7 @@ def boundary_stress(
     limit_on = C.STRESS_ON * mat.fc
     limit_off = C.STRESS_OFF * mat.fc
 
-    if sigma_max > limit_on:
-        requires = True
-    elif sigma_max < limit_off:
-        requires = False
-    else:
-        requires = False
+    requires = stress_boundary_required(sigma_max, limit_on, limit_off)
 
     largo_borde = None
     if requires:

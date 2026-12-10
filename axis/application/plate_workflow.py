@@ -17,7 +17,15 @@ def run_workflow(config_path, stage="verify", force_reader=read_forces, section_
     config, base = read_config(config_path)
     if stage not in ("verify", "predimension"):
         raise ValueError("Etapa desconocida.")
-    frame, source = force_reader(config["source"], base)
+    request = dict(config["source"])
+    if request.get("kind") == "etabs":
+        request["combinations"] = list(config["combinations"])
+        request["reference_piers"] = [
+            wall["pier"]
+            for wall in config["walls"]
+            if any(floor.get("axes", wall.get("axes", {})).get("mode") in ("section_designer", "global_cad") for floor in wall["stories"])
+        ]
+    frame, source = force_reader(request, base)
     result = {
         "schema_version": 1,
         "title": config.get("title", "Diseño de placas"),

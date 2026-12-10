@@ -18,7 +18,7 @@ from axis.cli.handlers import get_base_path
 REPL_EXIT = frozenset({"exit", "quit", "q"})
 
 SLASH_COMMANDS = [
-    ("placas ", "/placas <etapa>", "CAD, fibras, diseño en lote y Word"),
+    ("muros ", "/muros <etapa>", "CAD, fibras, diseño en lote y Word"),
     ("help", "/help", "Ayuda general o por comando"),
     ("new ", "/new <project>", "Crear y activar proyecto"),
     ("use ", "/use <project>", "Activar proyecto"),

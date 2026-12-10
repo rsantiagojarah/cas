@@ -17,6 +17,7 @@ from axis.muros.models import (
     StoryDesignResult,
     MultiStoryResult,
 )
+from axis.muros.boundaries import stress_boundary_required
 
 
 def _boundary_deformation_global(
@@ -98,12 +99,7 @@ def _boundary_stress_global(
         s_flex = abs(story.Mu) * y / Ig if Ig > 0 else 0.0
         sigma_max = max(0.0, s_axial + s_flex, s_axial - s_flex)
 
-        if sigma_max > limit_on:
-            state_on = True
-        elif sigma_max < limit_off:
-            state_on = False
-        else:
-            state_on = prev_state
+        state_on = stress_boundary_required(sigma_max, limit_on, limit_off, prev_state)
 
         stress_report.append(
             {

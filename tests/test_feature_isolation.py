@@ -44,6 +44,8 @@ def test_startup_and_help_do_not_load_optional_libraries(tmp_path):
         import sys
         from axis.cli.cli import parse_and_execute
         assert 'CAS' in parse_and_execute(['cas', 'help'])
+        assert 'cas muros' in parse_and_execute(['cas', 'help', 'muros'])
+        assert 'cas muros' in parse_and_execute(['cas', 'muros', 'help'])
         assert 'muros' in parse_and_execute(['cas', 'modules'])
         assert not any(n.startswith(('axis.operations.', 'axis.data.', 'axis.muros.', 'axis.columnas.')) for n in sys.modules)
         assert not {'pandas', 'numpy', 'matplotlib', 'fpdf', 'docx', 'comtypes', 'pythoncom'} & sys.modules.keys()

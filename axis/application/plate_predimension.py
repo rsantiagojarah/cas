@@ -5,6 +5,7 @@ from axis.core.exceptions import InvalidInput
 from axis.engine.engine import run
 from axis.data.wall_forces import normalize_pier_forces
 from axis.application.plate_inputs import physical_stories, settings_for, transform_force
+from axis.application.plate_axes import resolve_axes
 
 
 def predimension_plates(config, forces, metadata):
@@ -15,10 +16,17 @@ def predimension_plates(config, forces, metadata):
             frame = normalize_pier_forces(forces, wall["pier"], config["combinations"])
             for floor in floors:
                 axes = floor.get("axes", wall.get("axes", {}))
-                records = [transform_force(row, axes) for row in frame[frame["Story"].astype(str) == floor["name"]].to_dict("records")]
+                records = []
+                for row in frame[frame["Story"].astype(str) == floor["name"]].to_dict("records"):
+                    reference = (
+                        resolve_axes(axes, config, wall, floor, row, None, metadata, preliminary=True)
+                        if axes.get("mode") == "section_designer"
+                        else axes
+                    )
+                    records.append(transform_force(row, reference))
                 if not records:
                     raise ValueError(f"Sin demandas para {floor['name']}")
-                settings = settings_for(config, wall, floor, floors)
+                settings = settings_for(config, wall, floor, floors, metadata)
                 for web in settings.get("webs", []):
                     axis = int(web["axis"])
                     key = "M3" if axis == 2 else "M2"

@@ -85,17 +85,34 @@ def test_axes_rotate_moments_and_shear_and_translate_all_three_moments():
 
 
 def test_etabs_adapter_uses_current_units_and_read_only_calls(monkeypatch, tmp_path):
-    from axis.data import etabs_connection, etabs_table_reader
+    from axis.data import etabs_connection, plate_capture
 
-    sap = SimpleNamespace(GetModelIsLocked=lambda: True, GetPresentUnits=lambda: 6, GetModelFilename=lambda: "fake.edb")
-    monkeypatch.setattr(etabs_connection, "conectar_con_etabs", lambda: (sap, None, None))
+    sap = SimpleNamespace(
+        GetModelIsLocked=lambda: True,
+        GetPresentUnits=lambda: 6,
+        GetModelFilename=lambda: "fake.edb",
+        Story=SimpleNamespace(GetStories=lambda: [1, ["Roof"], [6], [3], [False], [None], [False], [0], 0]),
+    )
+    connections = []
+
+    def connect(*, preserve_units=False):
+        connections.append(preserve_units)
+        return sap, None, None
+
+    monkeypatch.setattr(etabs_connection, "conectar_con_etabs", connect)
     forces = pd.DataFrame([dict(P=-98.0665, V2=9.80665, V3=0, T=0, M2=0, M3=9.80665)])
-    stories = pd.DataFrame([dict(Story="Roof", Height=3, Elevation=6)])
-    monkeypatch.setattr(etabs_table_reader, "get_table", lambda name, **kwargs: forces if name == "Pier Forces" else stories)
+
+    def table(name, **kwargs):
+        assert kwargs["preserve_units"] is True
+        assert name == "Pier Forces"
+        return forces
+
+    monkeypatch.setattr(plate_capture, "get_table", table)
     frame, meta = read_forces({"kind": "etabs"}, tmp_path)
     assert frame.iloc[0]["P"] == pytest.approx(-10)
     assert meta["stories"]["Roof"] == dict(height_cm=300, elevation_cm=600)
     assert meta["csi_units"] == 6
+    assert connections == [True]
 
 
 def test_physical_story_order_never_comes_from_digits_in_labels():

@@ -12,9 +12,10 @@ def read_dwg(path, layers, tolerance):
     if len(matches) != 1:
         raise ValueError("El DWG indicado debe estar abierto en AutoCAD; alternativamente exporte DXF.")
     result = []
+    selected = {layer.casefold() for layer in layers}
     for entity in matches[0].ModelSpace:
         layer, kind = str(entity.Layer), str(entity.ObjectName)
-        if layer not in layers:
+        if layer.casefold() not in selected:
             continue
         normal = tuple(entity.Normal) if hasattr(entity, "Normal") else (0, 0, 1)
         if any(abs(a - b) > 1e-9 for a, b in zip(normal, (0, 0, 1))):

@@ -13,10 +13,17 @@ def verify_joint(geo, mat, loads, Vu_demand, Av, mu=1.0, Nu_kg=None):
         raise InvalidInput("Nu de contacto debe ser una compresión no negativa.")
     compression = Nu_kg if Nu_kg is not None else max(0.0, -loads.Pu)
     # El acero primero debe resistir la tracción neta que abre la junta.
-    available_steel = max(0.0, Av * mat.fy - max(loads.Pu, 0.0))
-    vn = min(mu * (compression + available_steel), C.JOINT_COEF_1 * mat.fc * geo.Acw, C.JOINT_COEF_2 * geo.Acw)
+    tension = max(loads.Pu, 0.0)
+    available_steel = max(0.0, Av * mat.fy - tension / C.PHI_JOINT_FRICTION)
+    friction = mu * (compression + available_steel)
+    limit_fc, limit_area = C.JOINT_COEF_1 * mat.fc * geo.Acw, C.JOINT_COEF_2 * geo.Acw
+    vn = min(friction, limit_fc, limit_area)
     capacity = C.PHI_JOINT_FRICTION * vn
-    return JointResult(vn, capacity, capacity >= abs(Vu_demand) * (1 - 1e-9), Av, mu)
+    tension_ok = C.PHI_JOINT_FRICTION * Av * mat.fy >= tension * (1 - 1e-9)
+    details = dict(compression_contact_kg=compression, tension_kg=tension, available_steel_force_kg=available_steel,
+                   friction_kg=friction, limit_fc_kg=limit_fc, limit_area_kg=limit_area, phi=C.PHI_JOINT_FRICTION,
+                   Vu_kg=abs(Vu_demand), tension_ok=tension_ok)
+    return JointResult(vn, capacity, tension_ok and capacity >= abs(Vu_demand) * (1 - 1e-9), Av, mu, details)
 
 
 def design_joint(geo, mat, loads, demand, reinf, Av=None, mu=1.0, Nu_kg=None):
@@ -25,7 +32,8 @@ def design_joint(geo, mat, loads, demand, reinf, Av=None, mu=1.0, Nu_kg=None):
     result = verify_joint(geo, mat, loads, demand, area, mu, Nu_kg)
     if not result.ok and not provided:
         compression = Nu_kg if Nu_kg is not None else max(0.0, -loads.Pu)
-        required = (abs(demand) / (C.PHI_JOINT_FRICTION * mu) - compression + max(loads.Pu, 0)) / mat.fy
+        tension = max(loads.Pu, 0) / C.PHI_JOINT_FRICTION
+        required = (abs(demand) / (C.PHI_JOINT_FRICTION * mu) - compression + tension) / mat.fy
         area = max(area, required)
         result = verify_joint(geo, mat, loads, demand, area, mu, Nu_kg)
         reinf.rho_v = max(reinf.rho_v, area / geo.Acw)

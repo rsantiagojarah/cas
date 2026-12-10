@@ -19,9 +19,15 @@ def validate_inputs(geo, mat, loads):
             raise InvalidInput(f"{key} debe ser finito y no negativo.")
 
 
-def verify_thickness(geo):
+def thickness_limits(geo):
     absolute = C.MIN_T_BASEMENT if geo.is_basement else C.MIN_T_GENERAL
     minimum = max(absolute, geo.hm / C.THICKNESS_RATIO)
+    return dict(absolute_cm=absolute, height_over_25_cm=geo.hm / C.THICKNESS_RATIO, minimum_cm=minimum)
+
+
+def verify_thickness(geo):
+    limits = thickness_limits(geo)
+    absolute, minimum = limits["absolute_cm"], limits["minimum_cm"]
     ok = geo.t >= minimum
     return (
         ok,

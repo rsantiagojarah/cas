@@ -12,6 +12,9 @@ mantienen piso, combinación, extremo, tipo de paso y número de paso.
 - Las cuantías adoptadas se actualizan en el cálculo, antes de guardar o imprimir.
 - Un Av de junta explícito se respeta, incluido cero. El acero adicional diseñado
   automáticamente se incorpora a la cuantía adoptada cuando Av no fue proporcionado.
+- La junta reserva resistencia de diseño para la tracción neta antes de calcular la
+  resistencia restante al corte. Se usa conservadoramente el mismo phi de junta para
+  esa reserva; una armadura insuficiente para tracción falla incluso con cortante cero.
 - La compresión auxiliar utiliza phi=0.70, la altura del piso y el mismo cálculo en
   consola y almacenamiento. Su verificación centrada no sustituye la interacción PMM.
 - El motor rectangular no estima capacidad flexional ni c a partir de una cuantía
@@ -93,5 +96,5 @@ una demanda de diseño con la correlación y combinaciones de signos apropiadas.
   y un flujo completo con CSV, PNG, Markdown y Word en un directorio temporal.
 
 Referencia de criterios: [E.060, publicación SENCICO](https://educa.costosperu.com/wp-content/uploads/2024/08/Norma-E.060-Concreto-armado.pdf).
-El flujo de geometría general, CAD y fibras está disponible mediante `cas placas`;
+El flujo de geometría general, CAD y fibras está disponible mediante `cas muros` (`cas placas` sigue siendo un alias);
 véase [flujo-placas.md](flujo-placas.md). Los comandos históricos conservan este contrato.

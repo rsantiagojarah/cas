@@ -87,7 +87,8 @@ La implementación se reorganiza por responsabilidades conservando comandos y re
 Los cálculos independientes de ETABS, las demandas originales y los estados de cada
 control permiten comparar antes/después de cada migración.
 
-El flujo CAD, fibras, procesamiento masivo y Word se incorpora como funcionalidad
-opcional `placas`; véase [flujo-placas.md](flujo-placas.md). `sections` contiene cálculo
+El flujo CAD, fibras, procesamiento masivo y Word se ejecuta con `cas muros`.
+El descriptor opcional conserva el identificador interno `placas` y el alias `cas placas`
+para compatibilidad; véase [flujo-placas.md](flujo-placas.md). `sections` contiene cálculo
 puro, `data/cad_*` y `plate_forces` son adaptadores, `application/plate_*` coordina,
 `muros/plate_*` verifica y `reportes/plate_*` presenta resultados persistidos.

@@ -43,8 +43,9 @@ def test_complete_workflow_saves_the_checked_result_and_word_without_changing_so
         assert (folder / filename).stat().st_size > 100
     report = Document(folder / "reporte_placas.docx")
     text = "\n".join(p.text for p in report.paragraphs)
-    assert "Story 1" in text and "Azotea" in text and "c demanda" in text
-    assert len(report.inline_shapes) == 2
+    assert "Story 1" in text and "Azotea" in text and "TABLA 9:" in text
+    assert "Datos de la corrida" not in text and "ANEXO:" not in text
+    assert len(report.inline_shapes) == 1
     assert before == {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in base.iterdir() if p.is_file()}
 
     def forbidden(*args, **kwargs):

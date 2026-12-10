@@ -2,6 +2,7 @@
 
 from datetime import datetime, timezone
 import hashlib
+import json
 import math
 from pathlib import Path
 import pandas as pd
@@ -49,11 +50,18 @@ def read_forces(source, base):
         frame = pd.read_csv(path, keep_default_na=False)
         force, length = source.get("force_unit"), source.get("length_unit")
         meta.update(path=str(path), file_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        if source.get("references_path"):
+            reference_path = (Path(base) / source["references_path"]).resolve()
+            meta["references"] = json.loads(reference_path.read_text(encoding="utf-8-sig"))
+            meta["references_path"] = str(reference_path)
+            meta["references_sha256"] = hashlib.sha256(reference_path.read_bytes()).hexdigest()
     elif source.get("kind") == "etabs":
         from axis.data.etabs_connection import conectar_con_etabs
-        from axis.data.etabs_table_reader import get_table, clear_table_cache
+        from axis.data.etabs_table_reader import clear_table_cache
+        from axis.data.plate_capture import capture_pier_table
+        from axis.data.plate_stories import read_story_metadata
 
-        connection = conectar_con_etabs()
+        connection = conectar_con_etabs(preserve_units=True)
         if connection is None:
             raise ValueError("ETABS no disponible; abra un modelo analizado o use un CSV exportado.")
         sap = connection[0]
@@ -64,18 +72,23 @@ def read_forces(source, base):
             raise ValueError(f"Unidades CSI no reconocidas: {unit}")
         force, length = CSI_UNITS[unit]
         clear_table_cache()
-        frame = get_table("Pier Forces", log=False, use_cache=False)
-        stories = get_table("Story Definitions", log=False, use_cache=False)
-        if frame is None or stories is None:
-            raise ValueError("Faltan Pier Forces o Story Definitions; no se ejecuta análisis automáticamente.")
-        meta["stories"] = {}
-        normalized = {str(c).replace(" ", "").lower(): c for c in stories.columns}
-        for _, row in stories.iterrows():
-            name = str(row[normalized["story"]])
-            meta["stories"][name] = {
-                "height_cm": float(row[normalized["height"]]) * LENGTH_M[length] * 100,
-                "elevation_cm": float(row[normalized["elevation"]]) * LENGTH_M[length] * 100,
-            }
+        frame, meta["display_selection"] = capture_pier_table(sap, source.get("combinations"))
+        if frame is None:
+            raise ValueError("Falta Pier Forces; no se ejecuta análisis automáticamente.")
+        meta["stories"] = read_story_metadata(sap, LENGTH_M[length])
+        if source.get("reference_piers"):
+            from axis.data.plate_references import read_reference_snapshot
+
+            meta["references"] = read_reference_snapshot(sap, source["reference_piers"], LENGTH_M[length])
+        if source.get("joint_contact_cases"):
+            contacts, selection = capture_pier_table(sap, [], cases=source["joint_contact_cases"])
+            if contacts is not None:
+                normalized = convert_forces(contacts, force, length)
+                aliases = {"outputcase": "Output Case", "pierlabel": "Pier", "storylabel": "Story"}
+                normalized = normalized.rename(columns={c: aliases.get(str(c).replace(" ", "").lower(), c) for c in normalized})
+                meta["contact_records"] = normalized.to_dict("records")
+            meta["contact_display_selection"] = selection
+            meta["contact_cases"] = list(source["joint_contact_cases"])
         meta.update(csi_units=unit, model=sap.GetModelFilename())
         if int(sap.GetPresentUnits()) != unit or not sap.GetModelIsLocked():
             raise ValueError("El estado o las unidades del modelo cambiaron durante la captura.")

@@ -42,13 +42,40 @@ def write_csv(path, rows):
 
 
 def export_tables(path, data):
-    rows, checks, neutral = [], [], []
+    from axis.data.plate_detail_export import detail_records
+
+    rows, checks, neutral, additional, subcombinations = [], [], [], [], []
     for wall in data.get("walls", []):
         for floor in wall["stories"]:
             for index, case in enumerate(floor.get("cases", []), 1):
                 identity = {"Pier": wall["pier"], "Story": floor["name"], "case_id": index, "section": floor["section"]}
-                rows.append({**identity, **case["raw_force"], "state": case["state"], "radial_ratio": case.get("radial_ratio")})
+                display = case.get("display_force", case.get("force", {}))
+                axes = case.get("axes", {})
+                rows.append(
+                    {
+                        **identity,
+                        **case["raw_force"],
+                        "state": case["state"],
+                        "radial_ratio": case.get("radial_ratio"),
+                        "display_reference": case.get("display_reference"),
+                        "display_P_tf": display.get("P"),
+                        "display_M2_tf_m": display.get("M2"),
+                        "display_M3_tf_m": display.get("M3"),
+                        "axes_source": axes.get("source"),
+                        "rotation_deg": axes.get("rotation_deg"),
+                        "d2_m": axes.get("d2_m"),
+                        "d3_m": axes.get("d3_m"),
+                        "placement_rotation_deg": axes.get("placement_rotation_deg"),
+                        "model_orientation_checked": axes.get("model_orientation_checked"),
+                    }
+                )
                 checks.extend({**identity, **item} for item in case["checks"])
+                additional.extend({**identity, **item} for item in case.get("additional_checks", []))
+                for sub_id, subcase in enumerate(case.get("design_cases", []), 1):
+                    subcombinations.append({**identity, "subcombination": sub_id, **subcase["force"],
+                                            "state": subcase["state"], "radial_ratio": subcase.get("radial_ratio"),
+                                            "c_nominal_cm": subcase.get("c_nominal", {}).get("c_cm"),
+                                            "physical_simultaneity": False})
                 c = case.get("c_nominal", {})
                 demand = case.get("neutral_at_demand", {})
                 neutral.append(
@@ -65,6 +92,11 @@ def export_tables(path, data):
     write_csv(path / "demandas_verificadas.csv", rows)
     write_csv(path / "controles.csv", checks)
     write_csv(path / "ejes_neutros.csv", neutral)
+    write_csv(path / "controles_adicionales.csv", additional)
+    write_csv(path / "subcombinaciones_diseno.csv", subcombinations)
+    for name, records in detail_records(data).items():
+        columns = list(dict.fromkeys(key for record in records for key in record))
+        write_csv(path / f"{name}.csv", [{key: record.get(key) for key in columns} for record in records])
     for index, (name, section) in enumerate(data.get("sections", {}).items(), 1):
         if "error" not in section:
             for kind in ("nominal", "ultimate"):
