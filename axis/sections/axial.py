@@ -3,9 +3,12 @@
 import math
 import numpy as np
 from scipy.optimize import brentq
+from axis.sections.backend import state_result
 
 
 def axial_state(engine, axial, angle, ultimate=False, c_guess=None):
+    if getattr(engine, "native", None) is not None:
+        return state_result(engine.native.axial(axial, angle, ultimate, c_guess))
     lower, upper = (-engine.axial_cap, 0.90 * engine.pt) if ultimate else (-engine.p0, engine.pt)
     tolerance = 1e-9 * max(engine.p0, engine.pt)
     if not math.isfinite(axial) or axial < lower - tolerance or axial > upper + tolerance:

@@ -5,13 +5,7 @@ import copy
 from axis.application.wall_setup import invalidate_manual_axes, new_section
 
 
-def materials(prompt, defaults=None):
-    defaults = defaults or {}
-    return {
-        "fc": prompt.number("f'c (kgf/cm²)", defaults.get("fc", 210), positive=True),
-        "fy": prompt.number("fy (kgf/cm²)", defaults.get("fy", 4200), positive=True),
-        "es": prompt.number("Es (kgf/cm²)", defaults.get("es", 2000000), positive=True),
-    }
+from axis.cli.section_setup import materials
 
 
 def edit_materials(prompt, config):

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from axis.cli.pm_common import List, Optional, P_RANGO, Poly3DCollection, math, np
+from axis.presentation.pm_coordinates import AXIAL_LABEL, compression_positive, plot_coordinates
 
 
 def _split_esfuerzos_p(
@@ -41,7 +42,8 @@ def _tooltip_esfuerzo(row: dict) -> str:
     if story or un or caso:
         pref = " | ".join(x for x in (story, f"Col {un}" if un else "", caso) if x)
         lineas.append(pref)
-    lineas.append(f"Pu = {p:.4f} Tn")
+    lineas.append(f"N = {compression_positive(p):.4f} tf (compresión +)")
+    lineas.append(f"P_ETABS = {p:.4f} tf")
     lineas.append(f"Mu = {mu:.4f} Tn·m")
     lineas.append(f"M2 = {m2:.4f} Tn·m  |  M3 = {m3:.4f} Tn·m")
     ratio = row.get("Ratio")
@@ -67,7 +69,7 @@ def _scatter_esfuerzos(
     artist = ax.scatter(
         m3_esf,
         m2_esf,
-        p_esf,
+        compression_positive(np.asarray(p_esf)),
         color=color,
         marker="o",
         s=size,
@@ -93,9 +95,9 @@ def _dibujar_superficie_pm(
     from axis.interaction_mesh import build_mesh
 
     _, mesh, _ = build_mesh(puntos_clean)
-    triangles = mesh[:, :, [2, 1, 0]]
+    triangles = plot_coordinates(mesh)
     collection = Poly3DCollection(triangles, alpha=0.22, edgecolor="navy", linewidths=0.25)
-    collection.set_array(mesh[:, :, 0].mean(axis=1))
+    collection.set_array(triangles[:, :, 2].mean(axis=1))
     collection.set_cmap("viridis_r")
     ax.add_collection3d(collection)
 
@@ -109,17 +111,17 @@ def _ajustar_ejes(
     pu_all: np.ndarray,
     puntos_esfuerzo: Optional[List[dict]],
 ) -> None:
-    ax.set_xlabel("M3 (eje local 3)", fontsize=12, fontweight="bold")
-    ax.set_ylabel("M2 (eje local 2)", fontsize=12, fontweight="bold")
-    ax.set_zlabel("P (Carga Axial)", fontsize=12, fontweight="bold")
+    ax.set_xlabel("M3 [tf m] (eje local 3)", fontsize=12, fontweight="bold")
+    ax.set_ylabel("M2 [tf m] (eje local 2)", fontsize=12, fontweight="bold")
+    ax.set_zlabel(AXIAL_LABEL, fontsize=12, fontweight="bold")
     ax.grid(True, alpha=0.3)
     all_m3 = list(m3_all) + [float(r.get("M3", r.get("m3", 0))) for r in puntos_esfuerzo or []]
     all_m2 = list(m2_all) + [float(r.get("M2", r.get("m2", 0))) for r in puntos_esfuerzo or []]
     ax.set_xlim([min(all_m3), max(all_m3)])
     ax.set_ylim([min(all_m2), max(all_m2)])
-    z_min, z_max = float(pu_all.min()), float(pu_all.max())
+    z_min, z_max = float(compression_positive(pu_all.max())), float(compression_positive(pu_all.min()))
     if puntos_esfuerzo:
-        p_esf = [float(r.get("P", r.get("p", 0))) for r in puntos_esfuerzo]
+        p_esf = [compression_positive(float(r.get("P", r.get("p", 0)))) for r in puntos_esfuerzo]
         if p_esf:
             z_min = min(z_min, min(p_esf))
             z_max = max(z_max, max(p_esf))

@@ -1,7 +1,7 @@
 """Construcción y edición de configuraciones; contratos explícitos y campos existentes conservados."""
 
 import copy
-import re
+from axis.application.section_setup import new_cad_section, section_layers
 
 from axis.data.plate_example import template
 from axis.data.plate_config import positive, validate_config
@@ -15,16 +15,8 @@ def new_setup():
     return config
 
 
-def section_layers(name):
-    suffix = re.sub(r"[^\w-]", "_", name)
-    return {role: f"CAS_{prefix}_{suffix}" for role, prefix in
-            (("concrete", "CONCRETE"), ("holes", "HOLES"), ("bars", "BARS"), ("web_bars", "WEB_BARS"))}
-
-
 def new_section(name, materials, cad_path, units):
-    section = copy.deepcopy(template()["sections"]["S1"])
-    section.update(materials)
-    section["cad"].update(path=cad_path, units=units, layers=section_layers(name))
+    section = new_cad_section(name, materials, cad_path, units)
     section["checks"] = {"webs": []}
     return section
 

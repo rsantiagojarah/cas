@@ -21,59 +21,10 @@ def _is_numeric(s: str) -> bool:
         return False
 
 
-def _parse_col_props_values(prop_args: list[str]) -> dict:
-    """Parsea k, lu, inercias y materiales (sin Story ni Unique_Name)."""
-    if len(prop_args) < 6:
-        raise InvalidInput(
-            "Faltan parametros numericos. Minimo: <k> <lu> <I> <Ag> <Bd>\n" "  Con Ix/Iy: <k> <lu> <Ix> <Iy> <Ag> <Bd> [fc] [fy]"
-        )
-    try:
-        k = float(prop_args[0])
-        lu = float(prop_args[1])
-        if len(prop_args) >= 9:
-            Ix = float(prop_args[2])
-            Iy = float(prop_args[3])
-            Ag = float(prop_args[4])
-            Bd = float(prop_args[5])
-            fc = float(prop_args[6]) if len(prop_args) > 6 else 210.0
-            fy = float(prop_args[7]) if len(prop_args) > 7 else 4200.0
-        elif len(prop_args) >= 8:
-            Ix = float(prop_args[2])
-            Iy = float(prop_args[3])
-            Ag = float(prop_args[4])
-            Bd = float(prop_args[5])
-            fc = float(prop_args[6]) if len(prop_args) > 6 else 210.0
-            fy = float(prop_args[7]) if len(prop_args) > 7 else 4200.0
-        elif len(prop_args) >= 7:
-            I_val = float(prop_args[2])
-            Ix = I_val
-            Iy = I_val
-            Ag = float(prop_args[3])
-            Bd = float(prop_args[4])
-            fc = float(prop_args[5])
-            fy = float(prop_args[6]) if len(prop_args) > 6 else 4200.0
-        else:
-            I_val = float(prop_args[2])
-            Ix = I_val
-            Iy = I_val
-            Ag = float(prop_args[3])
-            Bd = float(prop_args[4])
-            fc = 210.0
-            fy = 4200.0
-    except ValueError:
-        raise InvalidInput("Parametros numericos invalidos.")
-    Ec = _ec_from_fc(fc)
-    return {
-        "k": k,
-        "lu": lu,
-        "Ix": Ix,
-        "Iy": Iy,
-        "Ag": Ag,
-        "Ec": Ec,
-        "Bd": Bd,
-        "fc": fc,
-        "fy": fy,
-    }
+def _parse_col_props_values(prop_args):
+    from axis.cli.columnas_properties_values import parse_values
+
+    return parse_values(prop_args)
 
 
 def _upsert_col_props_row(

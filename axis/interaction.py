@@ -5,6 +5,17 @@ from __future__ import annotations
 import math
 import numpy as np
 from axis.interaction_mesh import build_mesh, ray_hits, slice_segments
+from axis.sections.backend import native_module
+
+
+def transform_demand(p, m2, m3, rotation_deg=0.0, d2_m=0.0, d3_m=0.0):
+    """Traslada M'=M-r×F y gira la base local 2/3, conservando los signos CSI."""
+    if not all(math.isfinite(v) for v in (p, m2, m3, rotation_deg, d2_m, d3_m)):
+        raise ValueError("La demanda y la transformación deben ser finitas.")
+    m2, m3 = m2 - d3_m * p, m3 + d2_m * p
+    angle = math.radians(rotation_deg)
+    c, s = math.cos(angle), math.sin(angle)
+    return p, c * m2 + s * m3, -s * m2 + c * m3
 
 
 class InteractionSurface:
@@ -14,12 +25,15 @@ class InteractionSurface:
     El ángulo consultado es atan2(M2, M3). No se gira ni refleja la sección.
     """
 
-    def __init__(self, points: list[dict]):
+    def __init__(self, points: list[dict], *, backend=None):
         self.points, self._mesh, self._scales = build_mesh(points)
         self._scaled = self._mesh / self._scales
+        module = native_module(backend)
+        self._native = module.NativeSurface(self._mesh.tolist(), self._scales.tolist()) if module is not None else None
+        self._bounds = (float(self._mesh[:, :, 0].min()), float(self._mesh[:, :, 0].max()))
 
     def p_bounds(self):
-        return float(self._mesh[:, :, 0].min()), float(self._mesh[:, :, 0].max())
+        return self._bounds
 
     def pu_en_rango(self, pu, tol=1e-4):
         lo, hi = self.p_bounds()
@@ -27,6 +41,8 @@ class InteractionSurface:
 
     def demand_ratio(self, pu, m2, m3):
         """D/C radial 3D; incluye carga axial aunque ambos momentos sean cero."""
+        if self._native is not None:
+            return self._native.ratio(pu, m2, m3)
         demand = np.asarray([pu, m2, m3], dtype=float)
         if not np.isfinite(demand).all():
             raise ValueError("Demanda PMM no finita.")
@@ -44,6 +60,8 @@ class InteractionSurface:
 
         clamp_p se conserva para detectar llamadas antiguas: nunca permite reemplazar P.
         """
+        if self._native is not None:
+            return self._native.capacity(pu, angle)
         if not math.isfinite(pu) or not math.isfinite(angle):
             raise ValueError("P y dirección deben ser finitos.")
         if not self.pu_en_rango(pu, tol=0):

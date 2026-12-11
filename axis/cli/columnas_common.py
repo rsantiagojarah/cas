@@ -28,7 +28,7 @@ FASE 2 - Esbeltez y segundo orden
   Paso 5: calcular delta con EI, Pc y Pu.
 
 FASE 3 - Demandas amplificadas
-  Paso 6: amplificar M2 y M3 en Station 0.
+  Paso 6: amplificar M2 y M3 en todas las estaciones importadas.
 
 FASE 4 - Capacidad y verificacion
   Paso 7: obtener Mn2/Mn3 desde los diagramas P-M.
@@ -81,7 +81,7 @@ def _esfuerzos_station_0(esfuerzos: list[dict]) -> list[dict]:
 
 def _story_from_esfuerzos(pp: Path, unique_name: str) -> str:
     """Obtiene Story del primer registro en col_esfuerzos (Station 0) para ese Unique_Name."""
-    esfuerzos = _esfuerzos_station_0(read_csv(pp, "col_esfuerzos"))
+    esfuerzos = read_csv(pp, "col_esfuerzos")
     for r in esfuerzos:
         if str(r.get("Unique_Name", "")).strip() == str(unique_name).strip():
             return str(r.get("Story", "")).strip()

@@ -7,6 +7,7 @@ from axis.data.plate_config import read_config
 from axis.data.plate_forces import read_forces
 from axis.data.cad_sections import import_section
 from axis.data.plate_results import new_run, write_json, write_csv, export_tables
+from axis.data.section_cache import SurfaceStore
 from axis.application.plate_sections import build_sections
 from axis.application.plate_design import design_plates
 from axis.application.plate_predimension import predimension_plates
@@ -42,7 +43,7 @@ def run_workflow(config_path, stage="verify", force_reader=read_forces, section_
     result["preliminary"] = predimension_plates(config, frame, source)
     write_csv(output / "predimensionamiento.csv", result["preliminary"]["rows"])
     if stage == "verify":
-        bundles = build_sections(config, base, section_reader)
+        bundles = build_sections(config, base, section_reader, store=SurfaceStore(output.parent / ".surface-cache"))
         result["walls"] = design_plates(config, frame, source, bundles)
         result["sections"] = {
             name: {k: v for k, v in bundle.items() if k not in ("engine", "surface", "capacity_cache")} for name, bundle in bundles.items()

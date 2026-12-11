@@ -3,6 +3,7 @@
 import numpy as np
 from axis.interaction_mesh import build_mesh, slice_segments
 from axis.reportes.plate_demand_plot import draw_demands, demand_caption, reference_kind
+from axis.presentation.pm_coordinates import AXIAL_LABEL, AXIAL_NOTE, compression_positive, plot_coordinates
 
 
 def surface_mesh(points):
@@ -26,13 +27,13 @@ def draw_surfaces(name, section, cases, output, index):
         mesh = surface_mesh(section[kind])
         meshes[kind] = mesh
         ax = fig.add_subplot(1, columns, subplot, projection="3d")
-        collection = Poly3DCollection(mesh[:, :, [2, 1, 0]], facecolors=colors[kind], edgecolors="none", alpha=0.24)
+        collection = Poly3DCollection(plot_coordinates(mesh), facecolors=colors[kind], edgecolors="none", alpha=0.24)
         ax.add_collection3d(collection)
         curves = {}
         for point in section[kind]:
             curves.setdefault(point["angle"], []).append(point)
         curves = [curves[angle] for angle in sorted(curves)]
-        array = np.array([[[p["m3"], p["m2"], p["p"]] for p in curve] for curve in curves])
+        array = plot_coordinates([[[p["p"], p["m2"], p["m3"]] for p in curve] for curve in curves])
         for station in np.unique(np.linspace(0, array.shape[1] - 1, 7, dtype=int)):
             ring = np.vstack((array[:, station], array[0, station]))
             ax.plot(*ring.T, color=colors[kind], alpha=0.85, lw=0.65)
@@ -42,18 +43,18 @@ def draw_surfaces(name, section, cases, output, index):
         forces = draw_demands(ax, cases)
         if len(forces):
             coordinates = np.vstack((coordinates, forces))
-        ax.auto_scale_xyz(coordinates[:, 2], coordinates[:, 1], coordinates[:, 0])
-        ax.set(xlabel="M3 [tf m]", ylabel="M2 [tf m]", zlabel="P [tf]", title="Nominal" if kind == "nominal" else "Diseño (phi)")
-        ax.invert_zaxis()
+        ax.auto_scale_xyz(*plot_coordinates(coordinates).T)
+        ax.set(xlabel="M3 [tf m]", ylabel="M2 [tf m]", zlabel=AXIAL_LABEL,
+               title="Nominal" if kind == "nominal" else "Diseño (phi)")
         ax.set_box_aspect((1, 1, 1.2))
         ax.view_init(elev=20, azim=-50)
         ax.tick_params(labelsize=8)
     if unmapped:
         axis = fig.add_subplot(1, columns, 3, projection="3d")
         forces = draw_demands(axis, cases, unmapped=True)
-        axis.auto_scale_xyz(forces[:, 2], forces[:, 1], forces[:, 0])
-        axis.set(xlabel="M3 ETABS [tf m]", ylabel="M2 ETABS [tf m]", zlabel="P [tf]", title="ETABS: referencia independiente")
-        axis.invert_zaxis()
+        axis.auto_scale_xyz(*plot_coordinates(forces).T)
+        axis.set(xlabel="M3 ETABS [tf m]", ylabel="M2 ETABS [tf m]", zlabel=AXIAL_LABEL,
+                 title="ETABS: referencia independiente")
         axis.set_box_aspect((1, 1, 1.2))
         axis.view_init(elev=20, azim=-50)
     piers = sorted({str(case.get("raw_force", case.get("force", {})).get("Pier", "")) for case in cases} - {""})
@@ -64,7 +65,7 @@ def draw_surfaces(name, section, cases, output, index):
     label = "Malla refinada" if passed else "Sin convergencia documentada: no usar para aprobar"
     import textwrap
 
-    footer = f"{label}. Compresión: P < 0 (arriba).\n" + textwrap.fill(demand_caption(cases), width=120)
+    footer = f"{label}. {AXIAL_NOTE}\n" + textwrap.fill(demand_caption(cases), width=120)
     fig.text(0.5, 0.025, footer, ha="center", fontsize=9)
     fig.subplots_adjust(left=0.01, right=0.94, bottom=0.17, top=0.88, wspace=0.06)
     path = output / f"section_{index}_interaction.png"
@@ -86,15 +87,15 @@ def draw_principal(name, meshes, output, index):
             if not segments:
                 continue
             values = np.array(segments)[:, :, [1, 0]]
+            values[:, :, 1] = compression_positive(values[:, :, 1])
             axis.add_collection(
                 LineCollection(values, colors=colors[kind], linewidths=1.2, linestyles="solid" if kind == "nominal" else "dashed")
             )
         axis.autoscale_view()
-        axis.invert_yaxis()
         axis.axvline(0, color="#aaaaaa", lw=0.6)
         axis.axhline(0, color="#aaaaaa", lw=0.6)
         axis.grid(alpha=0.25)
-        axis.set(xlabel=f"M{moment+1} [tf m]", ylabel="P [tf]", title=f"Corte M{other+1} = 0")
+        axis.set(xlabel=f"M{moment+1} [tf m]", ylabel=AXIAL_LABEL, title=f"Corte M{other+1} = 0")
         axis.legend(
             handles=[
                 Line2D([0], [0], color=colors["nominal"], label="Nominal"),
@@ -102,7 +103,7 @@ def draw_principal(name, meshes, output, index):
             ],
             fontsize=9,
         )
-    fig.suptitle(f"{name}: diagramas P–M2 y P–M3", fontsize=13)
+    fig.suptitle(f"{name}: diagramas N–M2 y N–M3 (N = −P_ETABS)", fontsize=13)
     fig.tight_layout()
     path = output / f"section_{index}_principal.png"
     fig.savefig(path, dpi=180, bbox_inches="tight", pad_inches=0.15)

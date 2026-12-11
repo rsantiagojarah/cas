@@ -5,6 +5,7 @@ import itertools
 import numpy as np
 from axis.sections.geometry import stress_extremes
 from axis.sections.surface import moment_capacity
+from axis.sections.query_cache import prefetch_capacities
 from axis.sections.load_state import solve_load
 from axis.muros.plate_webs import check, status, verify_webs
 from axis.muros.plate_accuracy import mesh_accuracy
@@ -114,6 +115,7 @@ def flexural_checks(engine, force, settings, surface, cache, surface_accuracy, r
     try:
         ratio = surface.demand_ratio(p, m2, m3)
         row["radial_ratio"] = float(ratio) if math.isfinite(ratio) else None
+        prefetch_capacities(engine, cache, [(p, m2, m3)])
 
         def capacity(ultimate):
             key = (p, round(math.atan2(m2, m3), 10), ultimate)

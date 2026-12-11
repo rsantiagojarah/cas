@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 from axis.core.exceptions import InvalidInput
-from axis.core.database import read_csv, write_csv, ELEMENT_FIELDNAMES
+from axis.data.column_inputs import write_column_csv as write_csv
+from axis.core.database import read_csv, ELEMENT_FIELDNAMES
 from axis.cli.tables import format_table
 from axis.cli.columnas_common import _esfuerzos_station_0, _project
 
@@ -49,9 +50,9 @@ def handle_columna_esfuerzos(args: list[str]) -> str:
 def handle_columna_esfuerzos_list(args: list[str]) -> str:
     """cas columna esfuerzos-list [Unique_Name] -> Listar esfuerzos (solo Station 0)."""
     pp = _project()
-    rows = _esfuerzos_station_0(read_csv(pp, "col_esfuerzos"))
+    rows = read_csv(pp, "col_esfuerzos")
     if not rows:
-        return "No hay esfuerzos de columnas con Station 0."
+        return "No hay esfuerzos de columnas."
     nombre = args[0] if args else None
     if nombre:
         rows = [r for r in rows if r.get("Unique_Name") == nombre]

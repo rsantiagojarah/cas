@@ -77,7 +77,10 @@ def _esfuerzos_para_diagrama(
             "Story": story,
             "Unique_Name": un,
             "Load_Case": lc,
+            "Station": r.get("Station", ""), "Step_Type": r.get("Step_Type", ""),
         }
+        if r.get("Ratio") is not None:
+            row["Ratio"] = r["Ratio"]
         if ratios_verif is not None:
             ratio = ratios_verif.get(_clave_ratio_verif(story, un, lc, p))
             if ratio is not None:
@@ -116,21 +119,15 @@ def _diagnostico_pm_diagrama(
     esfuerzos_fin: list[dict],
     asignaciones: list[dict],
     diagramas: dict,
+    verificacion=None,
 ) -> str:
     """Texto de diagnóstico: rango P, esfuerzos fuera de rango y top ratios."""
-    from axis.columnas.analysis import (
-        InteractionSurface,
-        compute_pm_verification,
-        _ratio_float,
-    )
+    from axis.columnas.analysis import InteractionSurface, _ratio_float
 
     surface = InteractionSurface(puntos)
     p_min, p_max = surface.p_bounds()
     esf_filt = [r for r in esfuerzos_fin if str(r.get("Unique_Name", "")).strip().upper() in columnas]
-    asig_filt = [a for a in asignaciones if str(a.get("Unique_Name", "")).strip().upper() in columnas]
-    nominales = {k.replace("_nominal", ""): v for k, v in diagramas.items() if "_nominal" in k}
-    ultimos = {k.replace("_ultimo", ""): v for k, v in diagramas.items() if "_ultimo" in k}
-    verif = compute_pm_verification(esf_filt, asig_filt, nominales, ultimos)
+    verif = [r for r in verificacion or [] if str(r.get("Unique_Name", "")).strip().upper() in columnas]
 
     n_fuera_p = sum(1 for r in verif if r.get("P_En_Rango") == "No")
     n_no_cumple = sum(1 for r in verif if r.get("Cumple") == "No")

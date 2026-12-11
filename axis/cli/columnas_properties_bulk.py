@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 from axis.core.exceptions import InvalidInput
-from axis.core.database import read_csv, write_csv, ELEMENT_FIELDNAMES
+from axis.data.column_inputs import write_column_csv as write_csv
+from axis.core.database import read_csv, ELEMENT_FIELDNAMES
 from axis.cli.tables import format_table
 from axis.cli.columnas_common import _project, _story_from_esfuerzos
 from axis.cli.columnas_properties_parse import (
@@ -17,6 +18,10 @@ from axis.cli.columnas_properties_parse import (
 def handle_columna_props_bulk(args: list[str]) -> str:
     """cas columna props-bulk: mismas propiedades para varias columnas."""
     pp = _project()
+    if "--actualizar" in args:
+        from axis.cli.columnas_properties_updates import update_command
+
+        return update_command(pp, args)
     if not args:
         raise InvalidInput(
             "Uso habitual (varios grupos = un comando por grupo):\n"
@@ -24,14 +29,14 @@ def handle_columna_props_bulk(args: list[str]) -> str:
             "  cas columna props-bulk <UN1> <UN2> ... -- <k> <lu> ...\n"
             "\n"
             "Ejemplo — grupo A y grupo B con props distintas:\n"
-            "  cas columna props-bulk 1 20 30 40 50 -- 1.0 300 5e6 5e6 1600 0.5\n"
-            "  cas columna props-bulk 5 4 8 9 -- 1.2 280 4e6 4e6 1400 0.5\n"
+            "  cas columna props-bulk 1 20 30 40 50 -- --dos-inercias 1.0 300 5e6 5e6 1600 0.5\n"
+            "  cas columna props-bulk 5 4 8 9 -- --dos-inercias 1.2 280 4e6 4e6 1400 0.5\n"
             "\n"
             "Atajos opcionales (solo si quiere la MISMA props en muchas columnas sin listarlas):\n"
             "  --todas      -> todas las de col_esfuerzos\n"
             "  --faltantes  -> solo las que aun no tienen props\n"
             "\n"
-            "  Una inercia: <k> <lu> <I> <Ag> <Bd> (6 numeros minimos)."
+            "  Una inercia: --una-inercia <k> <lu> <I> <Ag> <Bd> [fc fy]."
         )
 
     use_esfuerzos = False

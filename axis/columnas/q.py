@@ -1,120 +1,46 @@
-"""Comandos y cálculos extraídos por responsabilidad; contratos públicos conservados."""
-
-from __future__ import annotations
-import math
-from typing import Optional
-from axis.interaction import InteractionSurface
+"""Índice Q por piso y dirección; las ausencias no se clasifican como arriostramiento."""
+from axis.columnas.validation import number, pending
 
 
-def compute_q_table(
-    forces: list[dict],
-    drifts: list[dict],
-    heights: list[dict],
-    r_x: float = 8.0,
-    r_y: float = 8.0,
-) -> list[dict]:
-    """
-    Calcula el índice Q por piso y dirección.
-    Drift_R = Drift * 0.75 * R.
-    """
-    stories_forces = {r["Story"] for r in forces if "Story" in r}
-    story_col = "Story" if any("Story" in h for h in heights) else "Name"
-    stories_heights = {h[story_col] for h in heights if story_col in h}
-    common = sorted(stories_forces & stories_heights)
-
-    height_map = {}
-    for h in heights:
-        s = h.get(story_col, h.get("Story", ""))
-        try:
-            height_map[s] = float(h.get("Height", 0))
-        except (ValueError, TypeError):
-            pass
-
-    drift_map = {}
-    for d in drifts:
-        key = (d.get("Story", ""), d.get("Output_Case", d.get("Output Case", "")))
-        try:
-            val = float(d.get("Drift", 0))
-            if key not in drift_map or val > drift_map[key]:
-                drift_map[key] = val
-        except (ValueError, TypeError):
-            pass
-
+def compute_q_table(forces, drifts, heights, r_x=8.0, r_y=8.0):
+    stories = sorted({r.get("Story", r.get("Name", "")) for r in [*forces, *heights, *drifts]})
+    height_map = {r.get("Story", r.get("Name")): r.get("Height") for r in heights}
     results = []
-    for story in common:
-        he = height_map.get(story)
-        if not he or he <= 0:
-            continue
-
-        drift_x_key = next(
-            ((s, c) for (s, c) in drift_map if s == story and "SPX" in c.upper()),
-            None,
-        )
-        drift_y_key = next(
-            ((s, c) for (s, c) in drift_map if s == story and "SPY" in c.upper()),
-            None,
-        )
-
-        drift_x_raw = drift_map.get(drift_x_key) if drift_x_key else None
-        drift_y_raw = drift_map.get(drift_y_key) if drift_y_key else None
-
-        drift_r_x = drift_x_raw * 0.75 * r_x if drift_x_raw is not None else None
-        drift_r_y = drift_y_raw * 0.75 * r_y if drift_y_raw is not None else None
-
-        for direction, drift_r, col_v in [("X", drift_r_x, "VX"), ("Y", drift_r_y, "VY")]:
-            if drift_r is None:
-                continue
-            q_res = _calc_q_direction(forces, story, direction, drift_r, he, col_v)
-            if q_res:
-                results.append(q_res)
-
+    for story in stories:
+        for direction, factor, drift_case, shear in (("X", r_x, "SPX", "VX"), ("Y", r_y, "SPY", "VY")):
+            result = {"Story": story, "Direction": direction, "Selected_Case": "", "Pu": None, "Vus": None,
+                      "Drift_R": None, "he": None, "Delta_o": None, "Q": None, "Classification": "SIN VERIFICAR",
+                      "Estado": "VERIFICADO", "Motivo": ""}
+            try:
+                height = number(height_map.get(story), "Altura de piso", positive=True)
+                r = number(factor, "R", positive=True)
+                values = [abs(number(row.get("Drift"), "Drift")) for row in drifts
+                          if row.get("Story") == story and str(row.get("Output_Case", "")).upper() == drift_case]
+                if not values:
+                    raise ValueError(f"Falta deriva {drift_case} para {story}.")
+                drift = max(values) * 0.75 * r
+                selected = _calc_q_direction(forces, story, direction, drift, height, shear)
+                if selected is None:
+                    raise ValueError("Faltan fuerzas de piso con cortante no nulo para esta dirección.")
+                result.update(selected)
+            except (ValueError, TypeError, KeyError) as exc:
+                result.update(pending(exc))
+            results.append(result)
     return results
 
 
-def _calc_q_direction(
-    forces: list[dict],
-    story: str,
-    direction: str,
-    drift_r: float,
-    he: float,
-    col_v: str,
-) -> Optional[dict]:
-    sx_filter = "SX" if direction == "X" else "SY"
-    candidates = [r for r in forces if r.get("Story") == story and sx_filter in str(r.get("Output_Case", r.get("Output Case", ""))).upper()]
+def _calc_q_direction(forces, story, direction, drift_r, he, col_v):
+    candidates = []
+    token = "SX" if direction == "X" else "SY"
+    for row in forces:
+        if row.get("Story") != story or token not in str(row.get("Output_Case", "")).upper():
+            continue
+        p, v = abs(number(row.get("P"), "P de piso")), abs(number(row.get(col_v), col_v))
+        if v > 0:
+            candidates.append((p * drift_r / v, row, p, v))
     if not candidates:
         return None
-
-    q_max = -math.inf
-    best = None
-    for row in candidates:
-        try:
-            pu = float(row["P"])
-            vus = abs(float(row[col_v]))
-        except (KeyError, ValueError, TypeError):
-            continue
-        if vus == 0:
-            continue
-        q = (pu * drift_r) / vus
-        if q > q_max:
-            q_max = q
-            best = row
-
-    if best is None:
-        return None
-
-    oc = str(best.get("Output_Case", best.get("Output Case", "")))
-    st = best.get("Step_Type", best.get("Step Type", ""))
-    label = f"{oc} ({st})" if st else oc
-
-    return {
-        "Story": story,
-        "Direction": direction,
-        "Selected_Case": label,
-        "Pu": float(best["P"]),
-        "Vus": abs(float(best[col_v])),
-        "Drift_R": drift_r,
-        "he": he,
-        "Delta_o": drift_r * he,
-        "Q": q_max,
-        "Classification": "Arriostrado" if q_max <= 0.06 else "No arriostrado",
-    }
+    q, row, p, v = max(candidates, key=lambda item: item[0])
+    return {"Story": story, "Direction": direction, "Selected_Case": row["Output_Case"], "Pu": p, "Vus": v,
+            "Drift_R": drift_r, "he": he, "Delta_o": drift_r * he, "Q": q,
+            "Classification": "Arriostrado" if q <= 0.06 else "No arriostrado"}

@@ -10,3 +10,8 @@ jobs:
           python-version: '3.9'
       - run: python -m pip install -e ".[test,wall-workflow]"
       - run: python scripts/verify.py
+      - uses: dtolnay/rust-toolchain@stable
+      - run: python -m pip install "maturin>=1.9,<2"
+      - run: python scripts/build_native.py
+      - run: cargo test --manifest-path native/fibers/Cargo.toml --locked --release
+      - run: python scripts/verify.py

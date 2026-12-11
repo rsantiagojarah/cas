@@ -11,11 +11,11 @@ def compute_slenderness(
     alturas: list[dict],
 ) -> list[dict]:
     """Calcula M1, M2 y curvatura por columna."""
-    unique_names = list({r["Unique_Name"] for r in esfuerzos if "Unique_Name" in r})
+    unique_names = sorted({(r["Story"], r["Unique_Name"]) for r in esfuerzos})
     results = []
 
-    for un in unique_names:
-        rows = [r for r in esfuerzos if r.get("Unique_Name") == un]
+    for story, un in unique_names:
+        rows = [r for r in esfuerzos if r.get("Unique_Name") == un and r.get("Story") == story]
         if not rows:
             continue
         story = rows[0].get("Story", "")
@@ -26,10 +26,10 @@ def compute_slenderness(
             {
                 "Story": story,
                 "Unique_Name": un,
-                "M1_X": m1_x or 0.0,
-                "M2_X": m2_x or 0.0,
-                "M1_Y": m1_y or 0.0,
-                "M2_Y": m2_y or 0.0,
+                "M1_X": m1_x if m1_x is not None else 0.0,
+                "M2_X": m2_x if m2_x is not None else 0.0,
+                "M1_Y": m1_y if m1_y is not None else 0.0,
+                "M2_Y": m2_y if m2_y is not None else 0.0,
                 "Curvatura_X": curv_x,
                 "Curvatura_Y": curv_y,
             }
@@ -43,7 +43,7 @@ def _calc_extreme_moments(
     col_m: str,
 ) -> tuple[Optional[float], Optional[float], str]:
     """
-    Calcula M1/M2 para la combinación crítica (34 - 12*M1/M2 máximo).
+    Calcula M1/M2 para la combinación crítica (34 - 12*M1/M2 mínimo).
     Igual que Diseño_Columnas: solo stations extremas (mín y máx), M1 = menor |M| con signo,
     M2 = mayor |M| con signo; curvatura según la combinación crítica.
     """
@@ -52,10 +52,15 @@ def _calc_extreme_moments(
         try:
             station = float(r.get("Station", 0))
             moment = float(r.get(col_m, 0))
-            valid.append((station, moment, r))
+            if math.isfinite(station) and math.isfinite(moment):
+                valid.append((station, moment, r))
         except (ValueError, TypeError):
             continue
 
+    if any(str(row.get("Step_Type", "")).upper() in {"MAX", "MIN"} for row in rows):
+        # Cota segura para el criterio de ignorar esbeltez; no se inventa una curvatura simultánea.
+        largest = max((abs(value[1]) for value in valid), default=0)
+        return largest, largest, "Envolvente: límite conservador"
     if not valid:
         return None, None, "N/A"
 
@@ -73,7 +78,7 @@ def _calc_extreme_moments(
         key = f"{oc}|{st}"
         combos.setdefault(key, []).append((m, r))
 
-    best_val = -math.inf
+    best_val = math.inf
     m1_final, m2_final = None, None
     best_key = None
 
@@ -90,7 +95,7 @@ def _calc_extreme_moments(
         if abs(m2) > 1e-10:
             ratio = m1 / m2
             formula = min(34 - 12 * ratio, 40.0)
-            if formula > best_val:
+            if formula < best_val:
                 best_val = formula
                 m1_final, m2_final = m1, m2
                 best_key = key

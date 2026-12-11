@@ -4,6 +4,12 @@ from __future__ import annotations
 from axis.cli.pm_common import List, Optional, P_RANGO, _PLOT_AVAILABLE, filter_points, plt
 from axis.cli.pm_hover import _attach_hover_tooltips
 from axis.cli.pm_render import _ajustar_ejes, _dibujar_superficie_pm, _scatter_esfuerzos, _split_esfuerzos_p
+from axis.presentation.pm_coordinates import AXIAL_NOTE, wrapped_title
+
+
+def _set_title(fig, ax, title, subtitle):
+    ax.set_title(wrapped_title(title, subtitle), fontsize=13, fontweight="bold", pad=20)
+    fig.text(0.5, 0.015, AXIAL_NOTE, ha="center", fontsize=9)
 
 
 def _dibujar_esfuerzos_con_hover(
@@ -18,7 +24,7 @@ def _dibujar_esfuerzos_con_hover(
         ax,
         dentro,
         color="red",
-        label="Esfuerzos dentro del rango P del diagrama",
+        label="Esfuerzos dentro del rango axial del diagrama",
     )
     if art_d is not None:
         capas.append((art_d, rows_d))
@@ -27,7 +33,7 @@ def _dibujar_esfuerzos_con_hover(
         fuera,
         color="darkorange",
         size=140,
-        label="Esfuerzos con Pu FUERA del rango del diagrama",
+        label="Esfuerzos FUERA del rango axial del diagrama",
     )
     if art_f is not None:
         capas.append((art_f, rows_f))
@@ -61,10 +67,7 @@ def plot_superficie_interaccion(
 
     m3_all, m2_all, pu_all = _dibujar_superficie_pm(ax, puntos_clean)
 
-    title_str = titulo
-    if subtitulo:
-        title_str += f"\n{subtitulo}"
-    ax.set_title(title_str, fontsize=14, fontweight="bold", pad=20)
+    _set_title(fig, ax, titulo, subtitulo)
     _ajustar_ejes(ax, m3_all, m2_all, pu_all, puntos_esfuerzo)
 
     if puntos_esfuerzo:
@@ -73,7 +76,7 @@ def plot_superficie_interaccion(
     ax.view_init(elev=20, azim=45)
     if puntos_esfuerzo:
         ax.legend(loc="best", fontsize=9)
-    plt.tight_layout()
+    fig.tight_layout(rect=(0, 0.04, 1, 0.98))
     try:
         fig.canvas.manager.set_window_title(str(fig.canvas.manager.get_window_title() or "Diagrama P-M") + "  |  ESC = ocultar datos")
     except Exception:
@@ -108,10 +111,7 @@ def save_superficie_interaccion(
 
     m3_all, m2_all, pu_all = _dibujar_superficie_pm(ax, puntos_clean)
 
-    title_str = titulo
-    if subtitulo:
-        title_str += f"\n{subtitulo}"
-    ax.set_title(title_str, fontsize=14, fontweight="bold", pad=20)
+    _set_title(fig, ax, titulo, subtitulo)
     _ajustar_ejes(ax, m3_all, m2_all, pu_all, puntos_esfuerzo)
 
     if puntos_esfuerzo:
@@ -120,20 +120,20 @@ def save_superficie_interaccion(
             ax,
             dentro,
             color="red",
-            label="Esfuerzos dentro del rango P del diagrama",
+            label="Esfuerzos dentro del rango axial del diagrama",
         )
         _scatter_esfuerzos(
             ax,
             fuera,
             color="darkorange",
             size=140,
-            label="Esfuerzos con Pu FUERA del rango del diagrama",
+            label="Esfuerzos FUERA del rango axial del diagrama",
         )
 
     ax.view_init(elev=20, azim=45)
     if puntos_esfuerzo:
         ax.legend(loc="best", fontsize=9)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.04, 1, 0.98))
     fig.savefig(output_path, dpi=200)
     fig.clear()
     return output_path

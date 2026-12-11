@@ -8,6 +8,7 @@ try:
 except ImportError:
     pd = None
 from axis.cli.columnas_diagram_data import _columnas_asignadas_a_diagrama, _esfuerzos_para_diagrama, _puntos_superficie_diagrama
+from axis.presentation.pm_coordinates import axial_range_caption
 
 
 def _sanitize_section(name: str) -> str:
@@ -93,7 +94,7 @@ def _imagenes_diagramas_columnas(
         cols_txt = ", ".join(sorted(uns))
         subtit = (
             f"Diagrama {section_name} ({tipo_sup}) — {len(puntos)} pts — "
-            f"{len(puntos_esfuerzo)} esfuerzos — P=[{p_rango[0]:.1f},{p_rango[1]:.1f}] Tn — cols: {cols_txt}"
+            f"{len(puntos_esfuerzo)} esfuerzos — {axial_range_caption(*p_rango)} — cols: {cols_txt}"
         )
         try:
             save_superficie_interaccion(
@@ -109,7 +110,7 @@ def _imagenes_diagramas_columnas(
                 f"## Superficie de interacción – {section_name}\n"
                 f"```text\nImagen: {img_path.name}\n"
                 f"Columnas: {cols_txt}\n"
-                f"Esfuerzos finales (Station 0): {len(puntos_esfuerzo)}\n```\n"
+                f"Esfuerzos finales verificados: {len(puntos_esfuerzo)}\n```\n"
             )
         except Exception:
             continue

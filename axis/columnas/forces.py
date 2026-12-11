@@ -1,43 +1,27 @@
-"""Comandos y cálculos extraídos por responsabilidad; contratos públicos conservados."""
-
-from __future__ import annotations
-import math
-from typing import Optional
-from axis.interaction import InteractionSurface
+"""Demandas finales firmadas de todas las estaciones, sin factores unitarios supuestos."""
+from axis.columnas.validation import is_pending, key, number, pending
+from axis.columnas.demands import demand_key
 
 
-def compute_final_forces(
-    esfuerzos: list[dict],
-    delta_results: list[dict],
-) -> list[dict]:
-    """
-    Amplifica momentos: M2_final = M2 * Delta_Y, M3_final = M3 * Delta_X.
-    """
-    delta_map = {}
-    for r in delta_results:
-        delta_map[r["Unique_Name"]] = {
-            "Delta_X": float(r.get("Delta_X", 1.0)),
-            "Delta_Y": float(r.get("Delta_Y", 1.0)),
-        }
-
+def compute_final_forces(esfuerzos, delta_results):
+    per_demand = any("Output_Case" in row for row in delta_results)
+    identity = demand_key if per_demand else key
+    factors = {identity(row): row for row in delta_results}
     results = []
     for row in esfuerzos:
-        new_row = dict(row)
-        un = row.get("Unique_Name", "")
-        deltas = delta_map.get(un, {"Delta_X": 1.0, "Delta_Y": 1.0})
-
+        final = dict(row, Estado="VERIFICADO", Motivo="")
         try:
-            m2 = float(row.get("M2", 0))
-            new_row["M2"] = round(m2 * deltas["Delta_Y"], 6)
-        except (ValueError, TypeError):
-            pass
-
-        try:
-            m3 = float(row.get("M3", 0))
-            new_row["M3"] = round(m3 * deltas["Delta_X"], 6)
-        except (ValueError, TypeError):
-            pass
-
-        results.append(new_row)
-
+            if is_pending(row):
+                raise ValueError(row.get("Motivo", "Demanda pendiente."))
+            factor = factors.get(identity(row))
+            if factor is None or is_pending(factor):
+                raise ValueError(factor.get("Motivo", "Magnificación pendiente") if factor else "Sin propiedades o magnificación.")
+            number(row.get("P"), "P")
+            final["M2"] = number(row.get("M2"), "M2") * number(factor.get("Delta_Y"), "Delta_Y", positive=True)
+            final["M3"] = number(row.get("M3"), "M3") * number(factor.get("Delta_X"), "Delta_X", positive=True)
+            if per_demand:
+                final.update(Bd=factor.get("Bd"), Bd_Source=factor.get("Bd_Source"), Pu_sost_tf=factor.get("Pu_sost_tf"))
+        except (ValueError, TypeError) as exc:
+            final.update(pending(exc))
+        results.append(final)
     return results

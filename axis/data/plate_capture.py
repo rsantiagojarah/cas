@@ -21,9 +21,9 @@ def choose(database, kind, names):
         raise ValueError(f"No se pudo establecer la selección ETABS de {kind}.")
 
 
-def capture_pier_table(sap, combinations=None, *, cases=None):
+def capture_selected_table(sap, table_name, combinations=None, *, cases=None):
     if combinations is None and cases is None:
-        return get_table("Pier Forces", log=False, use_cache=False, preserve_units=True), {"mode": "current_display_selection"}
+        return get_table(table_name, log=False, use_cache=False, preserve_units=True), {"mode": "current_display_selection"}
     combinations, cases = list(combinations or []), list(cases or [])
     if not (combinations or cases) or not all(isinstance(name, str) and name.strip() for name in combinations + cases):
         raise ValueError("Declare combinaciones o casos no vacíos para capturar Pier Forces.")
@@ -34,7 +34,7 @@ def capture_pier_table(sap, combinations=None, *, cases=None):
         choose(database, "Combinations", list(combinations))
         if set(selected(database, "Cases")) != set(cases) or set(selected(database, "Combinations")) != set(combinations):
             raise ValueError("ETABS no confirmó la selección de las combinaciones solicitadas.")
-        frame = get_table("Pier Forces", log=False, use_cache=False, preserve_units=True)
+        frame = get_table(table_name, log=False, use_cache=False, preserve_units=True)
     finally:
         errors = []
         for kind in ("Combinations", "Cases"):
@@ -48,3 +48,7 @@ def capture_pier_table(sap, combinations=None, *, cases=None):
             raise ValueError("No se pudo restaurar la selección tabular ETABS: " + "; ".join(errors))
     return frame, {"mode": "configured_combinations", "requested": combinations, "requested_cases": cases,
                    "original": original, "restored": True}
+
+
+def capture_pier_table(sap, combinations=None, *, cases=None):
+    return capture_selected_table(sap, "Pier Forces", combinations, cases=cases)

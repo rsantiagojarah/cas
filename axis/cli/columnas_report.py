@@ -5,34 +5,40 @@ from axis.core.exceptions import InvalidInput
 from axis.core.database import read_csv, read_results_csv, read_json
 from axis.cli.columnas_common import _project
 from axis.cli.columnas_report_assets import _generar_docx_columnas, _imagenes_diagramas_columnas
-from axis.cli.columnas_workflow import handle_columna_diseno
+from axis.data.column_project import load_design
+from axis.reportes.column_design_text import render_design
 
 
 def handle_columna_report(args: list[str]) -> str:
     """cas columna report [nombre]
 
-    Genera reporte consolidado del diseño E.060 (Markdown y Word), ejecutando
-    el procedimiento completo y agregando gráficos 3D de superficies de interacción
+    Genera reporte consolidado del diseño E.060 (Markdown y Word), consumiendo
+    el resultado guardado y agregando gráficos 3D de superficies de interacción
     con los esfuerzos finales de cada columna, agrupados por diagrama asignado
     (igual estilo que el reporte de muros).
     """
     pp = _project()
 
     try:
-        texto_diseno = handle_columna_diseno([])
+        data = load_design(pp)
+        if data.get("through") != "resumen_pm":
+            raise InvalidInput("Complete el diseño antes del reporte: cas columna diseno.")
+        texto_diseno = render_design(data)
     except InvalidInput:
         raise
     except Exception as e:
-        raise InvalidInput(f"No se pudo ejecutar el diseño para el reporte: {e}") from e
+        raise InvalidInput(f"No se pudo leer el diseño guardado: {e}") from e
 
     titulo_rep = "REPORTE DE DISEÑO DE COLUMNAS E.060"
     md_partes: list[str] = [f"# {titulo_rep}\n"]
     md_partes.append(f"## Procedimiento y resultados\n\n```text\n{texto_diseno}\n```\n")
 
-    esfuerzos_fin = read_results_csv(pp, "columnas/esfuerzos_finales.csv")
-    asignaciones = read_csv(pp, "col_asignaciones")
-    diagramas = read_json(pp, "diagramas.json") or {}
-    props = read_csv(pp, "col_props")
+    snapshot = data["inputs"]
+    esfuerzos_fin = [dict(r, P=r["Plot_P"], M2=r["Plot_M2"], M3=r["Plot_M3"], Output_Case=r["Load_Case"], Ratio=r["Plot_Ratio"])
+                     for r in data["tables"]["verificacion_pm"] if r.get("Plot_P") is not None]
+    asignaciones = snapshot["col_asignaciones"]
+    diagramas = snapshot["diagramas"]
+    props = snapshot["col_props"]
     props_unique = {str(r.get("Unique_Name", "")).strip().upper() for r in props}
 
     imagenes: list[tuple[str, str]] = []

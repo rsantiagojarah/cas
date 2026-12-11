@@ -6,6 +6,10 @@ FEATURE = FeatureSpec(
     name="columnas",
     essential=False,
     commands=(
+        CommandSpec(("columna", "iniciar"), "axis.cli.columnas_cad:handle_columna_iniciar"),
+        CommandSpec(("columna", "editar"), "axis.cli.columnas_cad:handle_columna_editar"),
+        CommandSpec(("columna", "superficies"), "axis.cli.columnas_cad:handle_columna_superficies"),
+        CommandSpec(("columna", "ejes"), "axis.cli.columnas_axes:handle_columna_ejes"),
         CommandSpec(("columna", "props"), "axis.cli.columnas_properties:handle_columna_props"),
         CommandSpec(("columna", "props-list"), "axis.cli.columnas_properties:handle_columna_props_list"),
         CommandSpec(("columna", "props-bulk"), "axis.cli.columnas_properties_bulk:handle_columna_props_bulk"),

@@ -29,7 +29,15 @@ def handle_columna_diagrama(args: list[str]) -> str:
             rest.append(a)
 
     pp = _project()
-    esfuerzos_fin = read_results_csv(pp, "columnas/esfuerzos_finales.csv")
+    from axis.data.column_project import load_design
+
+    try:
+        data = load_design(pp)
+    except (ValueError, OSError) as exc:
+        raise InvalidInput(str(exc)) from exc
+
+    esfuerzos_fin = [dict(r, P=r["Plot_P"], M2=r["Plot_M2"], M3=r["Plot_M3"], Output_Case=r["Load_Case"], Ratio=r["Plot_Ratio"])
+                     for r in data["tables"].get("verificacion_pm", []) if r.get("Plot_P") is not None]
     if not esfuerzos_fin:
         raise InvalidInput("Sin esfuerzos finales. Ejecute antes 'cas columna esfuerzos-fin' (o 'cas columna diseno').")
     diagramas = read_json(pp, "diagramas.json") or {}
@@ -66,7 +74,7 @@ def handle_columna_diagrama(args: list[str]) -> str:
             "Use 'cas columna asignar <UN> <Nominal> [Ultimo]'."
         )
 
-    ratios_map = _mapa_ratios_verificacion(pp, columnas)
+    ratios_map = {}
     puntos_esfuerzo = _esfuerzos_para_diagrama(esfuerzos_fin, columnas, ratios_verif=ratios_map or None)
     if not puntos_esfuerzo:
         raise InvalidInput(f"Sin esfuerzos finales para columnas asignadas a '{section_name}'.")
@@ -94,5 +102,6 @@ def handle_columna_diagrama(args: list[str]) -> str:
         raise InvalidInput(str(e)) from e
 
     if show_diag:
-        return _diagnostico_pm_diagrama(section_name, tipo_sup, puntos, columnas, esfuerzos_fin, asignaciones, diagramas)
+        return _diagnostico_pm_diagrama(section_name, tipo_sup, puntos, columnas, esfuerzos_fin, asignaciones, diagramas,
+                                        verificacion=data["tables"]["verificacion_pm"])
     return ""

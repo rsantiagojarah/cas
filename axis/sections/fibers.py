@@ -5,10 +5,11 @@ import numpy as np
 from axis.sections.models import beta1, reduction
 from axis.sections.geometry import properties, vertices
 from axis.sections.mesh import mesh, concrete_integrals, circular_integrals
+from axis.sections.backend import create_native, state_result
 
 
 class FiberSection:
-    def __init__(self, section, fiber_size_cm=10.0):
+    def __init__(self, section, fiber_size_cm=10.0, *, backend=None):
         self.section = section
         self.properties = properties(section)
         self.center = self.properties["centroid_cm"]
@@ -24,8 +25,13 @@ class FiberSection:
         self.pt = section.fy * self.areas.sum() / 1000
         self.axial_cap = 0.8 * 0.70 * self.p0
         self._balanced = {}
+        self.native = create_native(self, backend)
+        self.backend = "rust" if self.native is not None else "python"
 
     def nominal(self, c, angle):
+        if self.native is not None:
+            vector, tension = self.native.nominal(c, angle)
+            return np.asarray(vector), tension
         if not math.isfinite(c) or c <= 0 or not math.isfinite(angle):
             raise ValueError("c debe ser positivo y el ángulo finito.")
         normal = np.array([math.cos(angle), math.sin(angle)])
@@ -49,6 +55,8 @@ class FiberSection:
         return self._balanced[key]
 
     def state(self, c, angle, ultimate=False):
+        if self.native is not None:
+            return state_result(self.native.state(c, angle, ultimate))
         value, tensile_strain = self.nominal(c, angle)
         phi = reduction(-value[0] * 1000, self.balanced(angle), self.section.fc, self.properties["area_cm2"])
         return {

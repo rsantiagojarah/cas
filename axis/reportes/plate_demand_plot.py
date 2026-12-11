@@ -1,6 +1,7 @@
 """Puntos firmados y referencias de visualización, sin dictámenes de resistencia."""
 
 import numpy as np
+from axis.presentation.pm_coordinates import plot_coordinates
 
 
 def reference_kind(case):
@@ -23,7 +24,8 @@ def draw_demands(axis, cases, *, unmapped=False):
             continue
         forces = [case.get("display_force", case.get("force", case.get("raw_force"))) for case in selected]
         values = np.array([[force[key] for key in ("P", "M2", "M3")] for force in forces], dtype=float)
-        axis.scatter(values[:, 2], values[:, 1], values[:, 0], color=colors[index % len(colors)], marker="o",
+        displayed = plot_coordinates(values)
+        axis.scatter(*displayed.T, color=colors[index % len(colors)], marker="o",
                      s=28, depthshade=False, label=f"{story} ({len(values)})")
         coordinates.extend(values)
     if coordinates:

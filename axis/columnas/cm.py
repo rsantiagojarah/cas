@@ -4,6 +4,19 @@ from __future__ import annotations
 import math
 from typing import Optional
 from axis.interaction import InteractionSurface
+from axis.columnas.demands import case_key
+
+
+def compute_case_cm(esfuerzos, segundo_orden):
+    groups = {}
+    for row in esfuerzos:
+        groups.setdefault(case_key(row), []).append(row)
+    result = []
+    for identity, rows in groups.items():
+        for calculated in compute_cm(rows, segundo_orden):
+            calculated.update(Output_Case=identity[2], Step_Type=identity[3], Step_Number=identity[4])
+            result.append(calculated)
+    return result
 
 
 def compute_cm(
@@ -19,11 +32,11 @@ def compute_cm(
         key = (r["Story"], r["Unique_Name"], r["Direction"])
         ignorar_map[key] = r.get("Ignorar_2do_Orden", "No") == "Si"
 
-    unique_names = list({r["Unique_Name"] for r in esfuerzos if "Unique_Name" in r})
+    unique_names = sorted({(r["Story"], r["Unique_Name"]) for r in esfuerzos})
     results = []
 
-    for un in unique_names:
-        rows = [r for r in esfuerzos if r.get("Unique_Name") == un]
+    for story, un in unique_names:
+        rows = [r for r in esfuerzos if r.get("Unique_Name") == un and r.get("Story") == story]
         if not rows:
             continue
         story = rows[0].get("Story", "")
@@ -62,10 +75,14 @@ def _calc_cm_max(
         try:
             station = float(r.get("Station", 0))
             moment = float(r.get(col_m, 0))
-            valid.append((station, moment, r))
+            if math.isfinite(station) and math.isfinite(moment):
+                valid.append((station, moment, r))
         except (ValueError, TypeError):
             continue
 
+    if any(str(row.get("Step_Type", "")).upper() in {"MAX", "MIN"} for row in rows):
+        largest = max((abs(value[1]) for value in valid), default=0)
+        return largest, largest, 1.0
     if not valid:
         return None, None, None
 

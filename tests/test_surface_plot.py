@@ -1,4 +1,4 @@
-"""El gráfico debe contener caras cerradas y cortes principales con signos conservados."""
+"""Caras y cortes con N=-P_ETABS; momentos y datos originales conservados."""
 
 import math
 import numpy as np
@@ -45,7 +45,9 @@ def test_renderer_draws_surface_faces_and_both_principal_cuts(tmp_path, monkeypa
     assert len(surfaces) == 2
     for axis in surfaces:
         assert any(isinstance(artist, Poly3DCollection) and artist.get_paths() for artist in axis.collections)
-        assert axis.get_zlim()[0] > axis.get_zlim()[1]
+        assert axis.get_zlim()[0] < axis.get_zlim()[1]
+        assert axis.get_zlim()[0] < -20 and axis.get_zlim()[1] > 50
+        assert "compresión +" in axis.get_zlabel()
     cuts = [ax for fig in captured for ax in fig.axes if not hasattr(ax, "get_zlim")]
     assert [axis.get_xlabel() for axis in cuts] == ["M2 [tf m]", "M3 [tf m]"]
 
@@ -81,11 +83,12 @@ def test_pending_and_max_min_points_are_visible_signed_and_not_clipped(tmp_path,
         points = [artist for artist in axis.collections if isinstance(artist, Path3DCollection)]
         values = np.concatenate([np.column_stack(artist._offsets3d) for artist in points])
         assert sorted(values[:, 0]) == [-70, 95]
-        assert sorted(values[:, 2]) == [-10, 5]
+        assert sorted(values[:, 2]) == [-5, 10]
         assert axis.get_xlim()[0] < -70 < 95 < axis.get_xlim()[1]
     labels = " ".join(text.get_text() for fig in figures for text in fig.texts)
     labels = " ".join(labels.split())
     assert "SIN CONFIRMAR" in labels and "1 Max/Min" in labels and "MEX-1" in labels
+    assert raw["P"] == -10 and cases[1]["display_force"]["P"] == 5
 
 
 def test_unmapped_etabs_points_use_a_separate_reference_panel(tmp_path, monkeypatch):
@@ -95,7 +98,8 @@ def test_unmapped_etabs_points_use_a_separate_reference_panel(tmp_path, monkeypa
     assert len(axes) == 3
     assert all(not any(isinstance(a, Path3DCollection) for a in axis.collections) for axis in axes[:2])
     points = [a for a in axes[2].collections if isinstance(a, Path3DCollection)]
-    assert np.column_stack(points[0]._offsets3d).tolist() == [[95, -8, -10]]
+    assert np.column_stack(points[0]._offsets3d).tolist() == [[95, -8, 10]]
+    assert force["P"] == -10
     assert "ETABS" in axes[2].get_xlabel()
 
 
@@ -111,6 +115,7 @@ def test_report_points_are_native_design_rows_without_reference_top_or_generated
     for axis in axes:
         points = [artist for artist in axis.collections if isinstance(artist, Path3DCollection)]
         assert len(points) == 1
-        assert np.column_stack(points[0]._offsets3d).tolist() == [[15, -8, -10]]
+        assert np.column_stack(points[0]._offsets3d).tolist() == [[15, -8, 10]]
         assert axis.get_legend_handles_labels()[1] == ["Story1 (1)"]
     assert not any("subcomb" in text.get_text() for fig in figures for text in fig.texts)
+    assert bottom["P"] == -10 and derived["P"] == -30

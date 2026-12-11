@@ -1,6 +1,7 @@
 """Error de capacidad en cortes de la malla; separa error angular y axial."""
 
 import numpy as np
+from axis.sections.backend import native_module
 
 
 def chord_error(actual, segments, center, scales):
@@ -26,6 +27,13 @@ def ring_segments(points):
     return np.stack((points, np.roll(points, -1, axis=0)), axis=1)
 
 
+def chord_errors(actuals, segments, center, scales):
+    module = native_module()
+    if module is not None:
+        return module.chord_errors(np.asarray(actuals).tolist(), np.asarray(segments).tolist(), center.tolist(), scales.tolist())
+    return [chord_error(actual, segments, center, scales) for actual in actuals]
+
+
 def probe_grid(sampler, angles, axials, vectors, tolerance):
     moments = vectors[:, :, 1:]
     scales = np.maximum(np.ptp(moments, axis=(0, 1)), 1e-10)
@@ -37,8 +45,8 @@ def probe_grid(sampler, angles, axials, vectors, tolerance):
         center, segments = ring.mean(axis=0), ring_segments(ring)
         if np.max(np.ptp(ring, axis=0) / scales) < 1e-10:
             continue
-        for i, middle in enumerate(middles):
-            error = chord_error(sampler.moment(middle, axial), segments, center, scales)
+        actuals = [sampler.moment(middle, axial) for middle in middles]
+        for i, error in enumerate(chord_errors(actuals, segments, center, scales)):
             maximum = max(maximum, error)
             if error > tolerance:
                 bad_angles.add(i)
@@ -50,16 +58,15 @@ def probe_grid(sampler, angles, axials, vectors, tolerance):
         diagonal = (moments[:, j] + np.roll(moments[:, j + 1], -1, axis=0)) / 2
         facet_ring = np.stack((interpolated, diagonal), axis=1).reshape(-1, 2)
         segments = ring_segments(facet_ring)
-        for actual in actual_ring:
-            error = chord_error(actual, segments, center, scales)
+        for error in chord_errors(actual_ring, segments, center, scales):
             maximum = max(maximum, error)
             if error > tolerance:
                 bad_axials.add(j)
         angular_segments = ring_segments(actual_ring)
-        for i, middle in enumerate(middles):
-            actual = sampler.moment(middle, axial)
-            angular_error = chord_error(actual, angular_segments, center, scales)
-            error = chord_error(actual, segments, center, scales)
+        actuals = [sampler.moment(middle, axial) for middle in middles]
+        angular_errors = chord_errors(actuals, angular_segments, center, scales)
+        facet_errors = chord_errors(actuals, segments, center, scales)
+        for i, (angular_error, error) in enumerate(zip(angular_errors, facet_errors)):
             maximum = max(maximum, error, angular_error)
             if angular_error > tolerance:
                 bad_angles.add(i)

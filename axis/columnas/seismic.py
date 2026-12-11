@@ -18,6 +18,11 @@ def compute_seismic_states(mn_results: list[dict]) -> list[dict]:
 
     results = []
     for (story, un, lc), group in groups.items():
+        if any(r.get("Estado") == "SIN VERIFICAR" for r in group):
+            results.append({"Story": story, "Unique_Name": un, "Load_Case": lc,
+                            "Mn2_Inf": None, "Mn2_Sup": None, "Mn3_Inf": None, "Mn3_Sup": None,
+                            "Estado": "SIN VERIFICAR", "Motivo": "Capacidades nominales pendientes."})
+            continue
         is_seismic = "SX" in lc.upper() or "SY" in lc.upper()
 
         if is_seismic:
@@ -76,4 +81,7 @@ def compute_seismic_states(mn_results: list[dict]) -> list[dict]:
                 }
             )
 
+    for row in results:
+        row.setdefault("Estado", "VERIFICADO")
+        row.setdefault("Motivo", "")
     return results

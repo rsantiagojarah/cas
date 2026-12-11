@@ -92,3 +92,39 @@ El descriptor opcional conserva el identificador interno `placas` y el alias `ca
 para compatibilidad; véase [flujo-placas.md](flujo-placas.md). `sections` contiene cálculo
 puro, `data/cad_*` y `plate_forces` son adaptadores, `application/plate_*` coordina,
 `muros/plate_*` verifica y `reportes/plate_*` presenta resultados persistidos.
+
+Las secciones CAD de muros y columnas comparten el constructor público
+`application/section_surfaces.py`, el lector `data/cad_sections.py` y el motor `sections/`.
+`plate_sections.py` mantiene su API histórica. La precisión por consulta se verifica en
+`sections/precision.py`; cada funcionalidad presenta sus controles con su contrato propio.
+Los asistentes reutilizan `cli/setup_prompts.py`, `cli/section_setup.py` y `data/config_store.py`.
+El flujo de columnas conserva `columna diseno` y `columna report`; su nueva entrada CAD
+se documenta en [columnas-cad-fibras.md](columnas-cad-fibras.md).
+
+La captura de propiedades de columnas reside en `data/column_property_reader.py` y
+`column_property_factors.py`; usa la misma sesión y unidades de la captura de fuerzas.
+`application/column_properties.py` coordina su completitud y adopciones manuales.
+Los cálculos consumen k/lu por eje mediante el contrato de `columnas/validation.py`,
+con compatibilidad para las entradas comunes anteriores y sin dependencias COM.
+
+`column_bd_capture.py` encapsula combinaciones y casos base de ETABS para Bd.
+La expansión firmada y las reglas están en `columnas/load_combinations.py` y
+`columnas/sustained.py`. La magnificación por demanda reutiliza las funciones únicas
+de `columnas/magnification.py`, manteniendo el contrato de magnificación histórica.
+`col_bd.json` y `col_casos_bd.csv` forman parte de la instantánea y de su huella;
+el reporte presenta Bd y contribuciones guardadas, sin reconstruir fuerzas ni EI.
+
+## Acelerador numérico opcional
+
+El programa sigue siendo un monolito modular coordinado por Python. `native/fibers/`
+contiene una extensión Rust de cálculo puro, cargada de forma diferida mediante
+`sections/backend.py`. No conecta COM, accede a archivos ni genera reportes. Comparte
+los contratos numéricos, unidades, signos y ejes de `sections` e `interaction`.
+La implementación Python se conserva como referencia comprobable y alternativa
+cuando no está instalada la extensión. Las reglas E.060 no varían por backend;
+su equivalencia se verifica con casos independientes y comparaciones entre motores.
+
+`data/section_cache.py` persiste superficies verificadas. El caso de uso relee CAD
+antes de consultar la caché y la huella incluye geometría, barras, materiales,
+precisión, versión del algoritmo y backend. No se reutilizan dictámenes estructurales.
+Los resultados y reportes públicos mantienen sus formatos. Véase [motor-rust.md](motor-rust.md).

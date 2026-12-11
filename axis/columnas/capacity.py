@@ -1,87 +1,63 @@
-"""Comandos y cálculos extraídos por responsabilidad; contratos públicos conservados."""
-
-from __future__ import annotations
+"""Capacidades nominales informativas en extremos; independientes de las demandas de verificación."""
 import math
-from typing import Optional
 from axis.interaction import InteractionSurface
+from axis.columnas.axes import diagram_force
 from axis.columnas.extremos import _get_station_data
+from axis.columnas.validation import is_pending, key, pending
 
 
-def compute_nominal_moments(
-    esfuerzos_finales: list[dict],
-    asignaciones: list[dict],
-    diagramas_nominales: dict[str, list[dict]],
-) -> list[dict]:
-    """
-    Calcula Mn2 y Mn3 para cada combinación usando diagramas nominales.
-
-    Args:
-        esfuerzos_finales: Esfuerzos amplificados
-        asignaciones: Mapeo Unique_Name -> nombre diagrama nominal
-        diagramas_nominales: {nombre_diagrama: [InteractionPoint dicts]}
-    """
-    asig_map = {
-        str(a["Unique_Name"]).strip().upper(): str(a.get("Diagrama_Nominal", "")).strip() for a in asignaciones if a.get("Diagrama_Nominal")
-    }
-
+def compute_nominal_moments(esfuerzos_finales, asignaciones, diagramas_nominales, frames=None):
+    assignments = {}
+    for row in asignaciones:
+        assignments.setdefault(str(row.get("Unique_Name", "")).upper(), []).append(row)
+    groups, surfaces = {}, {}
+    for row in esfuerzos_finales:
+        identity = (*key(row), row.get("Output_Case", ""), row.get("Step_Type", ""))
+        groups.setdefault(identity, []).append(row)
     results = []
-
-    for un_norm, diagrama_nombre in asig_map.items():
-        puntos = diagramas_nominales.get(diagrama_nombre)
-        if not puntos:
-            continue
-        surface = InteractionSurface(puntos)
-
-        elem_rows = [r for r in esfuerzos_finales if str(r.get("Unique_Name", "")).strip().upper() == un_norm]
-        if not elem_rows:
-            continue
-
-        un_original = elem_rows[0].get("Unique_Name", un_norm)
-
-        combos = {}
-        for r in elem_rows:
-            oc = r.get("Output_Case", r.get("Output Case", ""))
-            st = r.get("Step_Type", r.get("Step Type", ""))
-            key = f"{oc}|{st}"
-            combos.setdefault(key, []).append(r)
-
-        for combo_key, rows in combos.items():
-            oc, st = combo_key.split("|", 1) if "|" in combo_key else (combo_key, "")
+    for (story, un, case, step), rows in groups.items():
+        result = {"Story": story, "Unique_Name": rows[0]["Unique_Name"], "Load_Case": case, "Step_Type": step,
+                  "Mn2_Inf": None, "Mn3_Inf": None, "Mn2_Sup": None, "Mn3_Sup": None,
+                  "Estado": "VERIFICADO", "Motivo": ""}
+        try:
+            if any(is_pending(row) for row in rows):
+                raise ValueError("Solicitaciones o magnificación pendientes.")
+            matches = assignments.get(un, [])
+            if len(matches) != 1:
+                raise ValueError("Asignación nominal ausente o duplicada.")
+            assignment = matches[0]
+            name = assignment.get("Diagrama_Nominal", "")
+            if not diagramas_nominales.get(name):
+                raise ValueError("Falta superficie nominal.")
+            if name not in surfaces:
+                surfaces[name] = InteractionSurface(diagramas_nominales[name])
+            surface = surfaces[name]
             inf, sup = _get_station_data(rows)
-            if not inf or not sup:
-                continue
-
-            mn2_inf = _get_mn(surface, inf["pu"], inf.get("m2"), "m2")
-            mn3_inf = _get_mn(surface, inf["pu"], inf.get("m3"), "m3")
-            mn2_sup = _get_mn(surface, sup["pu"], sup.get("m2"), "m2")
-            mn3_sup = _get_mn(surface, sup["pu"], sup.get("m3"), "m3")
-
-            results.append(
-                {
-                    "Story": rows[0].get("Story", ""),
-                    "Unique_Name": un_original,
-                    "Load_Case": oc,
-                    "Step_Type": st.strip(),
-                    "Mn2_Inf": round(mn2_inf or 0.0, 4),
-                    "Mn3_Inf": round(mn3_inf or 0.0, 4),
-                    "Mn2_Sup": round(mn2_sup or 0.0, 4),
-                    "Mn3_Sup": round(mn3_sup or 0.0, 4),
-                }
-            )
-
+            if inf is None or sup is None:
+                raise ValueError("Extremos de columna incompletos.")
+            frame = (frames or {}).get(str(rows[0]["Unique_Name"]), {})
+            matrix = frame.get("matrix", [])
+            if matrix and float(matrix[6]) < 0:
+                inf, sup = sup, inf
+            for label, demand in (("Inf", inf), ("Sup", sup)):
+                p, m2, m3 = diagram_force(assignment, demand["pu"], demand["m2"], demand["m3"])
+                result[f"Mn2_{label}"] = _get_mn(surface, p, m2, "m2") if m2 else 0
+                result[f"Mn3_{label}"] = _get_mn(surface, p, m3, "m3") if m3 else 0
+                if result[f"Mn2_{label}"] is None or result[f"Mn3_{label}"] is None:
+                    raise ValueError("Capacidad nominal fuera del dominio o dirección no cubierta.")
+        except Exception as exc:
+            result.update(pending(exc))
+        results.append(result)
     return results
 
 
-def _get_mn(surface: InteractionSurface, pu: float, m_val, axis: str) -> Optional[float]:
+def _get_mn(surface, pu, m_val, axis):
     if m_val is None or abs(float(m_val)) < 1e-6:
         return None
     m = float(m_val)
-    if axis == "m2":
-        angle = 90.0 if m >= 0 else 270.0
-    else:
-        angle = 0.0 if m >= 0 else 180.0
+    angle = (90 if m >= 0 else 270) if axis == "m2" else (0 if m >= 0 else 180)
     try:
-        mn = surface.get_moment_nominal(pu, angle)
-        return abs(mn) if m >= 0 else -abs(mn)
-    except Exception:
+        value = surface.get_moment_nominal(pu, angle)
+        return abs(value) if m >= 0 else -abs(value)
+    except ValueError:
         return None

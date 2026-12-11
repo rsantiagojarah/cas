@@ -97,16 +97,17 @@ def handle_columna_asignar(args: list[str]) -> str:
             "Uso: cas columna asignar <Unique_Name> <Diagrama_Nominal> [Diagrama_Ultimo]\n"
             "  Varias columnas: cas columna asignar-bulk <UN1> <UN2> ... <Nom> [Ult]"
         )
-    un = args[0]
-    nom = args[1]
-    ult = args[2] if len(args) > 2 else nom
+    from axis.cli.columnas_axes import split_axes
+    from axis.application.column_assignments import assign_diagrams
 
-    existing = read_csv(pp, "col_asignaciones")
-    accion = _upsert_col_asignacion(existing, un, nom, ult)
-    write_csv(pp, existing, "col_asignaciones", ELEMENT_FIELDNAMES["col_asignaciones"])
-
-    msg = f"Asignacion de '{un}' {accion}."
-    return msg + "\n\n" + _format_asignaciones_table(existing)
+    args, axes = split_axes(args)
+    if len(args) not in (2, 3):
+        raise InvalidInput("Uso: columna asignar UN Nominal [Ultimo] [EJES giro d2_m d3_m]")
+    try:
+        assign_diagrams(pp, [args[0]], args[1], args[2] if len(args) == 3 else args[1], axes)
+    except (ValueError, TypeError, OSError) as exc:
+        raise InvalidInput(str(exc)) from exc
+    return "Asignación guardada." + (" Ejes/origen pendientes." if axes is None else "")
 
 
 def handle_columna_asignar_bulk(args: list[str]) -> str:
@@ -128,48 +129,19 @@ def handle_columna_asignar_bulk(args: list[str]) -> str:
             "  cas columna asignar-bulk --faltantes <Nominal> [Ultimo]"
         )
 
-    use_esfuerzos = False
-    only_missing = False
-    i = 0
-    if args[0] == "--todas":
-        use_esfuerzos = True
-        i = 1
-    elif args[0] == "--faltantes":
-        use_esfuerzos = True
-        only_missing = True
-        i = 1
+    from axis.cli.columnas_axes import split_axes
+    from axis.application.column_assignments import assign_diagrams
 
-    rest = args[i:]
-    if use_esfuerzos:
-        if not rest:
-            raise InvalidInput("Tras --todas o --faltantes indique <Nominal> [Ultimo].")
-        nom = rest[0].strip()
-        ult = rest[1].strip() if len(rest) > 1 else nom
-        un_tokens = _unique_names_from_esfuerzos(pp, only_missing=only_missing)
-        if not un_tokens:
-            msg = (
-                "No hay columnas pendientes de asignar." if only_missing else "No hay esfuerzos importados. Use 'cas columna etabs-import'."
-            )
-            raise InvalidInput(msg)
+    args, axes = split_axes(args)
+    if args[0] in ("--todas", "--faltantes"):
+        if len(args) not in (2, 3):
+            raise InvalidInput("Tras --todas/--faltantes indique Nominal [Ultimo].")
+        names = _unique_names_from_esfuerzos(pp, only_missing=args[0] == "--faltantes")
+        nominal, ultimate = args[1], args[2] if len(args) == 3 else args[1]
     else:
-        un_tokens, nom, ult = _parse_asignar_bulk_diagramas(rest)
-
-    existing = read_csv(pp, "col_asignaciones")
-    fieldnames = ELEMENT_FIELDNAMES["col_asignaciones"]
-    n_new = 0
-    n_upd = 0
-    for un in un_tokens:
-        accion = _upsert_col_asignacion(existing, un, nom, ult)
-        if accion == "agregadas":
-            n_new += 1
-        else:
-            n_upd += 1
-
-    write_csv(pp, existing, "col_asignaciones", fieldnames)
-
-    msg = (
-        f"Asignaciones masivas: {len(un_tokens)} columna(s) — "
-        f"{n_new} agregada(s), {n_upd} actualizada(s).\n"
-        f"  Diagrama nominal: {nom}" + (f" | ultimo: {ult}" if ult != nom else "")
-    )
-    return msg + "\n\n" + _format_asignaciones_table(existing)
+        names, nominal, ultimate = _parse_asignar_bulk_diagramas(args)
+    try:
+        count = assign_diagrams(pp, names, nominal, ultimate, axes)
+    except (ValueError, TypeError, OSError) as exc:
+        raise InvalidInput(str(exc)) from exc
+    return f"Asignaciones guardadas: {count}." + (" Ejes/origen pendientes." if axes is None else "")

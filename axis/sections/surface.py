@@ -4,6 +4,7 @@ import math
 import numpy as np
 from scipy.optimize import brentq
 from axis.sections.axial import axial_state
+from axis.sections.backend import capacity_result
 
 
 def generate_surface(engine, angles=24, stations=31, ultimate=False, **options):
@@ -17,6 +18,8 @@ def generate_surface(engine, angles=24, stations=31, ultimate=False, **options):
 
 
 def moment_capacity(engine, axial, m2, m3, ultimate=False, angle_samples=24):
+    if getattr(engine, "native", None) is not None:
+        return capacity_result(engine.native.capacity(axial, m2, m3, ultimate, angle_samples))
     direction = np.array([m2, m3], dtype=float)
     magnitude = np.linalg.norm(direction)
     if magnitude <= 1e-10:
@@ -51,3 +54,11 @@ def moment_capacity(engine, axial, m2, m3, ultimate=False, angle_samples=24):
     if not solutions:
         raise ValueError("Sin solución compatible para el axial y la dirección de ambos momentos.")
     return min(solutions, key=lambda value: value["moment_tf_m"])
+
+
+def moment_capacities(engine, demands, angle_samples=24):
+    """Capacidades por lotes, mismo orden y contrato; Rust paraleliza sin acceder a Python."""
+    demands = list(demands)
+    if getattr(engine, "native", None) is not None:
+        return [capacity_result(value) for value in engine.native.capacities(demands, angle_samples)]
+    return [moment_capacity(engine, *demand, angle_samples=angle_samples) for demand in demands]

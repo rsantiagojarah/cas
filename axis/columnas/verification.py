@@ -1,124 +1,118 @@
-"""Comandos y cálculos extraídos por responsabilidad; contratos públicos conservados."""
-
-from __future__ import annotations
+"""Verificación PMM completa: datos ausentes permanecen visibles y no producen aprobaciones."""
 import math
-from typing import Optional
+from copy import deepcopy
 from axis.interaction import InteractionSurface
+from axis.columnas.axes import diagram_force
+from axis.columnas.demands import design_vectors, index_envelopes
+from axis.columnas.validation import is_pending, key, number, pending
+from axis.columnas.capacity_batches import prepare_capacities
 
 
-def compute_pm_verification(
-    esfuerzos_finales: list[dict],
-    asignaciones: list[dict],
-    diagramas_nominales: dict[str, list[dict]],
-    diagramas_ultimos: dict[str, list[dict]],
-) -> list[dict]:
-    """Verificación P-M para todos los elementos con diagramas asignados."""
-    asig_map = {}
-    for a in asignaciones:
-        un = str(a["Unique_Name"]).strip().upper()
-        asig_map[un] = {
-            "nominal": str(a.get("Diagrama_Nominal", "")).strip(),
-            "ultimo": str(a.get("Diagrama_Ultimo", "")).strip(),
-        }
+def compute_pm_verification(esfuerzos_finales, asignaciones, diagramas_nominales, diagramas_ultimos,
+                            props=None, fiber_sections=None, *, progress=None):
+    assignments = {}
+    for assignment in asignaciones:
+        assignments.setdefault(str(assignment.get("Unique_Name", "")).strip().upper(), []).append(assignment)
+    available = None if props is None else {key(prop) for prop in props}
+    surfaces, results = {}, []
+    groups = index_envelopes(esfuerzos_finales)
+    prepare_capacities(esfuerzos_finales, assignments, groups, fiber_sections or {})
+    evaluated, rejected = {}, {}
+    for row in esfuerzos_finales:
+        identity = key(row)
+        result = {"Story": row.get("Story", ""), "Unique_Name": row.get("Unique_Name", ""),
+                  "Load_Case": row.get("Output_Case", row.get("Output Case", "")),
+                  "Station": row.get("Station", ""), "Step_Type": row.get("Step_Type", ""),
+                  "Step_Number": row.get("Step_Number", ""), "Pu": row.get("P"), "M2": row.get("M2"), "M3": row.get("M3"),
+                  "Mu_Equiv": None, "Cap_Ultima": None, "Ratio": None, "P_En_Rango": "", "Cumple": "SV",
+                  "Estado": "SIN VERIFICAR", "Motivo": "", "Raw_P": row.get("P"), "Raw_M2": row.get("M2"),
+                  "Raw_M3": row.get("M3"), "Plot_P": None, "Plot_M2": None, "Plot_M3": None, "Plot_Ratio": None, "Design_Cases": [], "Metodo": ""}
+        try:
+            if available is not None and identity not in available:
+                raise ValueError("Sin propiedades para la columna/piso.")
+            if is_pending(row):
+                raise ValueError(row.get("Motivo", "Magnificación pendiente."))
+            matches = assignments.get(identity[1], [])
+            if len(matches) != 1:
+                raise ValueError("Falta asignación de diagramas o existen asignaciones duplicadas.")
+            assignment = matches[0]
+            name = str(assignment.get("Diagrama_Ultimo") or assignment.get("Diagrama_Nominal") or "").strip()
+            bundle = (fiber_sections or {}).get(name)
+            if bundle is not None and bundle.get("error"):
+                raise ValueError(bundle["error"])
+            points = diagramas_ultimos.get(name)
+            if not points:
+                raise ValueError("Falta la superficie de diseño; la nominal no la sustituye.")
+            if name not in surfaces:
+                surfaces[name] = InteractionSurface(points)
+            surface = surfaces[name]
+            vectors, method = design_vectors(row, esfuerzos_finales, groups=groups)
+            plot = diagram_force(assignment, number(row.get("P"), "P"), number(row.get("M2"), "M2"), number(row.get("M3"), "M3"))
+            plot_ratio = surface.demand_ratio(*plot)
+            result.update(Plot_P=plot[0], Plot_M2=plot[1], Plot_M3=plot[2],
+                          Plot_Ratio="inf" if math.isinf(plot_ratio) else plot_ratio)
+            evaluations = []
+            for vector in vectors:
+                p, m2, m3 = diagram_force(assignment, *vector)
+                query = (name, p, m2, m3)
+                if query in rejected:
+                    raise ValueError(rejected[query])
+                if query in evaluated:
+                    evaluations.append(deepcopy(evaluated[query]))
+                    continue
+                in_range = surface.pu_en_rango(p)
+                moment = math.hypot(m2, m3)
+                angle = math.degrees(math.atan2(m2, m3)) % 360
+                capacity = surface.get_moment_nominal(p, angle) if in_range else None
+                ratio = surface.demand_ratio(p, m2, m3) if in_range else math.inf
+                fiber = {}
+                if bundle is not None and in_range:
+                    from axis.columnas.fiber_capacity import verify_fiber_point
 
-    results = []
-
-    for un_norm, diags in asig_map.items():
-        nom_name = diags["nominal"]
-        ult_name = diags["ultimo"] or nom_name
-        pts_nom = diagramas_nominales.get(nom_name)
-        pts_ult = diagramas_ultimos.get(ult_name)
-
-        if not pts_ult:
-            continue
-        if not pts_nom:
-            pts_nom = pts_ult
-
-        surface_ult = InteractionSurface(pts_ult)
-
-        elem_rows = [r for r in esfuerzos_finales if str(r.get("Unique_Name", "")).strip().upper() == un_norm]
-
-        for row in elem_rows:
-            try:
-                story = str(row.get("Story", ""))
-                oc = row.get("Output_Case", row.get("Output Case", "N/A"))
-                pu = float(row.get("P", 0))
-                m2 = float(row.get("M2", 0))
-                m3_val = row.get("M3")
-                m3 = float(m3_val) if m3_val is not None and str(m3_val).strip() else None
-
-                is_biaxial = m3 is not None and abs(m3) > 1e-6
-
-                if is_biaxial:
-                    angle = math.degrees(math.atan2(m2, m3))
-                    if angle < 0:
-                        angle += 360.0
-                    mu_equiv = math.sqrt(m2**2 + m3**2)
-                else:
-                    angle = 90.0 if m2 >= 0 else 270.0
-                    mu_equiv = abs(m2)
-
-                p_en_rango = surface_ult.pu_en_rango(pu)
-                p_min, p_max = surface_ult.p_bounds()
-                if p_en_rango:
-                    cap = surface_ult.get_moment_nominal(pu, angle)
-                else:
-                    pu_ref = max(p_min, min(p_max, pu))
-                    cap = surface_ult.get_moment_nominal(pu_ref, angle)
-                ratio = surface_ult.demand_ratio(pu, m2, m3 if m3 is not None else 0.0)
-                if not p_en_rango:
-                    ratio = float("inf")
-
-                results.append(
-                    {
-                        "Story": story,
-                        "Unique_Name": row.get("Unique_Name", ""),
-                        "Load_Case": str(oc),
-                        "Pu": round(pu, 4),
-                        "M2": round(m2, 4),
-                        "M3": round(m3, 4) if m3 is not None else 0.0,
-                        "Mu_Equiv": round(mu_equiv, 4),
-                        "Cap_Ultima": round(cap, 4),
-                        "Ratio": round(ratio, 4) if ratio != float("inf") else "inf",
-                        "P_En_Rango": "Si" if p_en_rango else "No",
-                        "Cumple": "Si" if p_en_rango and ratio <= 1.0 else "No",
-                    }
-                )
-            except Exception:
-                continue
-
+                    try:
+                        fiber = verify_fiber_point(bundle, p, m2, m3, ratio, capacity)
+                    except ValueError as exc:
+                        rejected[query] = str(exc)
+                        raise
+                evaluations.append({"Fibers": fiber, "Pu": p, "M2": m2, "M3": m3, "Mu_Equiv": moment, "Cap_Ultima": capacity,
+                                    "Ratio": "inf" if math.isinf(ratio) else ratio, "P_En_Rango": "Si" if in_range else "No"})
+                evaluated[query] = deepcopy(evaluations[-1])
+            worst = max(evaluations, key=lambda r: _ratio_float(r["Ratio"]))
+            result.update(worst, Design_Cases=evaluations, Metodo=method, Motivo="")
+            passes = _ratio_float(worst["Ratio"]) <= 1
+            result.update(Cumple="Si" if passes else "No", Estado="CUMPLE" if passes else "NO CUMPLE")
+        except Exception as exc:
+            result.update(pending(exc))
+        results.append(result)
+        if progress is not None and (len(results) % 25 == 0 or len(results) == len(esfuerzos_finales)):
+            progress(len(results), len(esfuerzos_finales))
     return results
 
 
-def _ratio_float(val) -> float:
-    if val in ("inf", "Inf", "INF"):
-        return float("inf")
+def _ratio_float(value):
     try:
-        return float(val)
+        result = float(value)
+        return result if not math.isnan(result) else math.inf
     except (TypeError, ValueError):
-        return 0.0
+        return math.inf
 
 
-def compute_pm_summary(verificacion: list[dict]) -> list[dict]:
-    """Resumen con el mayor ratio por Unique Name."""
+def compute_pm_summary(verificacion):
     groups = {}
-    for r in verificacion:
-        key = (r["Story"], r["Unique_Name"])
-        groups.setdefault(key, []).append(r)
-
+    for row in verificacion:
+        groups.setdefault(key(row), []).append(row)
     summary = []
     for (story, un), rows in groups.items():
-        ratios = [_ratio_float(r.get("Ratio", 0)) for r in rows]
-        max_ratio = max(ratios) if ratios else 0.0
-        ratio_out = "inf" if max_ratio == float("inf") else round(max_ratio, 4)
-        summary.append(
-            {
-                "Story": story,
-                "Unique_Name": un,
-                "Ratio_Max": ratio_out,
-                "Cumple": "Si" if max_ratio <= 1.0 else "No",
-            }
-        )
-
-    summary.sort(key=lambda x: -_ratio_float(x["Ratio_Max"]))
-    return summary
+        unknown = [r for r in rows if is_pending(r) or r.get("Cumple") not in ("Si", "No")]
+        checked = [r for r in rows if r not in unknown]
+        failing = [r for r in checked if r["Cumple"] == "No"]
+        ratio = max((_ratio_float(r["Ratio"]) for r in checked), default=None)
+        state = "NO CUMPLE" if failing else "SIN VERIFICAR" if unknown else "CUMPLE"
+        governing = max(checked, key=lambda r: _ratio_float(r["Ratio"])) if checked else {}
+        summary.append({"Story": story, "Unique_Name": rows[0].get("Unique_Name", un),
+                        "Ratio_Max": "inf" if ratio is not None and math.isinf(ratio) else ratio,
+                        "Cumple": "No" if failing else "SV" if unknown else "Si", "Estado": state,
+                        "Motivo": "; ".join(dict.fromkeys(r.get("Motivo", "") for r in unknown)),
+                        "Pendientes": len(unknown), "Station": governing.get("Station", ""),
+                        "Load_Case": governing.get("Load_Case", ""), "Step_Type": governing.get("Step_Type", "")})
+    return sorted(summary, key=lambda r: -_ratio_float(r["Ratio_Max"]))
