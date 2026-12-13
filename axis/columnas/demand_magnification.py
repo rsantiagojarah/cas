@@ -3,6 +3,8 @@ from axis.columnas.demands import case_key, demand_key, envelope_key, index_enve
 from axis.columnas.magnification import calc_delta, calc_ei, calc_pc
 from axis.columnas.sustained import bd_index
 from axis.columnas.validation import direction_properties, is_pending, key, number, pending, validate_properties
+from axis.columnas.validation import DesignFailure, failure, require_verified
+from axis.columnas.limits import minimum_eccentricities
 
 
 def governing_bd(row, factors, *, groups=None):
@@ -51,10 +53,11 @@ def compute_demand_delta(props, cm_results, esfuerzos, segundo_orden, bd_results
             cm = cm_values.get(case_key(row))
             if cm is None or is_pending(cm):
                 raise ValueError("Falta Cm para la combinación/estado de esta demanda.")
+            orders = {direction: stability.get((*key(row), direction)) for direction in ("X", "Y")}
+            result.update(minimum_eccentricities(prop, orders, pu > 0))
             for direction, inertia, axis in (("X", "Iy", 3), ("Y", "Ix", 2)):
                 order = stability.get((*key(row), direction))
-                if order is None or is_pending(order):
-                    raise ValueError("Falta comprobar ejes, estabilidad o esbeltez.")
+                require_verified(order, "Falta comprobar ejes, estabilidad o esbeltez.")
                 if order.get("Arriostrado") != "Si":
                     raise ValueError("Bd axial y δns requieren pórtico arriostrado; verificación con traslación pendiente.")
                 cm_value = number(cm.get(f"Cm_{direction}"), "Cm", positive=True)
@@ -69,6 +72,8 @@ def compute_demand_delta(props, cm_results, esfuerzos, segundo_orden, bd_results
                 delta = calc_delta(cm_value, pu, pc)
                 result.update({f"EI_{direction}": ei, f"Pc_{direction}": pc,
                                f"Delta_{direction}": 1.0 if order.get("Ignorar_2do_Orden") == "Si" else delta})
+        except DesignFailure as exc:
+            result.update(failure(exc))
         except (ValueError, TypeError, KeyError, OverflowError) as exc:
             result.update(pending(exc))
         results.append(result)

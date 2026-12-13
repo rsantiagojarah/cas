@@ -5,6 +5,7 @@ from axis.interaction import InteractionSurface
 from axis.columnas.axes import diagram_force
 from axis.columnas.demands import design_vectors, index_envelopes
 from axis.columnas.validation import is_pending, key, number, pending
+from axis.columnas.validation import DesignFailure, failure, require_verified
 from axis.columnas.capacity_batches import prepare_capacities
 
 
@@ -30,8 +31,7 @@ def compute_pm_verification(esfuerzos_finales, asignaciones, diagramas_nominales
         try:
             if available is not None and identity not in available:
                 raise ValueError("Sin propiedades para la columna/piso.")
-            if is_pending(row):
-                raise ValueError(row.get("Motivo", "Magnificación pendiente."))
+            require_verified(row, "Magnificación pendiente.")
             matches = assignments.get(identity[1], [])
             if len(matches) != 1:
                 raise ValueError("Falta asignación de diagramas o existen asignaciones duplicadas.")
@@ -81,6 +81,8 @@ def compute_pm_verification(esfuerzos_finales, asignaciones, diagramas_nominales
             result.update(worst, Design_Cases=evaluations, Metodo=method, Motivo="")
             passes = _ratio_float(worst["Ratio"]) <= 1
             result.update(Cumple="Si" if passes else "No", Estado="CUMPLE" if passes else "NO CUMPLE")
+        except DesignFailure as exc:
+            result.update(failure(exc), Cumple="No")
         except Exception as exc:
             result.update(pending(exc))
         results.append(result)
@@ -106,13 +108,13 @@ def compute_pm_summary(verificacion):
         unknown = [r for r in rows if is_pending(r) or r.get("Cumple") not in ("Si", "No")]
         checked = [r for r in rows if r not in unknown]
         failing = [r for r in checked if r["Cumple"] == "No"]
-        ratio = max((_ratio_float(r["Ratio"]) for r in checked), default=None)
+        ratio = max((_ratio_float(r["Ratio"]) for r in checked if r.get("Ratio") is not None), default=None)
         state = "NO CUMPLE" if failing else "SIN VERIFICAR" if unknown else "CUMPLE"
         governing = max(checked, key=lambda r: _ratio_float(r["Ratio"])) if checked else {}
         summary.append({"Story": story, "Unique_Name": rows[0].get("Unique_Name", un),
                         "Ratio_Max": "inf" if ratio is not None and math.isinf(ratio) else ratio,
                         "Cumple": "No" if failing else "SV" if unknown else "Si", "Estado": state,
-                        "Motivo": "; ".join(dict.fromkeys(r.get("Motivo", "") for r in unknown)),
+                        "Motivo": "; ".join(dict.fromkeys(r.get("Motivo", "") for r in [*failing, *unknown] if r.get("Motivo"))),
                         "Pendientes": len(unknown), "Station": governing.get("Station", ""),
                         "Load_Case": governing.get("Load_Case", ""), "Step_Type": governing.get("Step_Type", "")})
     return sorted(summary, key=lambda r: -_ratio_float(r["Ratio_Max"]))

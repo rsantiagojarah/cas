@@ -14,6 +14,7 @@ def model(units="m", factors=None, material_override=""):
     data = ["S1", "C1", *(factors or [0.9, 0.8, 1.2, 0.7])]
     section = NS(GetTypeOAPI=lambda name: (8, 0),
                  GetSectProps=lambda name: (0.12*scale**2, 0, 0, 0, 0.0016*scale**4, 0.0009*scale**4, *([0]*6), 0),
+                 GetRectangle=lambda name: ("", "CONC", .3*scale, .4*scale, 0, "", "", 0),
                  GetMaterial=lambda name: ("CONC", 0), GetRebarColumn=lambda name: ("REBAR", "TIES", 0))
     material = NS(GetTypeOAPI=lambda name: (6 if name == "REBAR" else 2, 0, 0),
                   GetOConcrete_1=lambda name: ((280 if name == "OVERRIDE" else 210)/stress, False, *([0]*8), 0),
@@ -51,6 +52,15 @@ def test_material_overwrite_is_the_effective_concrete_and_rebar_remains_separate
     assert rows[0]["fc"] == pytest.approx(280) and rows[0]["fy"] == pytest.approx(4200)
     assert source["S1"]["C1"]["concrete"] == "OVERRIDE"
     assert source["S1"]["C1"]["rebar"] == "REBAR"
+
+
+@pytest.mark.parametrize("force,length,scale", [("kN", "m", 1), ("kgf", "cm", 100)])
+def test_minimum_moment_depths_use_native_rectangle_dimensions_and_units(force, length, scale):
+    sap = model(length)
+    sap.PropFrame.GetRectangle = lambda name: ("", "CONC", .3*scale, .4*scale, 0, "", "", 0)
+    rows, _ = read(sap, force, length)
+    assert rows[0]["h2"] == pytest.approx(30) and rows[0]["h3"] == pytest.approx(40)
+    assert "GetRectangle" in rows[0]["Depth_Source"]
 
 
 def test_zero_automatic_values_are_pending_without_assuming_k_one_or_story_height():

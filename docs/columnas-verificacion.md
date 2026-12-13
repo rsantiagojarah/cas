@@ -118,3 +118,33 @@ Las regresiones automáticas usan archivos temporales y dobles de ETABS con COM 
 Incluyen fórmula/dominio de δ, parser común, propiedades inválidas, ejes girados,
 envolventes, extremo superior gobernante, columnas omitidas, rollback de importación,
 datos desactualizados y reporte sin recálculo.
+# Correcciones normativas de mínimos y esbeltez
+
+El cálculo de columnas incorpora E.060 10.12.3.2 en el procedimiento de magnificación
+de elementos a compresión cuya esbeltez no se puede ignorar. Para cada eje se aplica
+`Mmin = Pu*(0.015 + 0.03*h)`, con Pu en tf, h en m y Mmin en tf·m, antes de multiplicar
+por el delta correspondiente. Se conservan los momentos mayores y el signo conocido.
+Si un momento es cero se comprueban ambos sentidos como hipótesis de diseño; no se
+atribuye un signo nuevo a la fila importada. Con ambos momentos nulos se comprueban
+las cuatro combinaciones de signos. Cm=1 cuando ambos extremos del eje tienen momento nulo.
+
+`h2` y `h3` son dimensiones en cm paralelas a los ejes locales +2 y +3 de ETABS:
+M2 utiliza h3, y M3 utiliza h2. El contorno CAD confirmado se gira a esos ejes para
+obtenerlas. Sin CAD, la importación rectangular usa GetRectangle (t3 paralelo a +2,
+t2 paralelo a +3); para otras formas se pueden declarar con
+`cas columna props <UN> --actualizar --h2 <cm> --h3 <cm>`.
+No se infieren dimensiones rectangulares a partir de Ag o las inercias. Si una dimensión
+necesaria no está disponible, el resultado queda SIN VERIFICAR.
+
+Las envolventes Max/Min mantienen sus límites firmados importados y aplican el mínimo
+al axial de cada hipótesis de diseño, utilizando la cota común de magnificación.
+El resultado guarda los momentos originales ETABS, los mínimos magnificados y los casos
+comprobados. Los reportes presentan esos resultados sin recalcularlos.
+
+E.060 10.11.5 se comprueba por eje: un elemento sometido a compresión con `klu/r > 100`
+queda NO CUMPLE, incluso si su demanda P-M es pequeña. El incumplimiento conserva su
+motivo en magnificación, verificación y resumen; no se transforma en falta de datos.
+El valor 100 se admite. Los resultados anteriores a esta corrección requieren ejecutar
+`cas columna diseno` de nuevo antes de emitir un reporte verificable.
+
+Referencias: [E.060, 10.12.3.2 y 10.11.5](https://cdn.www.gob.pe/uploads/document/file/2686419/E.060%20Concreto%20Armado%20DS%20N%C2%B0%20010-2009.pdf#page=82).

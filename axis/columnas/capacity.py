@@ -4,6 +4,7 @@ from axis.interaction import InteractionSurface
 from axis.columnas.axes import diagram_force
 from axis.columnas.extremos import _get_station_data
 from axis.columnas.validation import is_pending, key, pending
+from axis.columnas.validation import DesignFailure, failure, require_verified
 
 
 def compute_nominal_moments(esfuerzos_finales, asignaciones, diagramas_nominales, frames=None):
@@ -20,6 +21,8 @@ def compute_nominal_moments(esfuerzos_finales, asignaciones, diagramas_nominales
                   "Mn2_Inf": None, "Mn3_Inf": None, "Mn2_Sup": None, "Mn3_Sup": None,
                   "Estado": "VERIFICADO", "Motivo": ""}
         try:
+            for row in rows:
+                require_verified(row, "Solicitaciones o magnificación pendientes.")
             if any(is_pending(row) for row in rows):
                 raise ValueError("Solicitaciones o magnificación pendientes.")
             matches = assignments.get(un, [])
@@ -45,6 +48,8 @@ def compute_nominal_moments(esfuerzos_finales, asignaciones, diagramas_nominales
                 result[f"Mn3_{label}"] = _get_mn(surface, p, m3, "m3") if m3 else 0
                 if result[f"Mn2_{label}"] is None or result[f"Mn3_{label}"] is None:
                     raise ValueError("Capacidad nominal fuera del dominio o dirección no cubierta.")
+        except DesignFailure as exc:
+            result.update(failure(exc))
         except Exception as exc:
             result.update(pending(exc))
         results.append(result)

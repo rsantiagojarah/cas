@@ -18,6 +18,12 @@ def compute_seismic_states(mn_results: list[dict]) -> list[dict]:
 
     results = []
     for (story, un, lc), group in groups.items():
+        failed = next((r for r in group if r.get("Estado") == "NO CUMPLE"), None)
+        if failed is not None:
+            results.append({"Story": story, "Unique_Name": un, "Load_Case": lc,
+                            "Mn2_Inf": None, "Mn2_Sup": None, "Mn3_Inf": None, "Mn3_Sup": None,
+                            "Estado": "NO CUMPLE", "Motivo": failed["Motivo"]})
+            continue
         if any(r.get("Estado") == "SIN VERIFICAR" for r in group):
             results.append({"Story": story, "Unique_Name": un, "Load_Case": lc,
                             "Mn2_Inf": None, "Mn2_Sup": None, "Mn3_Inf": None, "Mn3_Sup": None,

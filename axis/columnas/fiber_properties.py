@@ -21,3 +21,8 @@ def check_fiber_properties(prop, assignment, bundle):
             raise ValueError(f"Propiedad {name}={actual:g} distinta de CAD/fibras ({value:g}); actualice columna props.")
     if abs(inertia[0, 1]) > 1e-6 * math.sqrt(inertia[0, 0] * inertia[1, 1]):
         raise ValueError("I23 no nulo: la superficie es válida, pero el método de esbeltez requiere ejes principales.")
+    points = np.asarray([point for outer, _ in definition["regions"] for point in outer], dtype=float)
+    depths = np.ptp(points @ rotation.T, axis=0)
+    if not np.isfinite(depths).all() or (depths <= 0).any():
+        raise ValueError("Dimensiones CAD inválidas para el momento mínimo.")
+    return {"h2": float(depths[0]), "h3": float(depths[1]), "Depth_Source": "contorno CAD en ejes locales ETABS"}

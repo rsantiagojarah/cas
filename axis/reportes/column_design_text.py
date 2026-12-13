@@ -36,19 +36,28 @@ def render_stage(data, stage):
         columns = ("Story", "Unique_Name", "k", "lu", "k2", "k3", "lu2", "lu3", "Ix", "Iy", "Ag", "Ec", "Bd", "fc", "fy")
     if stage == "props" and any(row.get("Bd_Mode") == "automatic" for row in rows):
         columns = (*columns, "Bd_Mode")
+    if stage == "props" and any(row.get("h2") or row.get("h3") for row in rows):
+        columns = (*columns, "h2", "h3", "Depth_Source")
     if stage in ("cm", "delta") and any("Output_Case" in row for row in rows):
         columns = (*columns[:2], "Output_Case", "Step_Type", *columns[2:])
         if stage == "delta":
             columns = (*columns[:2], "Station", *columns[2:], "Pu_sost_tf", "Bd", "Bd_Source", "Governing_Step")
-    if any(row.get("Estado") == "SIN VERIFICAR" for row in rows):
+    if stage == "esfuerzos_finales" and any(row.get("M2_Min_tf_m") or row.get("M3_Min_tf_m") for row in rows):
+        columns = (*columns, "M2_Min_tf_m", "M3_Min_tf_m")
+    if any(row.get("Estado") in ("SIN VERIFICAR", "NO CUMPLE") for row in rows):
         columns = (*columns, "Estado", "Motivo")
     note = ""
     if stage == "delta":
-        note = "\n  δns=Cm/[1-Pu/(0.75Pc)] ≥1; Pu/Pc en kgf. X/Y identifican flexión local 2/3.\n"
+        note = "\n  δns=Cm/[1-Pu/(0.75Pc)] ≥1; Pu/Pc en kgf. X corresponde a M3; Y a M2.\n"
         if any(str(row.get("Step_Type", "")).upper() in ("MAX", "MIN") for row in rows):
             note += "  Max/Min: la mayor compresión de la misma estación/combinación gobierna la cota de magnificación.\n"
     elif stage == "estados_sismicos":
         note = "\n  Capacidades Mn informativas; no sustituyen las solicitaciones de ETABS.\n"
+    elif stage == "segundo_orden":
+        note = "\n  E.060 10.11.5: klu/r ≤100 para elementos a compresión; excederlo es NO CUMPLE.\n"
+    elif stage == "esfuerzos_finales":
+        note = "\n  E.060 10.12.3.2: Mmín=Pu(0.015+0.03h), h en m, antes de δ; mínimos tabulados ya magnificados.\n"
+        note += "  Se conserva el signo; cero se verifica en ambos sentidos. Max/Min aplica mínimos a sus hipótesis P-M.\n"
     elif stage == "resumen_pm":
         ok = sum(row.get("Cumple") == "Si" for row in rows)
         failed = sum(row.get("Cumple") == "No" for row in rows)

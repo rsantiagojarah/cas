@@ -1,6 +1,7 @@
 """Hipótesis de diseño de envolventes completas; nunca se atribuye simultaneidad física."""
 from itertools import product
 from axis.columnas.validation import key, number
+from axis.columnas.limits import minimum_design_vectors
 
 
 def station_key(row):
@@ -38,7 +39,10 @@ def index_envelopes(rows):
 
 def design_vectors(row, all_rows, *, groups=None):
     if str(row.get("Step_Type", "")).strip().upper() not in {"MAX", "MIN"}:
-        return [(number(row.get("P"), "P"), number(row.get("M2"), "M2"), number(row.get("M3"), "M3"))], "simultánea"
+        vectors = [(number(row.get("P"), "P"), number(row.get("M2"), "M2"), number(row.get("M3"), "M3"))]
+        adjusted = minimum_design_vectors(vectors, row)
+        method = "simultánea" if adjusted == vectors else "hipótesis E.060 10.12.3.2; signo nulo: ambos sentidos"
+        return adjusted, method
     group = groups.get(envelope_key(row), []) if groups is not None else [r for r in all_rows if envelope_key(r) == envelope_key(row)]
     maxima = [r for r in group if str(r.get("Step_Type", "")).strip().upper() == "MAX"]
     minima = [r for r in group if str(r.get("Step_Type", "")).strip().upper() == "MIN"]
@@ -50,4 +54,8 @@ def design_vectors(row, all_rows, *, groups=None):
         if lo > hi:
             raise ValueError(f"Extremos invertidos de {name}.")
         intervals.append(sorted({lo, hi}))
-    return list(product(*intervals)), "cota rectangular de diseño Max/Min; no simultaneidad física"
+    coefficients = dict(row)
+    for name in ("Min_Ecc_M2_m", "Min_Ecc_M3_m"):
+        coefficients[name] = max(number(r.get(name, 0), name, nonnegative=True) for r in group)
+    vectors = minimum_design_vectors(list(product(*intervals)), coefficients)
+    return vectors, "cota rectangular de diseño Max/Min; no simultaneidad física; mínimos E.060 si corresponden"

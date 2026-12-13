@@ -114,7 +114,7 @@ def _calc_cm_max(
         if abs(m2) > 1e-10:
             cm = max(0.4, min(1.0, 0.6 + 0.4 * (m1 / m2)))
         else:
-            cm = 0.6
+            cm = 1.0  # Con extremos nulos no existe M1/M2; el mínimo de 10.12.3.2 usa Cm=1.
 
         if cm > best_cm:
             best_cm = cm

@@ -9,6 +9,7 @@ import tempfile
 
 from axis.core.database import read_csv, read_json
 from axis.data.json_values import serializable
+from axis.columnas.limits import CALCULATION_VERSION
 
 
 INPUTS = ("col_props", "col_esfuerzos", "col_story_forces", "col_drifts", "col_alturas", "col_factor_r", "col_asignaciones", "col_casos_bd")
@@ -92,6 +93,7 @@ def load_design(project):
     if not path.exists():
         raise ValueError("Sin diseño guardado verificable. Ejecute cas columna diseno.")
     data = json.loads(path.read_text(encoding="utf-8"))
-    if data.get("schema_version") != 1 or data.get("inputs_hash") != fingerprint(read_inputs(project)):
+    if (data.get("schema_version") != 1 or data.get("calculation_version") != CALCULATION_VERSION
+            or data.get("inputs_hash") != fingerprint(read_inputs(project))):
         raise ValueError("Los datos cambiaron o el resultado es antiguo. Ejecute cas columna diseno.")
     return data

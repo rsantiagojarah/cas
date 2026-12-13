@@ -30,7 +30,7 @@ def snapshot(live=0.25):
                            "H": {"type": 0, "members": [dict(kind=0, name="D", factor=0.9)]}},
           "cases": {"D": dict(type=1, fraction=1), "L": dict(type=1, fraction=live)}}
     prop = dict(Story="S1", Unique_Name="C1", k=1, lu=400, Ix=100000, Iy=100000, Ag=1200,
-                Ec=200000, fc=210, fy=4200, Bd=None)
+                Ec=200000, fc=210, fy=4200, Bd=None, h2=30, h3=40)
     tables = {"col_props": [property_state(prop)], "col_esfuerzos": forces, "col_casos_bd": cases,
               "col_alturas": [dict(Story="S1", Height=4)],
               "col_story_forces": [dict(Story="S1", Output_Case="SX", P=100, VX=50, VY=0),

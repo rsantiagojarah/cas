@@ -2,6 +2,21 @@
 import math
 
 
+class DesignFailure(ValueError):
+    """Incumplimiento normativo comprobado, distinto de datos pendientes."""
+
+
+def failure(reason):
+    return {"Estado": "NO CUMPLE", "Motivo": str(reason)}
+
+
+def require_verified(row, message):
+    if row is not None and row.get("Estado") == "NO CUMPLE":
+        raise DesignFailure(row.get("Motivo") or message)
+    if row is None or is_pending(row):
+        raise ValueError((row or {}).get("Motivo") or message)
+
+
 def number(value, name, *, positive=False, nonnegative=False):
     if isinstance(value, bool) or value is None or str(value).strip() == "":
         raise ValueError(f"Falta {name}.")
@@ -34,6 +49,9 @@ def validate_properties(prop):
         number(prop.get("Bd"), "Bd", nonnegative=True)
     for name in ("Ix", "Iy"):
         number(prop.get(name, prop.get("I")), name, positive=True)
+    for name in ("h2", "h3"):
+        if prop.get(name) is not None and str(prop[name]).strip():
+            number(prop[name], name, positive=True)
     return prop
 
 

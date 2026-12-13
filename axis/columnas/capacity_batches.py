@@ -9,7 +9,7 @@ from axis.sections.query_cache import prefetch_requests
 def prepare_capacities(forces, assignments, groups, bundles):
     queries, processed = {}, set()
     for row in forces:
-        if is_pending(row):
+        if is_pending(row) or row.get("Estado") == "NO CUMPLE":
             continue
         matches = assignments.get(str(row.get("Unique_Name", "")).strip().upper(), [])
         if len(matches) != 1:

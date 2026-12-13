@@ -7,7 +7,7 @@ from axis.columnas.validation import number
 def parse_updates(arguments):
     args = list(arguments)
     aliases = {"ix": "Ix", "iy": "Iy", "ag": "Ag", "ec": "Ec", "bd": "Bd"}
-    allowed = {"k", "lu", "k2", "k3", "lu2", "lu3", "Ix", "Iy", "Ag", "Ec", "Bd", "fc", "fy"}
+    allowed = {"k", "lu", "k2", "k3", "lu2", "lu3", "Ix", "Iy", "Ag", "Ec", "Bd", "fc", "fy", "h2", "h3"}
     try:
         if not args or len(args) % 2:
             raise ValueError("Use pares --parametro valor.")

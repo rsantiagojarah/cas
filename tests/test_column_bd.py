@@ -17,7 +17,7 @@ def force(case="G", p=-118, station=0, step="", un="C1", **extra):
 
 def prop(un="C1", **extra):
     return dict(Story="S1", Unique_Name=un, Bd_Mode="automatic", k=1, lu=400, Ix=100000, Iy=100000,
-                Ag=1200, Ec=200000, fc=210, fy=4200, **extra)
+                Ag=1200, Ec=200000, fc=210, fy=4200, h2=30, h3=40, **extra)
 
 
 def context(live=0):

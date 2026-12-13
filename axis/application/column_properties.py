@@ -6,7 +6,7 @@ from axis.core.database import read_csv, read_json
 from axis.data.column_project import encode_csv, encode_json, publish
 
 
-PROPERTY_FIELDS = {"k", "lu", "k2", "k3", "lu2", "lu3", "Ix", "Iy", "Ag", "Ec", "Bd", "fc", "fy"}
+PROPERTY_FIELDS = {"k", "lu", "k2", "k3", "lu2", "lu3", "Ix", "Iy", "Ag", "Ec", "Bd", "fc", "fy", "h2", "h3"}
 
 
 def merge_imported_properties(snapshot, existing, previous, bd=None):
@@ -50,6 +50,8 @@ def update_properties(project, names, values, story=None):
         if "lu" in values:
             row.update(lu2=None, lu3=None)
         row.update(values)
+        if "h2" in values or "h3" in values:
+            row["Depth_Source"] = "usuario: dimensiones locales en cm"
         if "Bd" in values:
             row["Bd_Mode"] = "manual"
         updated = property_state(row)

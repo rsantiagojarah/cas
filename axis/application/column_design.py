@@ -10,6 +10,7 @@ from axis.columnas.analysis import (
 from axis.columnas.validation import key, number, pending
 from axis.columnas.sustained import compute_bd
 from axis.columnas.cm import compute_case_cm
+from axis.columnas.limits import CALCULATION_VERSION
 from axis.data.column_project import encode_csv, encode_json, fingerprint, publish, read_inputs
 
 
@@ -78,16 +79,17 @@ def run_column_design(project, *, through="resumen_pm", scope="all", progress=No
         if counts[key(row)] != 1:
             row.update(pending("Propiedades duplicadas para la misma columna y piso."))
     assignments = inputs["col_asignaciones"]
-    if fiber_sections:
+    section_geometry = fiber_sections or inputs.get("fibers", {}).get("sections", {})
+    if section_geometry:
         from axis.columnas.fiber_properties import check_fiber_properties
 
         by_name = {str(row["Unique_Name"]).strip().upper(): row for row in assignments}
         for prop in props:
             assignment = by_name.get(key(prop)[1], {})
-            bundle = fiber_sections.get(assignment.get("Diagrama_Ultimo"))
+            bundle = section_geometry.get(assignment.get("Diagrama_Ultimo"))
             if bundle is not None:
                 try:
-                    check_fiber_properties(prop, assignment, bundle)
+                    prop.update(check_fiber_properties(prop, assignment, bundle))
                 except (ValueError, TypeError, KeyError) as exc:
                     prop.update(pending(exc))
     nominal = {k[:-8]: v for k, v in inputs["diagramas"].items() if k.endswith("_nominal")}
@@ -101,7 +103,7 @@ def run_column_design(project, *, through="resumen_pm", scope="all", progress=No
         lambda: compute_q_table(inputs["col_story_forces"], inputs["col_drifts"], inputs["col_alturas"],
                                 number(r.get("R_X"), "R_X", positive=True), number(r.get("R_Y"), "R_Y", positive=True)),
         lambda: compute_slenderness(forces, inputs["col_alturas"]),
-        lambda: compute_second_order(tables["esbeltez"], props, tables["q"], inputs["axes"]),
+        lambda: compute_second_order(tables["esbeltez"], props, tables["q"], inputs["axes"], forces),
         lambda: (compute_case_cm if automatic_bd else compute_cm)(forces, tables["segundo_orden"]),
         lambda: compute_delta(props, tables["cm"], forces, tables["segundo_orden"], bd_results=tables.get("bd")),
         lambda: compute_final_forces(forces, tables["delta"]),
@@ -131,7 +133,7 @@ def run_column_design(project, *, through="resumen_pm", scope="all", progress=No
             break
     states = [row.get("Estado") for row in tables.get("resumen_pm", [])]
     state = "NO CUMPLE" if "NO CUMPLE" in states else "CUMPLE" if states and set(states) == {"CUMPLE"} else "SIN VERIFICAR"
-    data = {"schema_version": 1, "inputs_hash": signature, "inputs": inputs, "tables": tables,
+    data = {"schema_version": 1, "calculation_version": CALCULATION_VERSION, "inputs_hash": signature, "inputs": inputs, "tables": tables,
             "through": through, "scope": scope, "state": state, "capacity_states_role": "información de resistencias Mn; no son demandas"}
     if fingerprint(read_inputs(project)) != signature:
         raise ValueError("Los datos cambiaron durante el cálculo; no se publicaron resultados.")

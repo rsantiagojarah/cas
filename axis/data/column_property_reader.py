@@ -12,7 +12,7 @@ def capture_properties(sap, forces, force_unit, length_unit):
     targets = sorted({(row["Story"], row["Unique_Name"]) for row in forces})
     for story, name in targets:
         row = dict(Story=story, Unique_Name=name, k=None, lu=None, k2=None, k3=None, lu2=None, lu3=None,
-                   Ix=None, Iy=None, Ag=None, Ec=None, Bd=None, fc=None, fy=None)
+                   Ix=None, Iy=None, Ag=None, Ec=None, Bd=None, fc=None, fy=None, h2=None, h3=None)
         source = {"issues": [], "section": None, "concrete": None, "rebar": None,
                   "units": {"force": force_unit, "length": length_unit}, "normalized_units": "kgf, cm"}
         try:
@@ -24,8 +24,21 @@ def capture_properties(sap, forces, force_unit, length_unit):
                     raise ValueError("Sección automática/no prismática: no hay propiedades únicas para toda la columna.")
                 geometry = api_values(sap.PropFrame.GetSectProps(section), "PropFrame.GetSectProps", 6)
                 material = api_values(sap.PropFrame.GetMaterial(section), "PropFrame.GetMaterial")[0]
-                sections[section] = (geometry, material)
-            geometry, material = sections[section]
+                depths = {}
+                if shape == 8:
+                    try:
+                        rectangle = api_values(sap.PropFrame.GetRectangle(section), "PropFrame.GetRectangle", 4)
+                        depths = dict(h2=number(rectangle[2], "t3", positive=True) * length,
+                                      h3=number(rectangle[3], "t2", positive=True) * length,
+                                      Depth_Source="ETABS GetRectangle: t3=local 2; t2=local 3")
+                    except Exception as exc:
+                        depths = {"depth_issue": str(exc)}
+                sections[section] = (geometry, material, depths)
+            geometry, material, depths = sections[section]
+            if "depth_issue" in depths:
+                source["issues"].append("Dimensiones para momento mínimo: " + depths["depth_issue"])
+            else:
+                row.update(depths)
             row.update(Ag=number(geometry[0], "Ag", positive=True) * length ** 2,
                        Ix=number(geometry[4], "I22", positive=True) * length ** 4,
                        Iy=number(geometry[5], "I33", positive=True) * length ** 4)

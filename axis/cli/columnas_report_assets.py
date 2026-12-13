@@ -20,8 +20,15 @@ def _generar_docx_columnas(
     md_partes: list[str],
     docx_path: str,
     imagenes: list[tuple[str, str]] | None = None,
+    report: dict | None = None,
 ) -> str | None:
     """Genera Word reutilizando el estilo de sismo e inserta imágenes P-M al final."""
+    if report is not None:
+        try:
+            from axis.reportes.column_docx import create_column_docx
+        except ImportError:
+            return None
+        return create_column_docx(report, docx_path, imagenes)
     try:
         from axis.reportes.docx_sismo import generar_docx_sismo
         from docx import Document
@@ -65,10 +72,9 @@ def _imagenes_diagramas_columnas(
         un = str(a.get("Unique_Name", "")).strip().upper()
         if not un or un not in props_unique:
             continue
-        for k in ("Diagrama_Nominal", "Diagrama_Ultimo"):
-            s = str(a.get(k, "")).strip()
-            if s:
-                section_names.add(s)
+        selected = str(a.get("Diagrama_Ultimo") or a.get("Diagrama_Nominal") or "").strip()
+        if selected:
+            section_names.add(selected)
 
     imagenes: list[tuple[str, str]] = []
     md_bloques: list[str] = []
@@ -92,10 +98,7 @@ def _imagenes_diagramas_columnas(
         p_rango = surface.p_bounds()
         img_path = results_dir / f"columnas_reporte_{_sanitize_section(section_name)}_pm.png"
         cols_txt = ", ".join(sorted(uns))
-        subtit = (
-            f"Diagrama {section_name} ({tipo_sup}) — {len(puntos)} pts — "
-            f"{len(puntos_esfuerzo)} esfuerzos — {axial_range_caption(*p_rango)} — cols: {cols_txt}"
-        )
+        subtit = f"Sección {section_name} — Resistencia de diseño" if tipo_sup == "ultimo" else f"Sección {section_name} — Resistencia nominal"
         try:
             save_superficie_interaccion(
                 puntos,

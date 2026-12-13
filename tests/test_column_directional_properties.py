@@ -18,7 +18,7 @@ from axis.data.column_project import encode_csv, encode_json, publish
 
 def prop(**changes):
     row = dict(Story="S1", Unique_Name="C1", k2=0.7, k3=1.2, lu2=240, lu3=270,
-               Ix=160000, Iy=90000, Ag=1200, Ec=250000, fc=210, fy=4200, Bd=0.5)
+               Ix=160000, Iy=90000, Ag=1200, Ec=250000, fc=210, fy=4200, Bd=0.5, h2=30, h3=40)
     return dict(row, **changes)
 
 

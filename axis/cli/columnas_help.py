@@ -21,7 +21,9 @@ ATAJOS:
   Rust se usa automáticamente si está instalado; las superficies sin cambios se reutilizan entre ejecuciones.
   cas columna etabs-diseno [R_X R_Y] [diagrama_default] [--combinaciones U1,U2] [--cad columnas.json]
       [--bd auto|valor] [--fraccion-viva 0..1] [--fraccion-caso CASO=fraccion,OTRO=fraccion]
-  cas columna report [nombre]
+  cas columna report [nombre] [--compacto|--completo]
+  Predeterminado: Word compacto con nueve pasos, matriz, casos críticos y anexo íntegro CSV/JSON/ZIP.
+  --completo conserva la presentación exhaustiva anterior; los cálculos y el dictamen guardado no cambian.
 
 PREPARACIÓN:
   etabs-import lee Ag, I22/I33, fc, Ec y fy efectivos; k2/k3 y lu2/lu3 desde factores nativos por dirección.
@@ -39,6 +41,9 @@ PREPARACIÓN:
   cas columna props <UN> --actualizar --bd <valor> [--k2 ... --k3 ... --lu2 ... --lu3 ...]
   cas columna props-bulk <UN...|--todas> --actualizar --bd <valor>
   --actualizar modifica solo los campos indicados, conserva Ec importado y permite completar datos pendientes.
+  --h2 <cm> --h3 <cm> indican dimensiones paralelas a +2/+3 para el momento mínimo E.060 10.12.3.2.
+  Se leen del CAD en ejes ETABS o de GetRectangle; no se deducen suponiendo una sección rectangular.
+  El cálculo conserva signos y verifica ambos sentidos si el momento es cero; esbeltez >100: NO CUMPLE.
   cas columna props <UN> --k2 <k2> --k3 <k3> --lu2 <cm> --lu3 <cm> --ix <I22> --iy <I33> --ag <Ag> --bd <Bd>
   cas columna props <UN> --dos-inercias <k> <lu> <Ix> <Iy> <Ag> <Bd> [fc fy]
   cas columna props <UN> --una-inercia <k> <lu> <I> <Ag> <Bd> [fc fy]

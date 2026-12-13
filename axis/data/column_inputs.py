@@ -11,7 +11,7 @@ def write_column_csv(project, rows, kind, fieldnames=None):
                 if row.get("Estado") != "SIN VERIFICAR":
                     validate_properties(row)
                 else:
-                    for name in ("k", "lu", "k2", "k3", "lu2", "lu3", "Ix", "Iy", "Ag", "Ec", "Bd", "fc", "fy"):
+                    for name in ("k", "lu", "k2", "k3", "lu2", "lu3", "Ix", "Iy", "Ag", "Ec", "Bd", "fc", "fy", "h2", "h3"):
                         if row.get(name) is not None and str(row[name]).strip():
                             number(row[name], name, positive=name != "Bd", nonnegative=name == "Bd")
             elif kind == "col_esfuerzos":

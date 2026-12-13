@@ -2,6 +2,8 @@
 from axis.columnas.validation import direction_properties, is_pending, key, number, pending, validate_properties
 from axis.columnas.magnification import calc_ei as _calc_ei, calc_pc as _calc_pc, calc_delta as _calc_delta
 from axis.columnas.demand_magnification import compute_demand_delta
+from axis.columnas.limits import minimum_eccentricities
+from axis.columnas.validation import DesignFailure, failure, require_verified
 
 
 def compute_delta(props, cm_results, esfuerzos, segundo_orden, bd_results=None):
@@ -28,6 +30,8 @@ def compute_delta(props, cm_results, esfuerzos, segundo_orden, bd_results=None):
             cm = cm_map.get(identity)
             if cm is None or is_pending(cm):
                 raise ValueError("Falta un Cm válido para esta columna/piso.")
+            orders = {direction: second.get((*identity, direction)) for direction in ("X", "Y")}
+            result.update(minimum_eccentricities(prop, orders, pu > 0))
             for direction, inertia in (("X", "Iy"), ("Y", "Ix")):
                 ei = _calc_ei(number(prop["Ec"], "Ec"), number(prop.get(inertia, prop.get("I")), inertia), float(prop["Bd"]))
                 k, lu = direction_properties(prop, 3 if direction == "X" else 2)
@@ -35,13 +39,14 @@ def compute_delta(props, cm_results, esfuerzos, segundo_orden, bd_results=None):
                 cm_value = number(cm.get(f"Cm_{direction}"), "Cm", positive=True)
                 result.update({f"EI_{direction}": ei, f"Pc_{direction}": pc, f"Cm_{direction}": cm_value})
                 order = second.get((*identity, direction))
-                if order is None or is_pending(order):
-                    raise ValueError("Falta comprobar ejes, estabilidad o esbeltez.")
+                require_verified(order, "Falta comprobar ejes, estabilidad o esbeltez.")
                 calculated = _calc_delta(cm_value, pu, pc)
                 if order.get("Arriostrado") != "Si":
                     raise ValueError("Pórtico con traslación: requiere análisis de segundo orden según E.060 10.13.")
                 value = 1.0 if order.get("Ignorar_2do_Orden") == "Si" else calculated
                 result[f"Delta_{direction}"] = value
+        except DesignFailure as exc:
+            result.update(failure(exc))
         except (ValueError, TypeError, KeyError, OverflowError) as exc:
             result.update(pending(exc))
         results.append(result)

@@ -100,4 +100,5 @@ def property_columns(rows):
     directional = any(str(row.get(name) or "").strip() for row in rows for name in ("k2", "k3", "lu2", "lu3"))
     fields = ["k", "lu", "k2", "k3", "lu2", "lu3"] if directional else ["k", "lu"]
     mode = ["Bd_Mode"] if any(row.get("Bd_Mode") for row in rows) else []
-    return ["N", "Story", "Unique_Name", *fields, "Ix", "Iy", "Ag", "Ec", "Bd", *mode, "fc", "fy", "Estado", "Motivo"]
+    depths = ["h2", "h3", "Depth_Source"] if any(row.get("h2") or row.get("h3") for row in rows) else []
+    return ["N", "Story", "Unique_Name", *fields, "Ix", "Iy", "Ag", "Ec", "Bd", *mode, "fc", "fy", *depths, "Estado", "Motivo"]

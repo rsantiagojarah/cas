@@ -2,11 +2,20 @@
 import math
 from axis.columnas.axes import global_directions
 from axis.columnas.validation import direction_properties, key, number, pending, validate_properties
+from axis.columnas.validation import failure
+from axis.columnas.limits import SLENDERNESS_LIMIT
 
 
-def compute_second_order(esbeltez, props, q_results, frames=None):
+def compute_second_order(esbeltez, props, q_results, frames=None, esfuerzos=None):
     props_map = {key(p): p for p in props}
     q_map = {(r["Story"], r["Direction"]): r for r in q_results}
+    compressed = None if esfuerzos is None else set()
+    for force in esfuerzos or []:
+        try:
+            if number(force.get("P"), "P") < 0:
+                compressed.add(key(force))
+        except (ValueError, TypeError):
+            pass  # La demanda inválida conserva su estado pendiente en las etapas posteriores.
     results = []
     for row in esbeltez:
         prop = props_map.get(key(row))
@@ -37,6 +46,8 @@ def compute_second_order(esbeltez, props, q_results, frames=None):
                 result.update(Arriostrado="Si" if braced else "No", k=k, I=value_i, r=radius, lu=lu,
                               **{"M1/M2": ratio, "34-12(M1/M2)": limit, "(k*lu)/r": slender},
                               Ignorar_2do_Orden="Si" if (slender <= limit if braced else slender < 22) else "No")
+                if slender > SLENDERNESS_LIMIT and (compressed is None or key(row) in compressed):
+                    result.update(failure(f"E.060 10.11.5: klu/r={slender:.6g} > 100 en flexión local {direction}."))
             except (ValueError, TypeError, KeyError) as exc:
                 result.update(pending(exc))
             results.append(result)
