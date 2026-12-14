@@ -54,7 +54,7 @@ def issues(data):
             if state not in ("NO CUMPLE", "SIN VERIFICAR"):
                 continue
             reason = row.get("Motivo") or ("Demanda P-M fuera de la capacidad de diseño." if state == "NO CUMPLE"
-                                           else "Control pendiente; revisar datos y precisión en el anexo.")
+                                           else "Control no evaluado: datos o precisión insuficientes.")
             identity = (stage, *key(row), state, reason)
             record = groups.setdefault(identity, dict(Paso=stage, Story=row.get("Story", ""),
                                        Unique_Name=row.get("Unique_Name", ""), Estado=state, Motivo=reason, Refs=[]))

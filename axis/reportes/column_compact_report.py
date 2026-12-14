@@ -6,6 +6,7 @@ from axis.reportes.column_report_records import case_names, display, referenced
 from axis.reportes.column_report_sections import introductory_tables, step_sections, table
 from axis.reportes.column_report_summary import control_details, issues, property_groups
 from axis.reportes.column_report_parameters import parameter_rows, location_caption
+from axis.reportes.column_report_body import autonomous_body
 
 
 TITLE = "REPORTE DE DISEÑO DE COLUMNAS E.060"
@@ -53,7 +54,7 @@ def build_compact_report(data):
             section["columns"] = [("Estado", "Resultado"), ("Cantidad", "Columnas")]
     return dict(title=TITLE, paragraphs=paragraphs, introduction=introduction, cases=case_table, criteria=criterion_table,
                 stages=stages, issues=incidence, details=control_details(data, governing), state=data.get("state"),
-                input_hash=data.get("inputs_hash"), calculation_version=data.get("calculation_version"))
+                input_hash=data.get("inputs_hash"), calculation_version=data.get("calculation_version"), autonomous=autonomous_body(data))
 
 
 def annex_datasets(data):
@@ -99,6 +100,10 @@ def markdown_table(section):
 
 
 def render_compact_markdown(report, annex=None, images=None):
+    if report.get("autonomous"):
+        from axis.reportes.column_standalone_markdown import render_autonomous_markdown
+
+        return render_autonomous_markdown(report, annex, images, markdown_table)
     parts = [f"# {report['title']}", *report["paragraphs"]]
     parts.extend(markdown_table(section) for section in [report["criteria"], report["cases"],
                                                         *report["introduction"], *report["stages"]])

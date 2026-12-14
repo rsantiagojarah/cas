@@ -4,29 +4,13 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
-from axis.reportes.column_report_records import display, finite
+from axis.reportes.column_report_records import display
 
 
 def setup_document(doc):
-    for name in ("Normal", "Title", "Heading 1", "Heading 2", "Heading 3", "Caption"):
-        style = doc.styles[name]
-        style.font.name = "Arial Narrow"
-        style.font.color.rgb = None
-        style.font.size = Pt(9 if name == "Caption" else 10 if name == "Normal" else 16 if name == "Title" else 12)
-        style.paragraph_format.space_after = Pt(4)
-        style.paragraph_format.line_spacing = 1.0
-    doc.styles["Normal"].paragraph_format.keep_with_next = False
-    for border in doc.styles["Title"].element.xpath("./w:pPr/w:pBdr"):
-        border.getparent().remove(border)
-    orient(doc, False)
-    footer = doc.sections[0].footer.paragraphs[0]
-    footer.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    footer.add_run("CAS — Columnas E.060     Página ")
-    field = OxmlElement("w:fldSimple")
-    field.set(qn("w:instr"), "PAGE")
-    footer._p.append(field)
-    for run in footer.runs:
-        run.font.size = Pt(8)
+    from axis.reportes.bridge_report_style import configure_document
+
+    configure_document(doc)
 
 
 def orient(doc, landscape):
@@ -36,9 +20,6 @@ def orient(doc, landscape):
         section = doc.add_section(WD_SECTION_START.NEW_PAGE)
     section.orientation = desired
     section.page_width, section.page_height = (Cm(29.7), Cm(21)) if landscape else (Cm(21), Cm(29.7))
-    section.top_margin = section.bottom_margin = Cm(1.65)
-    section.left_margin = section.right_margin = Cm(1.6)
-    section.header_distance = section.footer_distance = Cm(.7)
 
 
 def add_link(paragraph, text, target):
@@ -60,22 +41,32 @@ def add_link(paragraph, text, target):
     paragraph._p.append(link)
 
 
-def add_native_table(doc, section):
-    if section["rows"]:
+def add_native_table(doc, section, *, container=None, width_cm=15.8):
+    target = doc if container is None else container
+    if section["rows"] and container is None:
         orient(doc, False)
-    doc.add_heading(section["title"], level=section.get("heading_level", 1))
+    level = section.get("heading_level", 1)
+    if section.get("show_title", True):
+        if container is None:
+            doc.add_heading(section["title"], level=level)
+        else:
+            target.add_paragraph(section["title"], style=f"Heading {level}")
     if section.get("note"):
-        doc.add_paragraph(section["note"]).paragraph_format.keep_with_next = True
+        target.add_paragraph(section["note"]).paragraph_format.keep_with_next = True
     rows, columns = section["rows"], section["columns"]
     if not rows:
-        doc.add_paragraph(section.get("empty_text", "Sin resultados de evaluación."))
+        target.add_paragraph(section.get("empty_text", "Sin resultados de evaluación."))
         return
-    table = doc.add_table(rows=len(rows)+1, cols=len(columns))
+    options = dict(rows=len(rows)+1, cols=len(columns))
+    table = target.add_table(**options)
     table.autofit = False
     table.style = "Table Grid"
-    usable = 17.8
-    weights = [4.5 if field in ("Archivo", "Motivo") else 2.5 if field in ("Seccion", "Nombre") else 1.7 if field in
+    usable = min(width_cm, 15.8)
+    weights = [5 if field in ("Sustitucion", "Desarrollo", "Coordenadas") else
+               4.5 if field in ("Archivo", "Motivo", "Expresion", "Columnas") or (field == "Valor" and len(columns) == 2) else
+               2.5 if field in ("Seccion", "Nombre", "Parametro", "Combinacion") else 1.7 if field in
                ("Estado", "Classification", "Magnificacion", "Esbeltez", "Ignorar_2do_Orden") else .9 for field, _ in columns]
+    weights = section.get("widths", weights)
     widths = [usable * weight / sum(weights) for weight in weights]
     for index, width in enumerate(widths):
         table.columns[index].width = Cm(width)
@@ -89,21 +80,43 @@ def add_native_table(doc, section):
             cell.width = Cm(width)
             value = rows[index-1].get(field) if index else label
             cell.text = display(value, field) if index else label
-            if index and field not in ("Story", "Unique_Name", "Tipo", "Caso", "Codigo", "Ref") and finite(value, None) is not None:
-                cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.RIGHT
-            if not index:
+            cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            if index and field in section.get("math_fields", ()) and any(symbol in str(value) for symbol in "=≤≥<>"):
+                excluded = {"Norma de diseño", "Convención axial", "Ejes de flexión"}
+                if rows[index-1].get("Criterio") not in excluded:
+                    from axis.reportes.calculation_layout import add_mathematical_steps
+
+                    cell.text = ""
+                    first = cell.paragraphs[0]._p
+                    add_mathematical_steps(cell, str(value), label=rows[index-1].get("Criterio", ""), compact=True)
+                    cell._tc.remove(first)
+                else:
+                    from axis.reportes.column_formula_legends import add_formula_legend
+
+                    add_formula_legend(cell, str(value))
+            emphasized = index > 0 and index-1 in section.get("emphasize_rows", ())
+            if not index or emphasized:
                 shade = OxmlElement("w:shd")
-                shade.set(qn("w:fill"), "D9E2F3")
+                shade.set(qn("w:fill"), "D9D9D9" if not index else "F0F0F0")
                 cell._tc.get_or_add_tcPr().append(shade)
             for p in cell.paragraphs:
+                p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
                 p.paragraph_format.space_after = Pt(1)
-                p.paragraph_format.space_before = Pt(1)
+                p.paragraph_format.space_before = Pt(0)
+                p.paragraph_format.line_spacing = 1.0
                 p.paragraph_format.keep_with_next = index == 0
                 for run in p.runs:
                     run.font.name = "Arial Narrow"
-                    run.font.size = Pt(9.5)
-                    run.bold = index == 0
+                    run.font.size = Pt(11)
+                    if not index or field not in section.get("math_fields", ()):
+                        run.bold = index == 0 or emphasized
     for row in table.rows:
         no_split = OxmlElement("w:cantSplit")
         row._tr.get_or_add_trPr().append(no_split)
-    doc.add_paragraph().paragraph_format.space_after = Pt(0)
+    from axis.reportes.bridge_report_style import format_table_geometry
+
+    format_table_geometry(table, widths)
+    if container is None:
+        spacer = doc.add_paragraph()
+        spacer.paragraph_format.space_before = spacer.paragraph_format.space_after = Pt(0)
+        spacer.paragraph_format.line_spacing = Pt(2)

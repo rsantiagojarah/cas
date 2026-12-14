@@ -46,6 +46,9 @@ def generate_column_report(project, name="general", *, complete=False, figure_bu
     else:
         report = build_compact_report(data)
         report.update(annex=annex, warnings=warnings)
+        from axis.reportes.section_drawing import write_catalog_images
+
+        write_catalog_images(report, output, base)
         markdown = render_compact_markdown(report, annex, images)
         md_path.write_text(markdown, encoding="utf-8")
         word = word_builder([f"# {TITLE}\n"], str(docx_path), images or None, report)

@@ -17,12 +17,9 @@ def figures(data, output):
         cases = [case for wall in data["walls"] for story in wall["stories"] if story["section"] == name for case in story.get("cases", [])]
         definition = section["definition"]
         fig, ax = plt.subplots(figsize=(7, 2.6))
-        for outer, holes in definition["regions"]:
-            for ring in (outer, *holes):
-                ring = np.array([*ring, ring[0]])
-                ax.plot(ring[:, 0], ring[:, 1], color="black", linewidth=1)
-        for bar in definition["bars"]:
-            ax.add_patch(plt.Circle((bar["x"], bar["y"]), bar["diameter"] / 2, color="#145da0"))
+        from axis.reportes.section_drawing import draw_section
+
+        draw_section(ax, definition)
         candidates = [case for case in cases if case.get("c_nominal", {}).get("c_cm") is not None]
         if candidates:
             governing = max(candidates, key=lambda case: case.get("radial_ratio") or 0)

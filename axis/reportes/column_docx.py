@@ -13,6 +13,15 @@ def create_column_docx(report, path, images=None):
     doc.add_heading(report["title"], level=0)
     for text in report["paragraphs"]:
         doc.add_paragraph(text)
+    if report.get("autonomous"):
+        from axis.reportes.column_standalone_docx import add_autonomous_body
+
+        add_autonomous_body(doc, report, images)
+        from axis.reportes.bridge_report_style import finalize_document
+
+        finalize_document(doc)
+        doc.save(str(path))
+        return str(Path(path))
     if report.get("criteria"):
         add_native_table(doc, report["criteria"])
     add_native_table(doc, report["cases"])

@@ -101,7 +101,7 @@ def display(value, field=""):
         except ValueError:
             pass
     if isinstance(value, (int, float)):
-        if field in ("Cantidad", "Filas", "Punto"):
+        if field in ("Cantidad", "Filas", "Punto", "Angulos", "Estaciones"):
             return str(value)
         if math.isinf(value):
             return "∞" if value > 0 else "−∞"
