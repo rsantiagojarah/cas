@@ -23,8 +23,19 @@ def execute_stage(project, args, stage=None):
         except (ValueError, OSError) as exc:
             raise InvalidInput(str(exc)) from exc
         del args[index:index + 2]
+    if "--cortante" in args:
+        index = args.index("--cortante")
+        if index + 1 >= len(args):
+            raise InvalidInput("--cortante requiere la configuración de estribos.")
+        from axis.application.column_shear import activate_shear
+
+        try:
+            activate_shear(project, args[index + 1])
+        except (ValueError, OSError) as exc:
+            raise InvalidInput(str(exc)) from exc
+        del args[index:index + 2]
     if any(arg != "--station0" for arg in args):
-        raise InvalidInput("Opciones admitidas: --station0 (alcance parcial), --progreso y --cad ruta.")
+        raise InvalidInput("Opciones admitidas: --station0, --progreso, --cad ruta y --cortante ruta.")
     try:
         data = run_column_design(project, through=stage or "resumen_pm", scope="station0" if args else "all", **options)
     except (ValueError, TypeError, KeyError, OSError) as exc:

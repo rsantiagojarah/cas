@@ -85,4 +85,8 @@ def render_design(data):
     scope = "todas las estaciones importadas" if data["scope"] == "all" else "parcial: Station 0"
     parts = ["PROCEDIMIENTO DE DISEÑO DE COLUMNAS E.060\nAlcance: " + scope]
     parts.extend(render_stage(data, stage) for stage in LAYOUT if stage in data["tables"])
+    if data["tables"].get("cortante"):
+        from axis.reportes.column_shear_text import render_shear_text
+
+        parts.append(render_shear_text(data))
     return "\n\n".join(parts)

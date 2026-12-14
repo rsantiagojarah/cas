@@ -8,6 +8,9 @@ def handle_columna_etabs_import(args):
     from axis.application.column_import import import_columns
 
     values, options, _ = extract_bd_options(args)
+    if "--cortante" in values:
+        values.remove("--cortante")
+        options["include_shear"] = True
     combinations = None
     if "--combinaciones" in values:
         index = values.index("--combinaciones")

@@ -19,7 +19,7 @@ def test_original_commands_and_all_entry_points_remain_available():
     original = {tuple(key) if isinstance(key, list) else key for key in baseline}
     handlers = build_commands()
     added = {"modules", "muros", "placas", ("columna", "ejes"), ("columna", "iniciar"),
-             ("columna", "editar"), ("columna", "superficies")}
+             ("columna", "editar"), ("columna", "superficies"), ("columna", "cortante")}
     assert set(handlers) == original | added
     features, problems = discover_features()
     assert not problems

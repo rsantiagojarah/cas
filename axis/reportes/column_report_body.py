@@ -43,6 +43,13 @@ def autonomous_body(data):
                  ("Pu", "ΣPu [tf]"), ("Vus", "Vus [tf]"), ("Drift_R", "Δ/h"), ("Q", "Q"), ("Classification", "Clasificación"))
     q_rows = [dict(row, Selected_Case=cases.get(row.get("Selected_Case"), row.get("Selected_Case"))) for row in tables.get("q", [])]
     matrices = result_matrices(data, mapping, cases)
+    from axis.reportes.column_shear_report import shear_content
+
+    shear = shear_content(data)
+    if shear is not None:
+        info[1] = ("Objeto", "Verificación de estabilidad, flexocompresión biaxial y diseño/verificación por cortante de columnas")
+        counts = Counter(row["Estado"] for row in tables["resumen_diseno"])
+        summary["rows"] = [dict(Estado=state, Cantidad=count) for state, count in counts.items()]
     return dict(metadata=table("DATOS GENERALES Y ALCANCE", [dict(Parametro=k, Valor=v) for k, v in info],
                                (("Parametro", "Parámetro"), ("Valor", "Valor"))), catalog=catalog, method=fiber_method(catalog),
                 controls=table("VALORES GOBERNANTES POR CONTROL", controls,
@@ -50,7 +57,7 @@ def autonomous_body(data):
                                 ("Valor", "Valor"), ("Estado", "Resultado"))),
                 stability=table("ESTABILIDAD GLOBAL POR PISO", q_rows, q_columns), matrices=matrices,
                 axes=axis_correspondence(data, mapping),
-                cases=worked_cases(data), summary=summary, q_equations=q_substitutions(tables.get("q", [])),
+                cases=worked_cases(data), summary=summary, shear=shear, q_equations=q_substitutions(tables.get("q", [])),
                 control_equations=table("DESARROLLO DE LOS CONTROLES GOBERNANTES", controls,
                                         (("Control", "Control"), ("Ubicacion", "Piso / columna"),
                                          ("Desarrollo", "Sustitución y resultado"))))

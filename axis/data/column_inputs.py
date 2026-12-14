@@ -18,6 +18,9 @@ def write_column_csv(project, rows, kind, fieldnames=None):
                 number(row.get("Station"), "Station", nonnegative=True)
                 for name in ("P", "M2", "M3"):
                     number(row.get(name), name)
+                for name in ("V2", "V3", "T"):
+                    if row.get(name) is not None and str(row[name]).strip():
+                        number(row[name], name)
             elif kind == "col_story_forces":
                 for name in ("P", "VX", "VY"):
                     number(row.get(name), name)

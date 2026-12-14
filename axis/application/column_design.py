@@ -132,14 +132,31 @@ def run_column_design(project, *, through="resumen_pm", scope="all", progress=No
         if stage == through:
             break
     states = [row.get("Estado") for row in tables.get("resumen_pm", [])]
+    shear_version = None
+    if through == "resumen_pm" and inputs.get("shear"):
+        from axis.columnas.shear import combined_summary, compute_column_shear
+        from axis.columnas.shear_config import SHEAR_VERSION
+
+        notify("cortante", "start")
+        started = perf_counter()
+        tables["cortante"], tables["resumen_cortante"] = compute_column_shear(inputs, scope=scope)
+        tables["resumen_diseno"] = combined_summary(tables["resumen_pm"], tables["resumen_cortante"])
+        states = [row["Estado"] for row in tables["resumen_diseno"]]
+        shear_version = SHEAR_VERSION
+        notify("cortante", "done", seconds=perf_counter()-started)
     state = "NO CUMPLE" if "NO CUMPLE" in states else "CUMPLE" if states and set(states) == {"CUMPLE"} else "SIN VERIFICAR"
     data = {"schema_version": 1, "calculation_version": CALCULATION_VERSION, "inputs_hash": signature, "inputs": inputs, "tables": tables,
             "through": through, "scope": scope, "state": state, "capacity_states_role": "información de resistencias Mn; no son demandas"}
+    if shear_version:
+        data.update(shear_calculation_version=shear_version, design_scope="flexocompresion_y_cortante")
     if fingerprint(read_inputs(project)) != signature:
         raise ValueError("Los datos cambiaron durante el cálculo; no se publicaron resultados.")
     files = {f"results/columnas/{FILES[stage]}.csv": encode_csv(rows) for stage, rows in tables.items() if stage in FILES}
     files["results/columnas/diseno.json"] = encode_json(data)
     if "bd" in tables:
         files["results/columnas/bd.csv"] = encode_csv(tables["bd"])
+    for stage in ("cortante", "resumen_cortante", "resumen_diseno"):
+        if stage in tables:
+            files[f"results/columnas/{stage}.csv"] = encode_csv(tables[stage])
     publish(project, files)
     return data

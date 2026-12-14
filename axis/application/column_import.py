@@ -7,14 +7,17 @@ from axis.core.database import read_csv, read_json
 from axis.application.column_bd import attach_bd, bd_options
 
 
-def import_columns(project, r_x=8, r_y=8, combinations=None, *, capture=None, bd=None, live_fraction=None, case_fractions=None):
+def import_columns(project, r_x=8, r_y=8, combinations=None, *, capture=None, bd=None, live_fraction=None,
+                   case_fractions=None, include_shear=False):
     rx, ry = number(r_x, "R_X", positive=True), number(r_y, "R_Y", positive=True)
     if min(rx, ry) < 1:
         raise ValueError("R debe ser no menor que uno.")
     saved_bd = read_json(project, "col_bd.json") or {}
+    include_shear = include_shear or bool(read_json(project, "col_cortante.json"))
     option = bd_options(saved_bd, bd, live_fraction, case_fractions)
     if capture is None:
-        snapshot = capture_columns(combinations, bd_policy=option.get("policy"))
+        extra = {"include_shear": True} if include_shear else {}
+        snapshot = capture_columns(combinations, bd_policy=option.get("policy"), **extra)
     else:
         snapshot = capture(combinations)
     if option["mode"] == "manual":
@@ -47,5 +50,10 @@ def import_columns(project, r_x=8, r_y=8, combinations=None, *, capture=None, bd
     files["elements/col_import.json"] = encode_json(snapshot["metadata"])
     if snapshot.get("bd"):
         files["elements/col_bd.json"] = encode_json(snapshot["bd"])
+    if snapshot.get("shear_capture"):
+        snapshot["shear_capture"]["model"] = snapshot["metadata"].get("model")
+        files["elements/col_cortante_captura.json"] = encode_json(snapshot["shear_capture"])
+    elif read_json(project, "col_cortante_captura.json"):
+        files["elements/col_cortante_captura.json"] = encode_json({"error": "Reimporte con --cortante para actualizar la captura."})
     publish(project, files)
     return {name: len(rows) for name, rows in tables.items()}

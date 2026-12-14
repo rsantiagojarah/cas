@@ -124,6 +124,14 @@ La implementación Python se conserva como referencia comprobable y alternativa
 cuando no está instalada la extensión. Las reglas E.060 no varían por backend;
 su equivalencia se verifica con casos independientes y comparaciones entre motores.
 
+El diseño transversal de columnas reside en `columnas/shear*`: contratos, geometría,
+demanda, resistencia y detallado son cálculos puros. Reutiliza los contratos de ejes,
+combinaciones y la superficie nominal. `data/column_shear_capture.py` captura V2/V3/T,
+casos y luces libres; `application/column_shear.py` activa/publica esas entradas.
+`column_design.py` coordina su ejecución opcional junto con flexocompresión y guarda
+el dictamen conjunto. La presentación consume esas tablas sin calcular resistencias.
+Véase [columnas-cortante.md](columnas-cortante.md).
+
 `data/section_cache.py` persiste superficies verificadas. El caso de uso relee CAD
 antes de consultar la caché y la huella incluye geometría, barras, materiales,
 precisión, versión del algoritmo y backend. No se reutilizan dictámenes estructurales.

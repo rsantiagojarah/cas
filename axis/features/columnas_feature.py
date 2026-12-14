@@ -6,6 +6,7 @@ FEATURE = FeatureSpec(
     name="columnas",
     essential=False,
     commands=(
+        CommandSpec(("columna", "cortante"), "axis.cli.columnas_shear:handle_columna_cortante"),
         CommandSpec(("columna", "iniciar"), "axis.cli.columnas_cad:handle_columna_iniciar"),
         CommandSpec(("columna", "editar"), "axis.cli.columnas_cad:handle_columna_editar"),
         CommandSpec(("columna", "superficies"), "axis.cli.columnas_cad:handle_columna_superficies"),

@@ -11,10 +11,10 @@ from axis.cli.columnas_common import _esfuerzos_station_0, _project
 def handle_columna_esfuerzos(args: list[str]) -> str:
     """cas columna esfuerzos <Story> <Unique_Name> <Station> <Output_Case> <Step_Type> <P> <M2> <M3>"""
     pp = _project()
-    if len(args) < 8:
+    if len(args) not in (8, 10, 11):
         raise InvalidInput(
             "Uso: cas columna esfuerzos <Story> <Unique_Name> <Station> "
-            "<Output_Case> <Step_Type> <P> <M2> <M3>\n"
+            "<Output_Case> <Step_Type> <P> <M2> <M3> [V2 V3 T]\n"
             "  P en Tn, M2/M3 en Tn-m. Step_Type: Max/Min o '-' si no aplica."
         )
     try:
@@ -39,6 +39,10 @@ def handle_columna_esfuerzos(args: list[str]) -> str:
         "M2": M2,
         "M3": M3,
     }
+    if len(args) >= 10:
+        row.update(V2=args[8], V3=args[9])
+    if len(args) == 11:
+        row["T"] = args[10]
 
     existing = read_csv(pp, "col_esfuerzos")
     existing.append(row)

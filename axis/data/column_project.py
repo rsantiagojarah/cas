@@ -81,6 +81,13 @@ def read_inputs(project):
     result["axes"] = read_json(project, "col_ejes.json") or {}
     result["import"] = read_json(project, "col_import.json") or {}
     result["bd"] = read_json(project, "col_bd.json") or {}
+    shear = read_json(project, "col_cortante.json")
+    if shear:
+        result["shear"] = shear
+    capture = read_json(project, "col_cortante_captura.json")
+    if capture:
+        result["shear_capture"] = capture
+        result["col_casos_cortante"] = read_csv(project, "col_casos_cortante")
     return result
 
 
@@ -96,4 +103,9 @@ def load_design(project):
     if (data.get("schema_version") != 1 or data.get("calculation_version") != CALCULATION_VERSION
             or data.get("inputs_hash") != fingerprint(read_inputs(project))):
         raise ValueError("Los datos cambiaron o el resultado es antiguo. Ejecute cas columna diseno.")
+    if data.get("inputs", {}).get("shear"):
+        from axis.columnas.shear_config import SHEAR_VERSION
+
+        if data.get("shear_calculation_version") != SHEAR_VERSION:
+            raise ValueError("Falta un cálculo transversal vigente. Ejecute cas columna diseno.")
     return data

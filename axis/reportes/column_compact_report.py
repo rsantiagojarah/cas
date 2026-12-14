@@ -15,7 +15,8 @@ TITLE = "REPORTE DE DISEÑO DE COLUMNAS E.060"
 def build_compact_report(data):
     cases = case_names(data)
     stages, governing = step_sections(data, cases)
-    counts = Counter(r.get("Estado", "SIN VERIFICAR") for r in data["tables"].get("resumen_pm", []))
+    summary = data["tables"].get("resumen_diseno", data["tables"].get("resumen_pm", []))
+    counts = Counter(r.get("Estado", "SIN VERIFICAR") for r in summary)
     scope = "Todas las estaciones importadas" if data.get("scope") == "all" else "Parcial: Station 0"
     model = data.get("inputs", {}).get("import", {}).get("model", "No identificado")
     policy = data.get("inputs", {}).get("bd", {}).get("policy", {})

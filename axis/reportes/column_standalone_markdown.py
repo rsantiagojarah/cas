@@ -32,6 +32,9 @@ def render_autonomous_markdown(report, annex, images, render_table):
         parts.append(f"## Caso gobernante — {item['section']}")
         parts.extend(part["text"] if part["kind"] == "paragraph" else render_table(part) for part in case_content(item))
     parts.extend(render_table(s) for s in [body["axes"], *body["matrices"], body["summary"]])
+    if body.get("shear"):
+        parts.append("## DISEÑO Y VERIFICACIÓN POR CORTANTE")
+        parts.extend(render_table(section) for section in body["shear"]["tables"])
     if report["issues"]["rows"]:
         add("CONTROLES SIN CONFORMIDAD", report["issues"]["rows"],
             (("Story", "Piso"), ("Unique_Name", "Col."), ("Paso", "Control"),

@@ -118,11 +118,15 @@ def add_autonomous_body(doc, report, images):
                       (("Story", "Piso"), ("Unique_Name", "Col."), ("Paso", "Control"),
                        ("Estado", "Resultado"), ("Motivo", "Condición de evaluación")))
     add_native_table(doc, dict(body["summary"], title="5.4 Resultado general", heading_level=2))
+    from axis.reportes.column_shear_docx import add_shear_docx
+
+    add_shear_docx(doc, body.get("shear"))
+    surface_chapter = 7 if body.get("shear") else 6
     for index, (name, image) in enumerate(images or [], 1):
         doc.add_page_break()
         if index == 1:
-            doc.add_heading("6 Superficies de interacción", level=1)
-        doc.add_heading(f"6.{index} {name}", level=2)
+            doc.add_heading(f"{surface_chapter} Superficies de interacción", level=1)
+        doc.add_heading(f"{surface_chapter}.{index} {name}", level=2)
         paragraph = doc.add_paragraph()
         paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
         paragraph.add_run().add_picture(str(image), width=Cm(15.8))

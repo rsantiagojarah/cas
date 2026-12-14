@@ -5,6 +5,11 @@
 Los nueve pasos, sus títulos y el dictamen calculado se conservan. La presentación
 consume `results/columnas/diseno.json`; no ejecuta ETABS ni recalcula capacidades.
 
+Cuando está activo el [diseño transversal](columnas-cortante.md), la memoria añade
+un capítulo de cortante/estribos y el resultado conjunto de flexocompresión y corte.
+Las matrices P–M conservan su dictamen propio; el resultado general requiere ambos
+controles. Los reportes de proyectos anteriores mantienen su alcance original.
+
 La memoria predeterminada es autónoma: contiene alcance y conteos de demandas,
 criterios, fichas de sección con armado y coordenadas CAD, desarrollo de controles
 gobernantes y una cadena completa del caso P–M2–M3 gobernante de cada sección.

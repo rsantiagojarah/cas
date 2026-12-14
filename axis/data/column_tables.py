@@ -7,6 +7,7 @@ from axis.data.plate_forces import FORCE_TF, LENGTH_M
 ALIASES = {"storylabel": "Story", "story": "Story", "uniquename": "Unique_Name", "name": "Unique_Name",
            "station": "Station", "outputcase": "Output_Case", "steptype": "Step_Type", "stepnumber": "Step_Number",
            "p": "P", "p1": "P", "m2": "M2", "m22": "M2", "m3": "M3", "m33": "M3",
+           "v2": "V2", "v22": "V2", "v3": "V3", "v33": "V3", "t": "T", "torsion": "T",
            "vx": "VX", "vy": "VY", "location": "Location", "drift": "Drift", "direction": "Direction"}
 
 
@@ -32,6 +33,9 @@ def column_forces(frame, force="tf", length="m"):
     frame = normalize(frame, required)
     numeric(frame, ("P",), FORCE_TF[force])
     numeric(frame, ("M2", "M3"), FORCE_TF[force] * LENGTH_M[length])
+    extra = [name for name in ("V2", "V3", "T") if name in frame]
+    for name in extra:
+        numeric(frame, (name,), FORCE_TF[force] * (LENGTH_M[length] if name == "T" else 1))
     numeric(frame, ("Station",), LENGTH_M[length])
     if (frame["Station"] < 0).any():
         raise ValueError("Station debe ser no negativa.")
@@ -43,7 +47,7 @@ def column_forces(frame, force="tf", length="m"):
         if name not in frame:
             frame[name] = ""
         frame[name] = frame[name].fillna("").astype(str)
-    return frame[[*required, "Step_Type", "Step_Number"]].to_dict("records")
+    return frame[[*required, "Step_Type", "Step_Number", *extra]].to_dict("records")
 
 
 def story_forces(frame, force="tf"):

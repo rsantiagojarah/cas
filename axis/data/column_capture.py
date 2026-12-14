@@ -12,7 +12,7 @@ def names(provider):
     return list(values or [])[:count]
 
 
-def capture_columns(combinations=None, *, sap=None, reader=None, bd_policy=None):
+def capture_columns(combinations=None, *, sap=None, reader=None, bd_policy=None, include_shear=False):
     if sap is None:
         from axis.data.etabs_connection import conectar_con_etabs
 
@@ -56,6 +56,11 @@ def capture_columns(combinations=None, *, sap=None, reader=None, bd_policy=None)
         from axis.data.column_bd_capture import capture_bd
 
         bd_context, case_forces = capture_bd(sap, chosen, bd_policy, reader, force, length)
+    shear_context, shear_cases = None, None
+    if include_shear:
+        from axis.data.column_shear_capture import capture_shear
+
+        shear_context, shear_cases = capture_shear(sap, chosen, frames, reader, force, length)
     if (int(sap.GetPresentUnits()), sap.GetModelFilename(), bool(sap.GetModelIsLocked())) != (units, model, locked):
         raise ValueError("Cambió el estado del modelo durante la captura.")
     snapshot = {"tables": {"col_esfuerzos": forces, "col_story_forces": floors, "col_drifts": drifts,
@@ -65,4 +70,7 @@ def capture_columns(combinations=None, *, sap=None, reader=None, bd_policy=None)
     if bd_context is not None:
         snapshot["bd"] = bd_context
         snapshot["tables"]["col_casos_bd"] = case_forces
+    if shear_context is not None:
+        snapshot["shear_capture"] = shear_context
+        snapshot["tables"]["col_casos_cortante"] = shear_cases
     return snapshot

@@ -14,6 +14,24 @@ CAD Y FIBRAS (mismo motor y convención que muros):
   diseno relee el CAD activo, regenera lo que cambió y verifica esfuerzos en la misma referencia.
   Los nombres generados son COL_<tipo>; diagrama plot COL_C1 ultimo muestra la superficie.
 
+CORTANTE Y ESTRIBOS:
+  cas columna etabs-import [R_X R_Y] --cortante [--bd auto --fraccion-viva 0..1]
+  cas columna cortante importar                 Actualiza V2/V3/T, casos y luces libres del mismo modelo.
+  cas columna cortante iniciar cortante.json    Asistente: sistemas X/Y, grupos, d, recubrimiento y estribos.
+  cas columna cortante editar cortante.json
+  cas columna cortante usar cortante.json
+  cas columna diseno --cortante cortante.json    Flexocompresión y cortante integrados; también relee el CAD activo.
+  cas columna cortante verificar                Ejecuta el flujo y presenta el resultado transversal.
+  El asistente diseña separaciones con diámetro/ramas declarados o verifica un armado adoptado.
+  V2–M3 y V3–M2 en ejes ETABS; sistemas explícitos, sin deducirlos de R.
+  21.4.3 para muros/dual I; 21.6.5.1 para pórticos/dual II; gravedad: capítulo 11.
+  Comprueba Vc, Vs, φVn, acero mínimo, límites, separación, diámetro, Lo y cuantía de confinamiento.
+  La geometría transversal automática se limita a rectángulos prismáticos confirmados.
+  d2/d3, ramas/hx, recubrimiento, fyt y cortante isostático gravitatorio son adopciones explícitas.
+  La altura libre usa coordenadas y offsets ETABS; no se sustituye por lu ni por la altura del piso.
+  Torsión significativa exige diseño conjunto V–T y queda SIN VERIFICAR en este procedimiento.
+  El reporte Word conserva el formato e incorpora desarrollo gobernante, estribos y resultado conjunto.
+
 ATAJOS:
   cas columna etabs-import [R_X R_Y] [--combinaciones U1,U2] [--bd auto|valor] [--fraccion-viva 0..1]
   cas columna diseno [--station0] [--progreso]
