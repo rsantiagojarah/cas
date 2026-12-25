@@ -1,0 +1,4526 @@
+{
+  "scope": "Lectura de definiciones de la plantilla activa, sin editar, guardar ni analizar",
+  "sourceModel": {
+    "filePath": "(Untitled)",
+    "presentUnits": "lb_in_F",
+    "isLocked": false,
+    "points": 0,
+    "frames": 0,
+    "areas": 0,
+    "capturedAtUtc": "2026-12-25T03:10:40.2692514+00:00"
+  },
+  "reads": {
+    "patterns": {
+      "items": [
+        {
+          "name": "CM",
+          "loadType": "Live",
+          "selfWeightMultiplier": 0,
+          "automaticCode": null,
+          "automaticCodeStatus": "not_applicable"
+        },
+        {
+          "name": "CV",
+          "loadType": "Live",
+          "selfWeightMultiplier": 0,
+          "automaticCode": null,
+          "automaticCodeStatus": "not_applicable"
+        },
+        {
+          "name": "CVT",
+          "loadType": "Live",
+          "selfWeightMultiplier": 0,
+          "automaticCode": null,
+          "automaticCodeStatus": "not_applicable"
+        },
+        {
+          "name": "PP",
+          "loadType": "Dead",
+          "selfWeightMultiplier": 1,
+          "automaticCode": null,
+          "automaticCodeStatus": "not_applicable"
+        },
+        {
+          "name": "SISMOX",
+          "loadType": "Quake",
+          "selfWeightMultiplier": 0,
+          "automaticCode": "User Coefficient",
+          "automaticCodeStatus": "reported"
+        },
+        {
+          "name": "SISMOX+",
+          "loadType": "Quake",
+          "selfWeightMultiplier": 0,
+          "automaticCode": "User Coefficient",
+          "automaticCodeStatus": "reported"
+        },
+        {
+          "name": "SISMOX-",
+          "loadType": "Quake",
+          "selfWeightMultiplier": 0,
+          "automaticCode": "User Coefficient",
+          "automaticCodeStatus": "reported"
+        },
+        {
+          "name": "SISMOY",
+          "loadType": "Quake",
+          "selfWeightMultiplier": 0,
+          "automaticCode": "User Coefficient",
+          "automaticCodeStatus": "reported"
+        },
+        {
+          "name": "SISMOY+",
+          "loadType": "Quake",
+          "selfWeightMultiplier": 0,
+          "automaticCode": "User Coefficient",
+          "automaticCodeStatus": "reported"
+        },
+        {
+          "name": "SISMOY-",
+          "loadType": "Quake",
+          "selfWeightMultiplier": 0,
+          "automaticCode": "User Coefficient",
+          "automaticCodeStatus": "reported"
+        },
+        {
+          "name": "~LLRF",
+          "loadType": "Other",
+          "selfWeightMultiplier": 0,
+          "automaticCode": null,
+          "automaticCodeStatus": "not_applicable"
+        }
+      ],
+      "total": 11,
+      "offset": 0,
+      "limit": 100,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F"
+    },
+    "cases": {
+      "items": [
+        {
+          "name": "CM",
+          "caseType": "LinearStatic",
+          "subType": 0,
+          "components": [
+            {
+              "sourceType": "Load",
+              "name": "CM",
+              "scaleFactor": 1,
+              "function": null,
+              "coordinateSystem": null,
+              "angle": null
+            }
+          ],
+          "componentsStatus": "available"
+        },
+        {
+          "name": "CVT",
+          "caseType": "LinearStatic",
+          "subType": 0,
+          "components": [
+            {
+              "sourceType": "Load",
+              "name": "CVT",
+              "scaleFactor": 1,
+              "function": null,
+              "coordinateSystem": null,
+              "angle": null
+            }
+          ],
+          "componentsStatus": "available"
+        },
+        {
+          "name": "Dead",
+          "caseType": "LinearStatic",
+          "subType": 0,
+          "components": [
+            {
+              "sourceType": "Load",
+              "name": "PP",
+              "scaleFactor": 1,
+              "function": null,
+              "coordinateSystem": null,
+              "angle": null
+            }
+          ],
+          "componentsStatus": "available"
+        },
+        {
+          "name": "Live",
+          "caseType": "LinearStatic",
+          "subType": 0,
+          "components": [
+            {
+              "sourceType": "Load",
+              "name": "CV",
+              "scaleFactor": 1,
+              "function": null,
+              "coordinateSystem": null,
+              "angle": null
+            }
+          ],
+          "componentsStatus": "available"
+        },
+        {
+          "name": "Modal",
+          "caseType": "Modal",
+          "subType": 1,
+          "components": [],
+          "componentsStatus": "metadata_only_for_this_case_type"
+        },
+        {
+          "name": "SISMOX",
+          "caseType": "LinearStatic",
+          "subType": 0,
+          "components": [
+            {
+              "sourceType": "Load",
+              "name": "SISMOX",
+              "scaleFactor": 1,
+              "function": null,
+              "coordinateSystem": null,
+              "angle": null
+            }
+          ],
+          "componentsStatus": "available"
+        },
+        {
+          "name": "SISMOX+",
+          "caseType": "LinearStatic",
+          "subType": 0,
+          "components": [
+            {
+              "sourceType": "Load",
+              "name": "SISMOX+",
+              "scaleFactor": 1,
+              "function": null,
+              "coordinateSystem": null,
+              "angle": null
+            }
+          ],
+          "componentsStatus": "available"
+        },
+        {
+          "name": "SISMOX-",
+          "caseType": "LinearStatic",
+          "subType": 0,
+          "components": [
+            {
+              "sourceType": "Load",
+              "name": "SISMOX-",
+              "scaleFactor": 1,
+              "function": null,
+              "coordinateSystem": null,
+              "angle": null
+            }
+          ],
+          "componentsStatus": "available"
+        },
+        {
+          "name": "SISMOY",
+          "caseType": "LinearStatic",
+          "subType": 0,
+          "components": [
+            {
+              "sourceType": "Load",
+              "name": "SISMOY",
+              "scaleFactor": 1,
+              "function": null,
+              "coordinateSystem": null,
+              "angle": null
+            }
+          ],
+          "componentsStatus": "available"
+        },
+        {
+          "name": "SISMOY+",
+          "caseType": "LinearStatic",
+          "subType": 0,
+          "components": [
+            {
+              "sourceType": "Load",
+              "name": "SISMOY+",
+              "scaleFactor": 1,
+              "function": null,
+              "coordinateSystem": null,
+              "angle": null
+            }
+          ],
+          "componentsStatus": "available"
+        },
+        {
+          "name": "SISMOY-",
+          "caseType": "LinearStatic",
+          "subType": 0,
+          "components": [
+            {
+              "sourceType": "Load",
+              "name": "SISMOY-",
+              "scaleFactor": 1,
+              "function": null,
+              "coordinateSystem": null,
+              "angle": null
+            }
+          ],
+          "componentsStatus": "available"
+        },
+        {
+          "name": "SPX",
+          "caseType": "ResponseSpectrum",
+          "subType": 0,
+          "components": [
+            {
+              "sourceType": "Spectrum",
+              "name": "U1",
+              "scaleFactor": 386.22047244094495,
+              "function": "ME",
+              "coordinateSystem": "Global",
+              "angle": 0
+            }
+          ],
+          "componentsStatus": "available"
+        },
+        {
+          "name": "SPY",
+          "caseType": "ResponseSpectrum",
+          "subType": 0,
+          "components": [
+            {
+              "sourceType": "Spectrum",
+              "name": "U2",
+              "scaleFactor": 386.22047244094495,
+              "function": "ME",
+              "coordinateSystem": "Global",
+              "angle": 0
+            }
+          ],
+          "componentsStatus": "available"
+        },
+        {
+          "name": "~LLRF",
+          "caseType": "LinearStatic",
+          "subType": 0,
+          "components": [
+            {
+              "sourceType": "Load",
+              "name": "~LLRF",
+              "scaleFactor": 1,
+              "function": null,
+              "coordinateSystem": null,
+              "angle": null
+            }
+          ],
+          "componentsStatus": "available"
+        }
+      ],
+      "total": 14,
+      "offset": 0,
+      "limit": 100,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F"
+    },
+    "combinations": {
+      "items": [
+        {
+          "name": "0.9CM+SX",
+          "combinationTypeCode": 0,
+          "combinationType": "LinearAdditive",
+          "members": [
+            {
+              "referenceType": "LoadCase",
+              "name": "Dead",
+              "scaleFactor": 0.9
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CM",
+              "scaleFactor": 0.9
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "SPX",
+              "scaleFactor": 1
+            }
+          ]
+        },
+        {
+          "name": "0.9CM+SY",
+          "combinationTypeCode": 0,
+          "combinationType": "LinearAdditive",
+          "members": [
+            {
+              "referenceType": "LoadCase",
+              "name": "Dead",
+              "scaleFactor": 0.9
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CM",
+              "scaleFactor": 0.9
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "SPY",
+              "scaleFactor": 1
+            }
+          ]
+        },
+        {
+          "name": "1.25(CM+CV)+SX",
+          "combinationTypeCode": 0,
+          "combinationType": "LinearAdditive",
+          "members": [
+            {
+              "referenceType": "LoadCase",
+              "name": "Dead",
+              "scaleFactor": 1.25
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CM",
+              "scaleFactor": 1.25
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "Live",
+              "scaleFactor": 1.25
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CVT",
+              "scaleFactor": 1.25
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "SPX",
+              "scaleFactor": 1
+            }
+          ]
+        },
+        {
+          "name": "1.25(CM+CV)+SY",
+          "combinationTypeCode": 0,
+          "combinationType": "LinearAdditive",
+          "members": [
+            {
+              "referenceType": "LoadCase",
+              "name": "Dead",
+              "scaleFactor": 1.25
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CM",
+              "scaleFactor": 1.25
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "Live",
+              "scaleFactor": 1.25
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CVT",
+              "scaleFactor": 1.25
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "SPY",
+              "scaleFactor": 1
+            }
+          ]
+        },
+        {
+          "name": "1.4CM+1.7CV",
+          "combinationTypeCode": 0,
+          "combinationType": "LinearAdditive",
+          "members": [
+            {
+              "referenceType": "LoadCase",
+              "name": "Dead",
+              "scaleFactor": 1.4
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CM",
+              "scaleFactor": 1.4
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "Live",
+              "scaleFactor": 1.7
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CVT",
+              "scaleFactor": 1.7
+            }
+          ]
+        },
+        {
+          "name": "CSERV",
+          "combinationTypeCode": 0,
+          "combinationType": "LinearAdditive",
+          "members": [
+            {
+              "referenceType": "LoadCase",
+              "name": "Dead",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "Live",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CVT",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CM",
+              "scaleFactor": 1
+            }
+          ]
+        },
+        {
+          "name": "CSERVSX",
+          "combinationTypeCode": 0,
+          "combinationType": "LinearAdditive",
+          "members": [
+            {
+              "referenceType": "LoadCase",
+              "name": "Dead",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "Live",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CVT",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CM",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "SPX",
+              "scaleFactor": 0.8
+            }
+          ]
+        },
+        {
+          "name": "CSERVSY",
+          "combinationTypeCode": 0,
+          "combinationType": "LinearAdditive",
+          "members": [
+            {
+              "referenceType": "LoadCase",
+              "name": "Dead",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "Live",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CVT",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CM",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "SPY",
+              "scaleFactor": 0.8
+            }
+          ]
+        },
+        {
+          "name": "ENVOLVENTE",
+          "combinationTypeCode": 1,
+          "combinationType": "Envelope",
+          "members": [
+            {
+              "referenceType": "LoadCombo",
+              "name": "1.4CM+1.7CV",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCombo",
+              "name": "1.25(CM+CV)+SX",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCombo",
+              "name": "1.25(CM+CV)+SY",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCombo",
+              "name": "0.9CM+SX",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCombo",
+              "name": "0.9CM+SY",
+              "scaleFactor": 1
+            }
+          ]
+        }
+      ],
+      "total": 9,
+      "offset": 0,
+      "limit": 100,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F"
+    },
+    "diaphragms": {
+      "items": [
+        {
+          "name": "D1",
+          "isSemiRigid": false,
+          "behavior": "Rigid"
+        }
+      ],
+      "total": 1,
+      "offset": 0,
+      "limit": 30,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F"
+    },
+    "materials": {
+      "items": [
+        {
+          "name": "4000Psi",
+          "materialType": "Concrete",
+          "symmetryCode": 0,
+          "weightDensity": 0.08680555556,
+          "massDensity": 0.0002248332521,
+          "youngModuli": [
+            3604996.5
+          ],
+          "poissonRatios": [
+            0.2
+          ],
+          "thermalCoefficients": [
+            5.5e-06
+          ],
+          "shearModuli": [
+            1502081.875
+          ],
+          "mechanicalDataStatus": "isotropic"
+        },
+        {
+          "name": "A416Gr270",
+          "materialType": "Tendon",
+          "symmetryCode": 3,
+          "weightDensity": 0.283564814814815,
+          "massDensity": 0.000734455290352564,
+          "youngModuli": [
+            28500000
+          ],
+          "poissonRatios": [],
+          "thermalCoefficients": [
+            6.5e-06
+          ],
+          "shearModuli": [],
+          "mechanicalDataStatus": "uniaxial"
+        },
+        {
+          "name": "A615Gr60",
+          "materialType": "Rebar",
+          "symmetryCode": 3,
+          "weightDensity": 0.283564814814815,
+          "massDensity": 0.000734455290352564,
+          "youngModuli": [
+            29000000
+          ],
+          "poissonRatios": [],
+          "thermalCoefficients": [
+            6.5e-06
+          ],
+          "shearModuli": [],
+          "mechanicalDataStatus": "uniaxial"
+        },
+        {
+          "name": "A992Fy50",
+          "materialType": "Steel",
+          "symmetryCode": 0,
+          "weightDensity": 0.283564814814815,
+          "massDensity": 0.000734455290352564,
+          "youngModuli": [
+            29000000
+          ],
+          "poissonRatios": [
+            0.3
+          ],
+          "thermalCoefficients": [
+            6.5e-06
+          ],
+          "shearModuli": [
+            11153846.153846154
+          ],
+          "mechanicalDataStatus": "isotropic"
+        },
+        {
+          "name": "ALBAÑILERIA",
+          "materialType": "NoDesign",
+          "symmetryCode": 0,
+          "weightDensity": 0.06864185026027773,
+          "massDensity": 0.0001777878236832604,
+          "youngModuli": [
+            462258.626908211
+          ],
+          "poissonRatios": [
+            0.2
+          ],
+          "thermalCoefficients": [
+            5.5e-06
+          ],
+          "shearModuli": [
+            192607.76121175458
+          ],
+          "mechanicalDataStatus": "isotropic"
+        },
+        {
+          "name": "ALIGERADOH20",
+          "materialType": "Concrete",
+          "symmetryCode": 0,
+          "weightDensity": 0,
+          "massDensity": 0,
+          "youngModuli": [
+            3091737.192324503
+          ],
+          "poissonRatios": [
+            0.2
+          ],
+          "thermalCoefficients": [
+            5.5e-06
+          ],
+          "shearModuli": [
+            1288223.8301352095
+          ],
+          "mechanicalDataStatus": "isotropic"
+        },
+        {
+          "name": "CONC210",
+          "materialType": "Concrete",
+          "symmetryCode": 0,
+          "weightDensity": 0.08670549506561398,
+          "massDensity": 0.00022457409307359208,
+          "youngModuli": [
+            3091737.192324503
+          ],
+          "poissonRatios": [
+            0.2
+          ],
+          "thermalCoefficients": [
+            5.5e-06
+          ],
+          "shearModuli": [
+            1288223.8301352095
+          ],
+          "mechanicalDataStatus": "isotropic"
+        }
+      ],
+      "total": 7,
+      "offset": 0,
+      "limit": 100,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F"
+    },
+    "frame_sections": {
+      "items": [
+        {
+          "name": "C50X25",
+          "family": "Frame",
+          "shape": "Rectangular",
+          "material": "CONC210",
+          "shellBehavior": null,
+          "properties": {
+            "area": 193.75038750077505,
+            "shearArea2": 161.4586336464366,
+            "shearArea3": 161.45863364643637,
+            "torsion": 4295.9914067674545,
+            "i22": 6256.53544278341,
+            "i33": 1564.1338606958525,
+            "s22": 635.6640009867945,
+            "s33": 317.83200049339723,
+            "z22": 953.496001480192,
+            "z33": 476.748000740096,
+            "r22": 5.68258138966167,
+            "r33": 2.841290694830835
+          },
+          "relatedSections": [],
+          "detailsStatus": "available"
+        },
+        {
+          "name": "ConcBm",
+          "family": "Frame",
+          "shape": "Rectangular",
+          "material": "ALIGERADOH20",
+          "shellBehavior": null,
+          "properties": {
+            "area": 431.99999999999994,
+            "shearArea2": 359.9999496000116,
+            "shearArea3": 359.99994960001015,
+            "torsion": 25192.303593750003,
+            "i22": 11664.000000000007,
+            "i33": 20735.99999999997,
+            "s22": 1296.000000000001,
+            "s33": 1727.9999999999973,
+            "z22": 1943.9999999999995,
+            "z33": 2592,
+            "r22": 5.196152422706634,
+            "r33": 6.928203230275504
+          },
+          "relatedSections": [],
+          "detailsStatus": "available"
+        },
+        {
+          "name": "ConcCol",
+          "family": "Frame",
+          "shape": "Rectangular",
+          "material": "ALIGERADOH20",
+          "shellBehavior": null,
+          "properties": {
+            "area": 324,
+            "shearArea2": 269.99996220000696,
+            "shearArea3": 269.99996220000725,
+            "torsion": 14784.12,
+            "i22": 8748,
+            "i33": 8748,
+            "s22": 972,
+            "s33": 972,
+            "z22": 1458.0000000000005,
+            "z33": 1458.0000000000005,
+            "r22": 5.196152422706632,
+            "r33": 5.196152422706632
+          },
+          "relatedSections": [],
+          "detailsStatus": "available"
+        },
+        {
+          "name": "FSec1",
+          "family": "Frame",
+          "shape": "SD",
+          "material": "4000Psi",
+          "shellBehavior": null,
+          "properties": {
+            "area": 558.0011160022319,
+            "shearArea2": 465.00323066346886,
+            "shearArea3": 465.00323066346886,
+            "torsion": 43866.81325266382,
+            "i22": 25947.103788311357,
+            "i33": 25947.103788311357,
+            "s22": 2196.854787410362,
+            "s33": 2196.854787410362,
+            "z22": 3295.2821811155422,
+            "z33": 3295.2821811155422,
+            "r22": 6.819097667594004,
+            "r33": 6.819097667594004
+          },
+          "relatedSections": [],
+          "detailsStatus": "available"
+        },
+        {
+          "name": "SteelBm",
+          "family": "Frame",
+          "shape": "I",
+          "material": "A992Fy50",
+          "shellBehavior": null,
+          "properties": {
+            "area": 10.25,
+            "shearArea2": 4.491038693124613,
+            "shearArea3": 5.578807006890798,
+            "torsion": 0.5911458333333334,
+            "i22": 18.02213541666667,
+            "i33": 561.8541666666663,
+            "s22": 6.007378472222223,
+            "s33": 62.42824074074068,
+            "z22": 9.265624999999998,
+            "z33": 70.5625,
+            "r22": 1.3259928784956345,
+            "r33": 7.4037180288289255
+          },
+          "relatedSections": [],
+          "detailsStatus": "available"
+        },
+        {
+          "name": "SteelCol",
+          "family": "Frame",
+          "shape": "I",
+          "material": "A992Fy50",
+          "shellBehavior": null,
+          "properties": {
+            "area": 44,
+            "shearArea2": 9.039038193620776,
+            "shearArea3": 32.04362924351942,
+            "torsion": 12.708333333333334,
+            "i22": 972.1666666666656,
+            "i33": 2774.6666666666674,
+            "s22": 108.01851851851838,
+            "s33": 308.2962962962963,
+            "z22": 163,
+            "z33": 338,
+            "r22": 4.700499651068697,
+            "r33": 7.941070838407505
+          },
+          "relatedSections": [],
+          "detailsStatus": "available"
+        },
+        {
+          "name": "V15X65",
+          "family": "Frame",
+          "shape": "Rectangular",
+          "material": "CONC210",
+          "shellBehavior": null,
+          "properties": {
+            "area": 151.1253022506045,
+            "shearArea2": 125.93773424422224,
+            "shearArea3": 125.93773424422243,
+            "torsion": 1501.4787136700334,
+            "i22": 439.20878808339535,
+            "i33": 8247.365020677087,
+            "s22": 148.7453762309099,
+            "s33": 644.5632970006093,
+            "z22": 223.11806434636497,
+            "z33": 966.8449455009148,
+            "r22": 1.704774416898501,
+            "r33": 7.387355806560169
+          },
+          "relatedSections": [],
+          "detailsStatus": "available"
+        },
+        {
+          "name": "V20X25",
+          "family": "Frame",
+          "shape": "Rectangular",
+          "material": "CONC210",
+          "shellBehavior": null,
+          "properties": {
+            "area": 77.50015500031002,
+            "shearArea2": 64.58345345857556,
+            "shearArea3": 64.58345345857441,
+            "torsion": 821.9837465983652,
+            "i22": 625.6535442783413,
+            "i33": 400.41826833813866,
+            "s22": 127.13280019735895,
+            "s33": 101.70624015788721,
+            "z22": 190.69920029603838,
+            "z33": 152.55936023683074,
+            "r22": 2.8412906948308354,
+            "r33": 2.273032555864669
+          },
+          "relatedSections": [],
+          "detailsStatus": "available"
+        },
+        {
+          "name": "V25X40",
+          "family": "Frame",
+          "shape": "Rectangular",
+          "material": "CONC210",
+          "shellBehavior": null,
+          "properties": {
+            "area": 155.00031000062003,
+            "shearArea2": 129.16690691715112,
+            "shearArea3": 129.16690691714882,
+            "torsion": 3059.479817828121,
+            "i22": 1251.3070885566826,
+            "i33": 3203.3461467051093,
+            "s22": 254.2656003947179,
+            "s33": 406.82496063154883,
+            "z22": 381.39840059207677,
+            "z33": 610.237440947323,
+            "r22": 2.8412906948308354,
+            "r33": 4.546065111729338
+          },
+          "relatedSections": [],
+          "detailsStatus": "available"
+        },
+        {
+          "name": "V25X50",
+          "family": "Frame",
+          "shape": "Rectangular",
+          "material": "CONC210",
+          "shellBehavior": null,
+          "properties": {
+            "area": 193.75038750077505,
+            "shearArea2": 161.4586336464366,
+            "shearArea3": 161.45863364643637,
+            "torsion": 4295.9914067674545,
+            "i22": 1564.1338606958525,
+            "i33": 6256.53544278341,
+            "s22": 317.83200049339723,
+            "s33": 635.6640009867945,
+            "z22": 476.748000740096,
+            "z33": 953.496001480192,
+            "r22": 2.841290694830835,
+            "r33": 5.68258138966167
+          },
+          "relatedSections": [],
+          "detailsStatus": "available"
+        },
+        {
+          "name": "V25X65",
+          "family": "Frame",
+          "shape": "Rectangular",
+          "material": "CONC210",
+          "shellBehavior": null,
+          "properties": {
+            "area": 251.87550375100756,
+            "shearArea2": 209.89622374037043,
+            "shearArea3": 209.8962237403682,
+            "torsion": 6166.281342888035,
+            "i22": 2033.374018904612,
+            "i33": 13745.608367795146,
+            "s22": 413.1816006414171,
+            "s33": 1074.2721616676822,
+            "z22": 619.772400962125,
+            "z33": 1611.4082425015251,
+            "r22": 2.841290694830837,
+            "r33": 7.387355806560169
+          },
+          "relatedSections": [],
+          "detailsStatus": "available"
+        },
+        {
+          "name": "W8X31",
+          "family": "Frame",
+          "shape": "I",
+          "material": "A992Fy50",
+          "shellBehavior": null,
+          "properties": {
+            "area": 9.13,
+            "shearArea2": 2.28,
+            "shearArea3": 5.8,
+            "torsion": 0.536,
+            "i22": 37.1,
+            "i33": 110,
+            "s22": 9.275,
+            "s33": 27.5,
+            "z22": 14.1,
+            "z33": 30.4,
+            "r22": 2.015819,
+            "r33": 3.471051
+          },
+          "relatedSections": [],
+          "detailsStatus": "available"
+        }
+      ],
+      "total": 12,
+      "offset": 0,
+      "limit": 100,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F"
+    },
+    "area_sections": {
+      "items": [
+        {
+          "name": "ALIGERADOH20",
+          "family": "Slab",
+          "shape": "Slab",
+          "material": "ALIGERADOH20",
+          "shellBehavior": "Membrane",
+          "properties": {
+            "membraneThickness": 7.874015748031497
+          },
+          "relatedSections": [],
+          "detailsStatus": "basic_available"
+        },
+        {
+          "name": "Deck1",
+          "family": "Deck",
+          "shape": "Filled",
+          "material": "4000Psi",
+          "shellBehavior": "Membrane",
+          "properties": {
+            "membraneThickness": 3.5
+          },
+          "relatedSections": [],
+          "detailsStatus": "basic_available"
+        },
+        {
+          "name": "MA25",
+          "family": "Wall",
+          "shape": "Specified",
+          "material": "ALBAÑILERIA",
+          "shellBehavior": "Membrane",
+          "properties": {
+            "membraneThickness": 9.84251968503937
+          },
+          "relatedSections": [],
+          "detailsStatus": "basic_available"
+        },
+        {
+          "name": "ME25",
+          "family": "Wall",
+          "shape": "Specified",
+          "material": "CONC210",
+          "shellBehavior": "Membrane",
+          "properties": {
+            "membraneThickness": 9.84251968503937
+          },
+          "relatedSections": [],
+          "detailsStatus": "basic_available"
+        },
+        {
+          "name": "Plank1",
+          "family": "Slab",
+          "shape": "Slab",
+          "material": "4000Psi",
+          "shellBehavior": "Membrane",
+          "properties": {
+            "membraneThickness": 8
+          },
+          "relatedSections": [],
+          "detailsStatus": "basic_available"
+        },
+        {
+          "name": "Slab1",
+          "family": "Slab",
+          "shape": "Slab",
+          "material": "4000Psi",
+          "shellBehavior": "ShellThin",
+          "properties": {
+            "membraneThickness": 8
+          },
+          "relatedSections": [],
+          "detailsStatus": "basic_available"
+        },
+        {
+          "name": "Wall1",
+          "family": "Wall",
+          "shape": "Specified",
+          "material": "4000Psi",
+          "shellBehavior": "ShellThin",
+          "properties": {
+            "membraneThickness": 12
+          },
+          "relatedSections": [],
+          "detailsStatus": "basic_available"
+        }
+      ],
+      "total": 7,
+      "offset": 0,
+      "limit": 100,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F"
+    },
+    "mass": {
+      "items": [
+        {
+          "name": "MsSrc1",
+          "options": {
+            "isDefault": true,
+            "includeLateral": true,
+            "includeVertical": false,
+            "lumpMass": true,
+            "includeSelfMass": false,
+            "includeAddedMass": true,
+            "includeLoads": true,
+            "moveMass": false
+          },
+          "components": [
+            {
+              "patternName": "PP",
+              "scaleFactor": 1,
+              "rawScaleFactor": "1",
+              "factorStatus": "valid",
+              "sourceIndex": 0
+            },
+            {
+              "patternName": "CM",
+              "scaleFactor": 1,
+              "rawScaleFactor": "1",
+              "factorStatus": "valid",
+              "sourceIndex": 1
+            },
+            {
+              "patternName": "CV",
+              "scaleFactor": 0.5,
+              "rawScaleFactor": "0.5",
+              "factorStatus": "valid",
+              "sourceIndex": 2
+            },
+            {
+              "patternName": "CVT",
+              "scaleFactor": 0.25,
+              "rawScaleFactor": "0.25",
+              "factorStatus": "valid",
+              "sourceIndex": 3
+            }
+          ],
+          "factorUnit": "dimensionless",
+          "definitionStatus": "available",
+          "issues": [],
+          "tableKey": "Mass Source Definition",
+          "version": 1,
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "Name",
+              "name": "Name",
+              "description": "The name of the mass source.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "IsDefault",
+              "name": "Is Default",
+              "description": "This item is Yes if the mass source is the default mass source.  Otherwise it is No.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "IncLateral",
+              "name": "Include Lateral Mass?",
+              "description": "This item is Yes if lateral mass is included.  Otherwise it is No.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "IncVertical",
+              "name": "Include Vertical Mass?",
+              "description": "This item is Yes if vertical mass is included.  Otherwise it is No.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "LumpMass",
+              "name": "Lump Mass?",
+              "description": "This item is Yes if the mass is lumped at stories.  Otherwise it is No.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "SourceSelf",
+              "name": "Source Self Mass?",
+              "description": "This item is Yes if a source of the mass is element self mass.  Otherwise it is No.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "SourceAdded",
+              "name": "Source Added Mass?",
+              "description": "This item is Yes if a source of the mass is additional mass.  Otherwise it is No.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "SourceLoads",
+              "name": "Source Load Patterns?",
+              "description": "This item is Yes if a source of the mass is specified load patterns.  Otherwise it is No.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "MoveMass",
+              "name": "Move Mass Centroid?",
+              "description": "This item is Yes if the mass centroid id to be moved.  Otherwise it is No.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "RatioX",
+              "name": "Move Ratio X",
+              "description": "The ratio of diahragm width in the X direction by which the mass centroid is moved.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "RatioY",
+              "name": "Move Ratio Y",
+              "description": "The ratio of diahragm width in the Y direction by which the mass centroid is moved.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "LoadPattern",
+              "name": "Load Pattern",
+              "description": "The name of a load pattern used when defining the mass.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "Multiplier",
+              "name": "Multiplier",
+              "description": "The load pattern multiplier used when defining the mass.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "GUID",
+              "name": "GUID",
+              "description": "The global unique identifier (GUID) for the mass source.",
+              "units": "",
+              "isImportable": true
+            }
+          ],
+          "rows": [
+            {
+              "sourceIndex": 0,
+              "values": {
+                "Name": "MsSrc1",
+                "IsDefault": "Yes",
+                "IncLateral": "Yes",
+                "IncVertical": "No",
+                "LumpMass": "Yes",
+                "SourceSelf": "No",
+                "SourceAdded": "Yes",
+                "SourceLoads": "Yes",
+                "MoveMass": "No",
+                "LoadPattern": "PP",
+                "Multiplier": "1",
+                "GUID": "1420193e-19a2-4e7c-9fd9-2d1fa3f4542c"
+              }
+            },
+            {
+              "sourceIndex": 1,
+              "values": {
+                "Name": "MsSrc1",
+                "IsDefault": null,
+                "IncLateral": null,
+                "IncVertical": null,
+                "LumpMass": null,
+                "SourceSelf": null,
+                "SourceAdded": null,
+                "SourceLoads": null,
+                "MoveMass": null,
+                "LoadPattern": "CM",
+                "Multiplier": "1",
+                "GUID": null
+              }
+            },
+            {
+              "sourceIndex": 2,
+              "values": {
+                "Name": "MsSrc1",
+                "IsDefault": null,
+                "IncLateral": null,
+                "IncVertical": null,
+                "LumpMass": null,
+                "SourceSelf": null,
+                "SourceAdded": null,
+                "SourceLoads": null,
+                "MoveMass": null,
+                "LoadPattern": "CV",
+                "Multiplier": "0.5",
+                "GUID": null
+              }
+            },
+            {
+              "sourceIndex": 3,
+              "values": {
+                "Name": "MsSrc1",
+                "IsDefault": null,
+                "IncLateral": null,
+                "IncVertical": null,
+                "LumpMass": null,
+                "SourceSelf": null,
+                "SourceAdded": null,
+                "SourceLoads": null,
+                "MoveMass": null,
+                "LoadPattern": "CVT",
+                "Multiplier": "0.25",
+                "GUID": null
+              }
+            }
+          ]
+        }
+      ],
+      "total": 1,
+      "offset": 0,
+      "limit": 10,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F"
+    },
+    "stories": {
+      "items": [
+        {
+          "name": "Base",
+          "elevation": 0,
+          "height": 0,
+          "isMaster": false,
+          "similarTo": null
+        },
+        {
+          "name": "Story1",
+          "elevation": 144,
+          "height": 144,
+          "isMaster": false,
+          "similarTo": "Story4"
+        },
+        {
+          "name": "Story2",
+          "elevation": 288,
+          "height": 144,
+          "isMaster": false,
+          "similarTo": "Story4"
+        },
+        {
+          "name": "Story3",
+          "elevation": 432,
+          "height": 144,
+          "isMaster": false,
+          "similarTo": "Story4"
+        },
+        {
+          "name": "Story4",
+          "elevation": 576,
+          "height": 144,
+          "isMaster": true,
+          "similarTo": null
+        }
+      ],
+      "total": 5,
+      "offset": 0,
+      "limit": 30,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F",
+      "coordinateSystem": "Global"
+    },
+    "modal": {
+      "items": [
+        {
+          "name": "Modal",
+          "subTypeCode": 1,
+          "subType": "Eigen",
+          "parametersStatus": "available",
+          "issues": [],
+          "tables": [
+            {
+              "tableKey": "Modal Case Definitions - Eigen",
+              "version": 1,
+              "schemaVersion": 1,
+              "fields": [
+                {
+                  "key": "Name",
+                  "name": "Name",
+                  "description": "The modal case name.",
+                  "units": "",
+                  "isImportable": true
+                },
+                {
+                  "key": "Group",
+                  "name": "Exclude Group",
+                  "description": "This is either None or the name of a defined group (not including group All) that contains objects excluded from the analysis.",
+                  "units": "",
+                  "isImportable": true
+                },
+                {
+                  "key": "MassSource",
+                  "name": "Mass Source",
+                  "description": "The name of the mass source.",
+                  "units": "",
+                  "isImportable": false
+                },
+                {
+                  "key": "StiffType",
+                  "name": "Stiffness Type",
+                  "description": "This is either P-Delta or Nonlinear Case indicating the P-Delta/Nonlinear Stiffness type.  If P-Delta is chosen, the preset P-Delta options are defined in another table.",
+                  "units": "",
+                  "isImportable": true
+                },
+                {
+                  "key": "NonlinCase",
+                  "name": "Nonlinear Case",
+                  "description": "This is either None or the name of another nonlinear static, stage construction, or nonlinear direct integration case used for the starting condition.",
+                  "units": "",
+                  "isImportable": true
+                },
+                {
+                  "key": "LoadType",
+                  "name": "Load Type",
+                  "description": "This is one of the following load types: Load, Accel, Link.",
+                  "units": "",
+                  "isImportable": true
+                },
+                {
+                  "key": "LoadName",
+                  "name": "Load Name",
+                  "description": "This is a load pattern name if the Load Type is Load, All if the Load Type is Link, or one of the following acceleration loads if the Load Type is Accel: Accel UX, Accel UY, Accel UZ, Accel RX, Accel RY, Accel RZ.",
+                  "units": "",
+                  "isImportable": true
+                },
+                {
+                  "key": "TargetRatio",
+                  "name": "Target Ratio",
+                  "description": "The target mass particitpation ratio.",
+                  "units": "%",
+                  "isImportable": true
+                },
+                {
+                  "key": "StatCorr",
+                  "name": "Static Correction?",
+                  "description": "This item is Yes if there is a static correction.  Otherwise it is No.",
+                  "units": "",
+                  "isImportable": true
+                },
+                {
+                  "key": "MaxModes",
+                  "name": "Max Modes",
+                  "description": "The maximum number of modes.",
+                  "units": "",
+                  "isImportable": true
+                },
+                {
+                  "key": "MinModes",
+                  "name": "Min Modes",
+                  "description": "The minimum number of modes.",
+                  "units": "",
+                  "isImportable": true
+                },
+                {
+                  "key": "FreqShift",
+                  "name": "Freq Shift",
+                  "description": "The frequency shift (center).",
+                  "units": "cyc/sec",
+                  "isImportable": true
+                },
+                {
+                  "key": "CutoffFreq",
+                  "name": "Cutoff Freq",
+                  "description": "The cutoff frequency (radius).",
+                  "units": "cyc/sec",
+                  "isImportable": true
+                },
+                {
+                  "key": "ConvTol",
+                  "name": "Convergence Tol",
+                  "description": "The convergence tolerance.",
+                  "units": "",
+                  "isImportable": true
+                },
+                {
+                  "key": "AutoShift",
+                  "name": "Auto Shift?",
+                  "description": "This item is Yes if there is auto frequency shifting.  Otherwise it is No.",
+                  "units": "",
+                  "isImportable": true
+                },
+                {
+                  "key": "DesignType",
+                  "name": "Design Type",
+                  "description": "This is one of the following load case design type options used for creating automatic design combinations: Program Determined, User Defined.",
+                  "units": "",
+                  "isImportable": true
+                },
+                {
+                  "key": "UserDesType",
+                  "name": "User Design Type",
+                  "description": "This item only applies when the Design Type is User Defined.  It is one of the following design types: Dead, Super Dead, Live, Reducible Live, Roof Live, Pattern Live, Seismic, Wind, Snow, Temperature, Notional, Construction, Prestress-Final, Prestress-Transfer, Hyperstatic Load, Other.",
+                  "units": "",
+                  "isImportable": true
+                },
+                {
+                  "key": "GUID",
+                  "name": "GUID",
+                  "description": "The global unique identifier (GUID) for the load case.",
+                  "units": "",
+                  "isImportable": true
+                },
+                {
+                  "key": "Notes",
+                  "name": "Notes",
+                  "description": "The user specified notes for the load case.",
+                  "units": "",
+                  "isImportable": true
+                }
+              ],
+              "rows": [
+                {
+                  "sourceIndex": 0,
+                  "values": {
+                    "Name": "Modal",
+                    "Group": "None",
+                    "MassSource": "MsSrc1",
+                    "StiffType": "P-Delta",
+                    "MaxModes": "12",
+                    "MinModes": "1",
+                    "FreqShift": "0",
+                    "CutoffFreq": "0",
+                    "ConvTol": "0",
+                    "AutoShift": "Yes",
+                    "DesignType": "Program Determined",
+                    "GUID": "a3c5ec0b-4b60-449a-9563-a492406f55f1",
+                    "Notes": null
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "total": 1,
+      "offset": 0,
+      "limit": 10,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F"
+    },
+    "static_coefficients": {
+      "tableKey": "Load Pattern Definitions - Auto Seismic - User Coefficient",
+      "version": 1,
+      "schemaVersion": 1,
+      "fields": [
+        {
+          "key": "Name",
+          "name": "Name",
+          "description": "The load pattern name.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "IsAuto",
+          "name": "Is Auto Load",
+          "description": "This item is Yes if the load pattern was automatically generated by the program when the analysis model was created.  Otherwise it is No. Note that auto load patterns are not imported.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "XDir",
+          "name": "X Dir?",
+          "description": "This item is Yes if seismic loading in the X direction is included.  Otherwise it is No.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "XDirPlusE",
+          "name": "X Dir Plus Ecc?",
+          "description": "This item is Yes if seismic loading in the X direction plus eccentricity is included.  Otherwise it is No.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "XDirMinusE",
+          "name": "X Dir Minus Ecc?",
+          "description": "This item is Yes if seismic loading in the X direction minus eccentricity is included.  Otherwise it is No.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "YDir",
+          "name": "Y Dir?",
+          "description": "This item is Yes if seismic loading in the Y direction is included.  Otherwise it is No.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "YDirPlusE",
+          "name": "Y Dir Plus Ecc?",
+          "description": "This item is Yes if seismic loading in the Y direction plus eccentricity is included.  Otherwise it is No.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "YDirMinusE",
+          "name": "Y Dir Minus Ecc?",
+          "description": "This item is Yes if seismic loading in the Y direction minus eccentricity is included.  Otherwise it is No.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "EccRatio",
+          "name": "Ecc Ratio",
+          "description": "The eccentricity ratio that applies to all diaphragms (unless overwritten).",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "TopStory",
+          "name": "Top Story",
+          "description": "The top story for seismic loads. If there is more than one tower in the model then this item is <tower name>-<story name>, e.g., T2-Story4.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "BotStory",
+          "name": "Bottom Story",
+          "description": "The bottom story for seismic loads. If there is more than one tower in the model then this item is <tower name>-<story name>, e.g., T2-Story4.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "C",
+          "name": "C",
+          "description": "The base shear coefficient, C.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "K",
+          "name": "K",
+          "description": "The building height exponent, K.",
+          "units": "",
+          "isImportable": true
+        }
+      ],
+      "items": [
+        {
+          "sourceIndex": 0,
+          "values": {
+            "Name": "SISMOX-",
+            "IsAuto": "No",
+            "XDir": "No",
+            "XDirPlusE": "No",
+            "XDirMinusE": "Yes",
+            "YDir": "No",
+            "YDirPlusE": "No",
+            "YDirMinusE": "No",
+            "EccRatio": "0.05",
+            "TopStory": "Story4",
+            "BotStory": "Base",
+            "C": "0.2953",
+            "K": "1"
+          }
+        },
+        {
+          "sourceIndex": 1,
+          "values": {
+            "Name": "SISMOX",
+            "IsAuto": "No",
+            "XDir": "Yes",
+            "XDirPlusE": "No",
+            "XDirMinusE": "No",
+            "YDir": "No",
+            "YDirPlusE": "No",
+            "YDirMinusE": "No",
+            "EccRatio": "0.05",
+            "TopStory": "Story4",
+            "BotStory": "Base",
+            "C": "0.2953",
+            "K": "1"
+          }
+        },
+        {
+          "sourceIndex": 2,
+          "values": {
+            "Name": "SISMOX+",
+            "IsAuto": "No",
+            "XDir": "No",
+            "XDirPlusE": "Yes",
+            "XDirMinusE": "No",
+            "YDir": "No",
+            "YDirPlusE": "No",
+            "YDirMinusE": "No",
+            "EccRatio": "0.05",
+            "TopStory": "Story4",
+            "BotStory": "Base",
+            "C": "0.2953",
+            "K": "1"
+          }
+        },
+        {
+          "sourceIndex": 3,
+          "values": {
+            "Name": "SISMOY-",
+            "IsAuto": "No",
+            "XDir": "No",
+            "XDirPlusE": "No",
+            "XDirMinusE": "No",
+            "YDir": "No",
+            "YDirPlusE": "No",
+            "YDirMinusE": "Yes",
+            "EccRatio": "0.05",
+            "TopStory": "Story4",
+            "BotStory": "Base",
+            "C": "0.5906",
+            "K": "1"
+          }
+        },
+        {
+          "sourceIndex": 4,
+          "values": {
+            "Name": "SISMOY",
+            "IsAuto": "No",
+            "XDir": "No",
+            "XDirPlusE": "No",
+            "XDirMinusE": "No",
+            "YDir": "Yes",
+            "YDirPlusE": "No",
+            "YDirMinusE": "No",
+            "EccRatio": "0.05",
+            "TopStory": "Story4",
+            "BotStory": "Base",
+            "C": "0.5906",
+            "K": "1"
+          }
+        },
+        {
+          "sourceIndex": 5,
+          "values": {
+            "Name": "SISMOY+",
+            "IsAuto": "No",
+            "XDir": "No",
+            "XDirPlusE": "No",
+            "XDirMinusE": "No",
+            "YDir": "No",
+            "YDirPlusE": "Yes",
+            "YDirMinusE": "No",
+            "EccRatio": "0.05",
+            "TopStory": "Story4",
+            "BotStory": "Base",
+            "C": "0.5906",
+            "K": "1"
+          }
+        }
+      ],
+      "total": 6,
+      "sourceTotal": 6,
+      "offset": 0,
+      "limit": 30,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F",
+      "selection": {
+        "loadPatterns": [
+          "CM",
+          "CV",
+          "CVT",
+          "PP",
+          "SISMOX",
+          "SISMOX+",
+          "SISMOX-",
+          "SISMOY",
+          "SISMOY+",
+          "SISMOY-",
+          "~LLRF"
+        ],
+        "loadCases": [
+          "CM",
+          "CVT",
+          "Dead",
+          "Live",
+          "Modal",
+          "SISMOX",
+          "SISMOX+",
+          "SISMOX-",
+          "SISMOY",
+          "SISMOY+",
+          "SISMOY-",
+          "SPX",
+          "SPY"
+        ],
+        "loadCombinations": [
+          "0.9CM+SX",
+          "0.9CM+SY",
+          "1.25(CM+CV)+SX",
+          "1.25(CM+CV)+SY",
+          "1.4CM+1.7CV",
+          "CSERV",
+          "CSERVSX",
+          "CSERVSY",
+          "ENVOLVENTE"
+        ],
+        "diagnostics": []
+      }
+    },
+    "spectrum_definitions": {
+      "tableKey": "Load Case Definitions - Response Spectrum",
+      "version": 1,
+      "schemaVersion": 1,
+      "fields": [
+        {
+          "key": "Name",
+          "name": "Name",
+          "description": "The load case name.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "MassSource",
+          "name": "Mass Source",
+          "description": "The name of the mass source.",
+          "units": "",
+          "isImportable": false
+        },
+        {
+          "key": "LoadName",
+          "name": "Load Name",
+          "description": "This is one of the following acceleration loads: U1, U2, U3, R1, R2, R3.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "Function",
+          "name": "Function",
+          "description": "The name of a response spectrum function.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "TransAccSF",
+          "name": "Trans Accel SF",
+          "description": "A scale factor (with translational acceleration units) that multiplies the associated translational acceleration value. This item only applies when the load name is one of the following: U1, U2, U3.",
+          "units": "in/sec2",
+          "isImportable": true
+        },
+        {
+          "key": "CoordSys",
+          "name": "Coordinate System",
+          "description": "The coordinate system which the acceleration load is applied.",
+          "units": "",
+          "isImportable": false
+        },
+        {
+          "key": "Angle",
+          "name": "Angle",
+          "description": "The angle at which the acceleration load is applied.",
+          "units": "deg",
+          "isImportable": true
+        },
+        {
+          "key": "ModalCase",
+          "name": "Modal Case",
+          "description": "The name of the modal case.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "ModalCombo",
+          "name": "Modal Combo Method",
+          "description": "This is one of the following modal combination methods: CQC, SRSS, Absolute, GMC, NRC 10 Percent, Double Sum.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "RigidResp",
+          "name": "Rigid Response?",
+          "description": "This item is Yes if rigid response is included.  Otherwise it is No.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "DirCombo",
+          "name": "Directional Combo Type",
+          "description": "This is one of the following directional combination types: SRSS, Absolute, CQC3.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "EccenRatio",
+          "name": "Eccentricity Ratio",
+          "description": "The eccentricity ratio that applies to all diaphragms unless they are overwritten.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "DesignType",
+          "name": "Design Type",
+          "description": "This is one of the following load case design type options used for creating automatic design combinations: Program Determined, User Defined.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "GUID",
+          "name": "GUID",
+          "description": "The global unique identifier (GUID) for the load case.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "Notes",
+          "name": "Notes",
+          "description": "The user specified notes for the load case.",
+          "units": "",
+          "isImportable": true
+        }
+      ],
+      "items": [
+        {
+          "sourceIndex": 0,
+          "values": {
+            "Name": "SPX",
+            "MassSource": "Previous  (MsSrc1)",
+            "LoadName": "U1",
+            "Function": "ME",
+            "TransAccSF": "386.22",
+            "CoordSys": "Global",
+            "Angle": "0",
+            "ModalCase": "Modal",
+            "ModalCombo": "CQC",
+            "RigidResp": "No",
+            "DirCombo": "SRSS",
+            "EccenRatio": "0",
+            "DesignType": "Program Determined",
+            "GUID": "a213b0f0-83ca-4137-8388-9f1773a6ae32",
+            "Notes": null
+          }
+        },
+        {
+          "sourceIndex": 1,
+          "values": {
+            "Name": "SPY",
+            "MassSource": "Previous  (MsSrc1)",
+            "LoadName": "U2",
+            "Function": "ME",
+            "TransAccSF": "386.22",
+            "CoordSys": "Global",
+            "Angle": "0",
+            "ModalCase": "Modal",
+            "ModalCombo": "CQC",
+            "RigidResp": "No",
+            "DirCombo": "SRSS",
+            "EccenRatio": "0",
+            "DesignType": "Program Determined",
+            "GUID": "99b8b9a9-95f4-4797-a54c-126f71ceeec8",
+            "Notes": null
+          }
+        }
+      ],
+      "total": 2,
+      "sourceTotal": 2,
+      "offset": 0,
+      "limit": 20,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F",
+      "selection": {
+        "loadPatterns": [
+          "CM",
+          "CV",
+          "CVT",
+          "PP",
+          "SISMOX",
+          "SISMOX+",
+          "SISMOX-",
+          "SISMOY",
+          "SISMOY+",
+          "SISMOY-",
+          "~LLRF"
+        ],
+        "loadCases": [
+          "CM",
+          "CVT",
+          "Dead",
+          "Live",
+          "Modal",
+          "SISMOX",
+          "SISMOX+",
+          "SISMOX-",
+          "SISMOY",
+          "SISMOY+",
+          "SISMOY-",
+          "SPX",
+          "SPY"
+        ],
+        "loadCombinations": [
+          "0.9CM+SX",
+          "0.9CM+SY",
+          "1.25(CM+CV)+SX",
+          "1.25(CM+CV)+SY",
+          "1.4CM+1.7CV",
+          "CSERV",
+          "CSERVSX",
+          "CSERVSY",
+          "ENVOLVENTE"
+        ],
+        "diagnostics": []
+      }
+    },
+    "strength_CONC210": {
+      "name": "CONC210",
+      "kind": "Concrete",
+      "unitSystem": "lb_in_F",
+      "values": {
+        "Fc": 4000,
+        "FcsFactor": 0,
+        "StrainAtFc": 0.00221914,
+        "StrainUltimate": 0.005,
+        "FrictionAngle": 0,
+        "DilatationalAngle": 0,
+        "SSType": 2,
+        "SSHysType": 4,
+        "FinalSlope": -0.1,
+        "Temperature": 0
+      },
+      "valueUnits": {
+        "Fc": "F/L^2",
+        "FcsFactor": "1",
+        "StrainAtFc": "1",
+        "StrainUltimate": "1",
+        "FrictionAngle": "deg",
+        "DilatationalAngle": "deg",
+        "SSType": "CSI code",
+        "SSHysType": "CSI code",
+        "FinalSlope": "1",
+        "Temperature": "current temperature unit"
+      },
+      "text": {},
+      "flags": {
+        "IsLightweight": false
+      }
+    },
+    "strength_ALIGERADOH20": {
+      "name": "ALIGERADOH20",
+      "kind": "Concrete",
+      "unitSystem": "lb_in_F",
+      "values": {
+        "Fc": 4000,
+        "FcsFactor": 0,
+        "StrainAtFc": 0.00221914,
+        "StrainUltimate": 0.005,
+        "FrictionAngle": 0,
+        "DilatationalAngle": 0,
+        "SSType": 2,
+        "SSHysType": 4,
+        "FinalSlope": -0.1,
+        "Temperature": 0
+      },
+      "valueUnits": {
+        "Fc": "F/L^2",
+        "FcsFactor": "1",
+        "StrainAtFc": "1",
+        "StrainUltimate": "1",
+        "FrictionAngle": "deg",
+        "DilatationalAngle": "deg",
+        "SSType": "CSI code",
+        "SSHysType": "CSI code",
+        "FinalSlope": "1",
+        "Temperature": "current temperature unit"
+      },
+      "text": {},
+      "flags": {
+        "IsLightweight": false
+      }
+    },
+    "strength_A615Gr60": {
+      "name": "A615Gr60",
+      "kind": "Rebar",
+      "unitSystem": "lb_in_F",
+      "values": {
+        "Fy": 60000,
+        "Fu": 90000,
+        "EFy": 66000,
+        "EFu": 99000,
+        "StrainAtHardening": 0.01,
+        "StrainUltimate": 0.09,
+        "SSType": 1,
+        "SSHysType": 1,
+        "FinalSlope": -0.1,
+        "Temperature": 0
+      },
+      "valueUnits": {
+        "Fy": "F/L^2",
+        "Fu": "F/L^2",
+        "EFy": "F/L^2",
+        "EFu": "F/L^2",
+        "StrainAtHardening": "1",
+        "StrainUltimate": "1",
+        "SSType": "CSI code",
+        "SSHysType": "CSI code",
+        "FinalSlope": "1",
+        "Temperature": "current temperature unit"
+      },
+      "text": {},
+      "flags": {
+        "UseCaltransSSDefaults": false
+      }
+    },
+    "concrete_table": {
+      "tableKey": "Material Properties - Concrete Data",
+      "version": 1,
+      "schemaVersion": 1,
+      "fields": [
+        {
+          "key": "Material",
+          "name": "Material",
+          "description": "The material name.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "Fc",
+          "name": "Fc",
+          "description": "The specified concrete compressive strength, f'c.",
+          "units": "lb/in2",
+          "isImportable": true
+        },
+        {
+          "key": "LtWtConc",
+          "name": "LtWtConc",
+          "description": "This item is Yes if the material specified is lightweight concrete.  Otherwise it is No.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "IsUserFr",
+          "name": "IsUserFr",
+          "description": "This item is Yes if the Modulus of Rupture is specified by user.  Otherwise it is No and the Modulus of Rupture is calculated by the Program based on the Slab design code.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "SSCurveOpt",
+          "name": "SSCurveOpt",
+          "description": "This is one of the following material stress strain curve definition options: User Defined, Simple, Mander.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "SSHysType",
+          "name": "SSHysType",
+          "description": "This is one of the following hysteresis types for the material stress strain curve: Elastic, Kinematic, Takeda, Pivot, Concrete, BRB Hardening, Degrading, Isotropic.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "SFc",
+          "name": "SFc",
+          "description": "The strain at the unconfined compressive strength, f'c. This item only applies when the SSCurveOpt is Simple or Mander.",
+          "units": "in/in",
+          "isImportable": true
+        },
+        {
+          "key": "SCap",
+          "name": "SCap",
+          "description": "The ultimate unconfined strain capacity. This item only applies when the SSCurveOpt is Simple or Mander.",
+          "units": "in/in",
+          "isImportable": true
+        },
+        {
+          "key": "FinalSlope",
+          "name": "FinalSlope",
+          "description": "The stress-strain curve final compression slope (multiplier on E). This item only applies when the SSCurveOpt is Simple or Mander.",
+          "units": "",
+          "isImportable": true
+        },
+        {
+          "key": "FAngle",
+          "name": "FAngle",
+          "description": "The friction angle, a Drucker-Prager parameter.",
+          "units": "deg",
+          "isImportable": true
+        },
+        {
+          "key": "DAngle",
+          "name": "DAngle",
+          "description": "The dilatational angle, a Drucker-Prager parameter.",
+          "units": "deg",
+          "isImportable": true
+        }
+      ],
+      "items": [
+        {
+          "sourceIndex": 0,
+          "values": {
+            "Material": "4000Psi",
+            "Fc": "4000",
+            "LtWtConc": "No",
+            "IsUserFr": "No",
+            "SSCurveOpt": "Mander",
+            "SSHysType": "Concrete",
+            "SFc": "0.002219",
+            "SCap": "0.005",
+            "FinalSlope": "-0.1",
+            "FAngle": "0",
+            "DAngle": "0"
+          }
+        },
+        {
+          "sourceIndex": 1,
+          "values": {
+            "Material": "ALIGERADOH20",
+            "Fc": "4000",
+            "LtWtConc": "No",
+            "IsUserFr": "No",
+            "SSCurveOpt": "Mander",
+            "SSHysType": "Concrete",
+            "SFc": "0.002219",
+            "SCap": "0.005",
+            "FinalSlope": "-0.1",
+            "FAngle": "0",
+            "DAngle": "0"
+          }
+        },
+        {
+          "sourceIndex": 2,
+          "values": {
+            "Material": "CONC210",
+            "Fc": "4000",
+            "LtWtConc": "No",
+            "IsUserFr": "No",
+            "SSCurveOpt": "Mander",
+            "SSHysType": "Concrete",
+            "SFc": "0.002219",
+            "SCap": "0.005",
+            "FinalSlope": "-0.1",
+            "FAngle": "0",
+            "DAngle": "0"
+          }
+        }
+      ],
+      "total": 3,
+      "sourceTotal": 3,
+      "offset": 0,
+      "limit": 30,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F",
+      "selection": {
+        "loadPatterns": [
+          "CM",
+          "CV",
+          "CVT",
+          "PP",
+          "SISMOX",
+          "SISMOX+",
+          "SISMOX-",
+          "SISMOY",
+          "SISMOY+",
+          "SISMOY-",
+          "~LLRF"
+        ],
+        "loadCases": [
+          "CM",
+          "CVT",
+          "Dead",
+          "Live",
+          "Modal",
+          "SISMOX",
+          "SISMOX+",
+          "SISMOX-",
+          "SISMOY",
+          "SISMOY+",
+          "SISMOY-",
+          "SPX",
+          "SPY"
+        ],
+        "loadCombinations": [
+          "0.9CM+SX",
+          "0.9CM+SY",
+          "1.25(CM+CV)+SX",
+          "1.25(CM+CV)+SY",
+          "1.4CM+1.7CV",
+          "CSERV",
+          "CSERVSX",
+          "CSERVSY",
+          "ENVOLVENTE"
+        ],
+        "diagnostics": []
+      }
+    },
+    "analysis_status": [
+      {
+        "name": "CM",
+        "statusCode": 4,
+        "status": "Finished",
+        "run": true
+      },
+      {
+        "name": "CVT",
+        "statusCode": 4,
+        "status": "Finished",
+        "run": true
+      },
+      {
+        "name": "Dead",
+        "statusCode": 4,
+        "status": "Finished",
+        "run": true
+      },
+      {
+        "name": "Live",
+        "statusCode": 4,
+        "status": "Finished",
+        "run": true
+      },
+      {
+        "name": "Modal",
+        "statusCode": 4,
+        "status": "Finished",
+        "run": true
+      },
+      {
+        "name": "SISMOX",
+        "statusCode": 4,
+        "status": "Finished",
+        "run": true
+      },
+      {
+        "name": "SISMOX+",
+        "statusCode": 4,
+        "status": "Finished",
+        "run": true
+      },
+      {
+        "name": "SISMOX-",
+        "statusCode": 4,
+        "status": "Finished",
+        "run": true
+      },
+      {
+        "name": "SISMOY",
+        "statusCode": 4,
+        "status": "Finished",
+        "run": true
+      },
+      {
+        "name": "SISMOY+",
+        "statusCode": 4,
+        "status": "Finished",
+        "run": true
+      },
+      {
+        "name": "SISMOY-",
+        "statusCode": 4,
+        "status": "Finished",
+        "run": true
+      },
+      {
+        "name": "SPX",
+        "statusCode": 4,
+        "status": "Finished",
+        "run": true
+      },
+      {
+        "name": "SPY",
+        "statusCode": 4,
+        "status": "Finished",
+        "run": true
+      },
+      {
+        "name": "~LLRF",
+        "statusCode": 4,
+        "status": "Finished",
+        "run": true
+      }
+    ],
+    "design_status": {
+      "concreteCode": "ACI 318-14",
+      "concreteResultsAvailable": false,
+      "steelCode": "AISC 360-16",
+      "steelResultsAvailable": false
+    },
+    "pdelta_tables": {
+      "items": [
+        {
+          "key": "P-Delta Option Definition",
+          "name": "P-Delta Option Definition",
+          "importTypeCode": 2,
+          "isEmpty": true
+        }
+      ],
+      "total": 1,
+      "offset": 0,
+      "limit": 20,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F"
+    },
+    "section_designer": [
+      "Pier1"
+    ],
+    "spectrum_catalog": {
+      "items": [
+        {
+          "name": "ALBAÑILERIA",
+          "functionTypeCode": 1,
+          "definitionTypeCode": 36,
+          "periodUnit": "s",
+          "valueUnit": "dimensionless_normalized"
+        },
+        {
+          "name": "DUAL",
+          "functionTypeCode": 1,
+          "definitionTypeCode": 36,
+          "periodUnit": "s",
+          "valueUnit": "dimensionless_normalized"
+        },
+        {
+          "name": "ME",
+          "functionTypeCode": 1,
+          "definitionTypeCode": 36,
+          "periodUnit": "s",
+          "valueUnit": "dimensionless_normalized"
+        },
+        {
+          "name": "UnifRS",
+          "functionTypeCode": 1,
+          "definitionTypeCode": 1,
+          "periodUnit": "s",
+          "valueUnit": "dimensionless_normalized"
+        }
+      ],
+      "total": 4,
+      "offset": 0,
+      "limit": 50,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F"
+    },
+    "spectral_ME_points": {
+      "function": {
+        "name": "ME",
+        "functionTypeCode": 1,
+        "definitionTypeCode": 36,
+        "periodUnit": "s",
+        "valueUnit": "dimensionless_normalized"
+      },
+      "items": [
+        {
+          "index": 0,
+          "period": 0,
+          "value": 0
+        },
+        {
+          "index": 1,
+          "period": 0,
+          "value": 0.29531250000000003
+        },
+        {
+          "index": 2,
+          "period": 0.1,
+          "value": 0.29531250000000003
+        },
+        {
+          "index": 3,
+          "period": 0.2,
+          "value": 0.29531250000000003
+        },
+        {
+          "index": 4,
+          "period": 0.3,
+          "value": 0.29531250000000003
+        },
+        {
+          "index": 5,
+          "period": 0.4,
+          "value": 0.29531250000000003
+        },
+        {
+          "index": 6,
+          "period": 0.5,
+          "value": 0.29531250000000003
+        },
+        {
+          "index": 7,
+          "period": 0.6,
+          "value": 0.29531250000000003
+        },
+        {
+          "index": 8,
+          "period": 0.7,
+          "value": 0.25312500000000004
+        },
+        {
+          "index": 9,
+          "period": 0.8,
+          "value": 0.22148437500000004
+        },
+        {
+          "index": 10,
+          "period": 0.9,
+          "value": 0.19687500000000002
+        },
+        {
+          "index": 11,
+          "period": 1,
+          "value": 0.17718750000000003
+        },
+        {
+          "index": 12,
+          "period": 1.2,
+          "value": 0.14765625000000002
+        },
+        {
+          "index": 13,
+          "period": 1.5,
+          "value": 0.11812500000000002
+        },
+        {
+          "index": 14,
+          "period": 1.7,
+          "value": 0.1042279411764706
+        },
+        {
+          "index": 15,
+          "period": 2,
+          "value": 0.08859375000000001
+        },
+        {
+          "index": 16,
+          "period": 2.5,
+          "value": 0.05670000000000001
+        },
+        {
+          "index": 17,
+          "period": 3,
+          "value": 0.039375
+        },
+        {
+          "index": 18,
+          "period": 3.5,
+          "value": 0.028928571428571432
+        },
+        {
+          "index": 19,
+          "period": 4,
+          "value": 0.022148437500000003
+        },
+        {
+          "index": 20,
+          "period": 5,
+          "value": 0.014175000000000002
+        },
+        {
+          "index": 21,
+          "period": 8,
+          "value": 0.005537109375000001
+        },
+        {
+          "index": 22,
+          "period": 11,
+          "value": 0.0029287190082644635
+        }
+      ],
+      "total": 23,
+      "offset": 0,
+      "limit": 50,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F"
+    },
+    "final_state": {
+      "filePath": "(Untitled)",
+      "presentUnits": "lb_in_F",
+      "isLocked": false,
+      "points": 0,
+      "frames": 0,
+      "areas": 0,
+      "capturedAtUtc": "2026-12-25T03:10:40.2692514+00:00"
+    },
+    "peru2014Rows": [
+      {
+        "sourceIndex": 0,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "0",
+          "Value": "0.590625",
+          "Zone": "4",
+          "OccCat": "A",
+          "SoilType": "S2",
+          "Ia": "1",
+          "Ip": "1",
+          "R0": "3",
+          "DampRatio": "0.05",
+          "GUID": "5e96b713-ea54-4900-ae0f-26e8040e397c"
+        }
+      },
+      {
+        "sourceIndex": 1,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "0.1",
+          "Value": "0.590625",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 2,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "0.2",
+          "Value": "0.590625",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 3,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "0.3",
+          "Value": "0.590625",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 4,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "0.4",
+          "Value": "0.590625",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 5,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "0.5",
+          "Value": "0.590625",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 6,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "0.6",
+          "Value": "0.590625",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 7,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "0.7",
+          "Value": "0.50625",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 8,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "0.8",
+          "Value": "0.442969",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 9,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "0.9",
+          "Value": "0.39375",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 10,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "1",
+          "Value": "0.354375",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 11,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "1.2",
+          "Value": "0.295313",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 12,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "1.5",
+          "Value": "0.23625",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 13,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "1.7",
+          "Value": "0.208456",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 14,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "2",
+          "Value": "0.177188",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 15,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "2.5",
+          "Value": "0.1134",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 16,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "3",
+          "Value": "0.07875",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 17,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "3.5",
+          "Value": "0.057857",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 18,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "4",
+          "Value": "0.044297",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 19,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "5",
+          "Value": "0.02835",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 20,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "8",
+          "Value": "0.011074",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 21,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "11",
+          "Value": "0.005857",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 22,
+        "values": {
+          "Name": "ALBAÑILERIA",
+          "Period": "15",
+          "Value": "0.00315",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 23,
+        "values": {
+          "Name": "DUAL",
+          "Period": "0",
+          "Value": "0.253125",
+          "Zone": "4",
+          "OccCat": "A",
+          "SoilType": "S2",
+          "Ia": "1",
+          "Ip": "1",
+          "R0": "7",
+          "DampRatio": "0.05",
+          "GUID": "954fefa0-8961-41b1-be42-1d8cc98843ac"
+        }
+      },
+      {
+        "sourceIndex": 24,
+        "values": {
+          "Name": "DUAL",
+          "Period": "0.1",
+          "Value": "0.253125",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 25,
+        "values": {
+          "Name": "DUAL",
+          "Period": "0.2",
+          "Value": "0.253125",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 26,
+        "values": {
+          "Name": "DUAL",
+          "Period": "0.3",
+          "Value": "0.253125",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 27,
+        "values": {
+          "Name": "DUAL",
+          "Period": "0.4",
+          "Value": "0.253125",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 28,
+        "values": {
+          "Name": "DUAL",
+          "Period": "0.5",
+          "Value": "0.253125",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 29,
+        "values": {
+          "Name": "DUAL",
+          "Period": "0.6",
+          "Value": "0.253125",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 30,
+        "values": {
+          "Name": "DUAL",
+          "Period": "0.7",
+          "Value": "0.216964",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 31,
+        "values": {
+          "Name": "DUAL",
+          "Period": "0.8",
+          "Value": "0.189844",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 32,
+        "values": {
+          "Name": "DUAL",
+          "Period": "0.9",
+          "Value": "0.16875",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 33,
+        "values": {
+          "Name": "DUAL",
+          "Period": "1",
+          "Value": "0.151875",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 34,
+        "values": {
+          "Name": "DUAL",
+          "Period": "1.2",
+          "Value": "0.126563",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 35,
+        "values": {
+          "Name": "DUAL",
+          "Period": "1.5",
+          "Value": "0.10125",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 36,
+        "values": {
+          "Name": "DUAL",
+          "Period": "1.7",
+          "Value": "0.089338",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 37,
+        "values": {
+          "Name": "DUAL",
+          "Period": "2",
+          "Value": "0.075938",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 38,
+        "values": {
+          "Name": "DUAL",
+          "Period": "2.5",
+          "Value": "0.0486",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 39,
+        "values": {
+          "Name": "DUAL",
+          "Period": "3",
+          "Value": "0.03375",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 40,
+        "values": {
+          "Name": "DUAL",
+          "Period": "3.5",
+          "Value": "0.024796",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 41,
+        "values": {
+          "Name": "DUAL",
+          "Period": "4",
+          "Value": "0.018984",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 42,
+        "values": {
+          "Name": "DUAL",
+          "Period": "5",
+          "Value": "0.01215",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 43,
+        "values": {
+          "Name": "DUAL",
+          "Period": "8",
+          "Value": "0.004746",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 44,
+        "values": {
+          "Name": "DUAL",
+          "Period": "11",
+          "Value": "0.00251",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 45,
+        "values": {
+          "Name": "DUAL",
+          "Period": "15",
+          "Value": "0.00135",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 46,
+        "values": {
+          "Name": "ME",
+          "Period": "0",
+          "Value": "0.295313",
+          "Zone": "4",
+          "OccCat": "A",
+          "SoilType": "S2",
+          "Ia": "1",
+          "Ip": "1",
+          "R0": "6",
+          "DampRatio": "0.05",
+          "GUID": "d032ff9d-3a70-4220-b902-0d37716b421b"
+        }
+      },
+      {
+        "sourceIndex": 47,
+        "values": {
+          "Name": "ME",
+          "Period": "0.1",
+          "Value": "0.295313",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 48,
+        "values": {
+          "Name": "ME",
+          "Period": "0.2",
+          "Value": "0.295313",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 49,
+        "values": {
+          "Name": "ME",
+          "Period": "0.3",
+          "Value": "0.295313",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 50,
+        "values": {
+          "Name": "ME",
+          "Period": "0.4",
+          "Value": "0.295313",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 51,
+        "values": {
+          "Name": "ME",
+          "Period": "0.5",
+          "Value": "0.295313",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 52,
+        "values": {
+          "Name": "ME",
+          "Period": "0.6",
+          "Value": "0.295313",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 53,
+        "values": {
+          "Name": "ME",
+          "Period": "0.7",
+          "Value": "0.253125",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 54,
+        "values": {
+          "Name": "ME",
+          "Period": "0.8",
+          "Value": "0.221484",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 55,
+        "values": {
+          "Name": "ME",
+          "Period": "0.9",
+          "Value": "0.196875",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 56,
+        "values": {
+          "Name": "ME",
+          "Period": "1",
+          "Value": "0.177188",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 57,
+        "values": {
+          "Name": "ME",
+          "Period": "1.2",
+          "Value": "0.147656",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 58,
+        "values": {
+          "Name": "ME",
+          "Period": "1.5",
+          "Value": "0.118125",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 59,
+        "values": {
+          "Name": "ME",
+          "Period": "1.7",
+          "Value": "0.104228",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 60,
+        "values": {
+          "Name": "ME",
+          "Period": "2",
+          "Value": "0.088594",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 61,
+        "values": {
+          "Name": "ME",
+          "Period": "2.5",
+          "Value": "0.0567",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 62,
+        "values": {
+          "Name": "ME",
+          "Period": "3",
+          "Value": "0.039375",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 63,
+        "values": {
+          "Name": "ME",
+          "Period": "3.5",
+          "Value": "0.028929",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 64,
+        "values": {
+          "Name": "ME",
+          "Period": "4",
+          "Value": "0.022148",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 65,
+        "values": {
+          "Name": "ME",
+          "Period": "5",
+          "Value": "0.014175",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 66,
+        "values": {
+          "Name": "ME",
+          "Period": "8",
+          "Value": "0.005537",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 67,
+        "values": {
+          "Name": "ME",
+          "Period": "11",
+          "Value": "0.002929",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      },
+      {
+        "sourceIndex": 68,
+        "values": {
+          "Name": "ME",
+          "Period": "15",
+          "Value": "0.001575",
+          "Zone": null,
+          "OccCat": null,
+          "SoilType": null,
+          "Ia": null,
+          "Ip": null,
+          "R0": null,
+          "DampRatio": null,
+          "GUID": null
+        }
+      }
+    ],
+    "sectionDesigner": {
+      "name": "Pier1",
+      "materials": [
+        {
+          "name": "CONC210",
+          "kind": "Concrete",
+          "fcMPa": 27.579029172673447,
+          "fyMPa": 0,
+          "elasticMPa": 0
+        }
+      ],
+      "supportedForIndependentCalculation": false,
+      "issues": [
+        "Independent calculation supports one concrete polygon and discrete single bars only. Other shapes/reinforcement are retained in Tables, not approximated.",
+        "No hay barras discretas para el cálculo independiente."
+      ],
+      "tables": [
+        {
+          "tableKey": "Section Designer Shapes - Concrete Polygon",
+          "fields": [
+            {
+              "key": "SectionType",
+              "name": "Section Type",
+              "description": "This is one of the following items indicating whether the associated section is a frame section or a pier section: Frame, Pier.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "SectionName",
+              "name": "Section Name",
+              "description": "The name of the associated frame or pier section.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "ShapeName",
+              "name": "Shape Name",
+              "description": "The name of the shape.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "Material",
+              "name": "Material",
+              "description": "The material of the shape.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "X",
+              "name": "X",
+              "description": "The X coordinate of an edge point for the shape.",
+              "units": "in",
+              "isImportable": true
+            },
+            {
+              "key": "Y",
+              "name": "Y",
+              "description": "The Y coordinate of an edge point for the shape.",
+              "units": "in",
+              "isImportable": true
+            },
+            {
+              "key": "Reinforcing",
+              "name": "Reinforcing?",
+              "description": "Indicates if the shape includes reinforcing.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "RebarMat",
+              "name": "Rebar Material",
+              "description": "The rebar material. This item only applies if the shape includes reinforcing.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "Color",
+              "name": "Color",
+              "description": "The color associated with the material property.  This is either a defined color or an integer representation of the color associated with the item.\r\n\r\nThe possible defined colors are: Black, Red, Orange, Yellow, Green, Cyan, Blue, Magenta, White, Dark Red, Dark Yellow, Dark Green, Dark Cyan, Dark Blue, Dark Magenta, Gray1, Gray2, Gray3, Gray4, Gray5, Gray6, Gray7, Gray8. Gray1 is a light gray and Gray8 is a dark gray.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "ZOrder",
+              "name": "Z Order",
+              "description": "The Z order of the shape. This is an integer indicating which shapes are on top of other shapes.",
+              "units": "",
+              "isImportable": true
+            }
+          ],
+          "rows": [
+            {
+              "sourceIndex": 0,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "Shape1",
+                "Material": "CONC210",
+                "X": "0",
+                "Y": "0",
+                "Reinforcing": "No",
+                "Color": "Black",
+                "ZOrder": "1"
+              }
+            },
+            {
+              "sourceIndex": 1,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "Shape1",
+                "Material": "",
+                "X": "23.9212608337402",
+                "Y": "0",
+                "Reinforcing": "",
+                "Color": "",
+                "ZOrder": ""
+              }
+            },
+            {
+              "sourceIndex": 2,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "Shape1",
+                "Material": "",
+                "X": "23.9212608337402",
+                "Y": "19.9212608337402",
+                "Reinforcing": "",
+                "Color": "",
+                "ZOrder": ""
+              }
+            },
+            {
+              "sourceIndex": 3,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "Shape1",
+                "Material": "",
+                "X": "14.0787401199341",
+                "Y": "19.9212608337402",
+                "Reinforcing": "",
+                "Color": "",
+                "ZOrder": ""
+              }
+            },
+            {
+              "sourceIndex": 4,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "Shape1",
+                "Material": "",
+                "X": "14.0787401199341",
+                "Y": "9.84251976013184",
+                "Reinforcing": "",
+                "Color": "",
+                "ZOrder": ""
+              }
+            },
+            {
+              "sourceIndex": 5,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "Shape1",
+                "Material": "",
+                "X": "0",
+                "Y": "9.84251976013184",
+                "Reinforcing": "",
+                "Color": "",
+                "ZOrder": ""
+              }
+            }
+          ]
+        },
+        {
+          "tableKey": "Section Designer Shapes - Reinforcing - Area Bar",
+          "fields": [
+            {
+              "key": "SectionType",
+              "name": "Section Type",
+              "description": "This is one of the following items indicating whether the associated section is a frame section or a pier section: Frame, Pier.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "SectionName",
+              "name": "Section Name",
+              "description": "The name of the associated frame or pier section.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "ShapeName",
+              "name": "Shape Name",
+              "description": "The name of the shape.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "Material",
+              "name": "Material",
+              "description": "The material of the shape.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "XCenter",
+              "name": "X Center",
+              "description": "The X coordinate of the center of the bounding box for the shape.",
+              "units": "in",
+              "isImportable": true
+            },
+            {
+              "key": "YCenter",
+              "name": "Y Center",
+              "description": "The Y coordinate of the center of the bounding box for the shape.",
+              "units": "in",
+              "isImportable": true
+            },
+            {
+              "key": "Rotation",
+              "name": "Rotation",
+              "description": "The rotation of the shape from its default orientation.",
+              "units": "deg",
+              "isImportable": true
+            },
+            {
+              "key": "Height",
+              "name": "Height",
+              "description": "The height of the shape.",
+              "units": "in",
+              "isImportable": true
+            },
+            {
+              "key": "Width",
+              "name": "Width",
+              "description": "The width of the shape.",
+              "units": "in",
+              "isImportable": true
+            },
+            {
+              "key": "TieBarSize",
+              "name": "Tie Bar Size",
+              "description": "This is either a defined rebar size, User or None indicating the tie bar size. When it is User, the bar area is specified.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "TieDiameter",
+              "name": "Tie Diameter",
+              "description": "The diameter of the tie bars.",
+              "units": "in",
+              "isImportable": false
+            },
+            {
+              "key": "TieArea",
+              "name": "Tie Area",
+              "description": "The area of the tie bars.",
+              "units": "in2",
+              "isImportable": true
+            },
+            {
+              "key": "ZOrder",
+              "name": "Z Order",
+              "description": "The Z order of the shape. This is an integer indicating which shapes are on top of other shapes.",
+              "units": "",
+              "isImportable": true
+            }
+          ],
+          "rows": [
+            {
+              "sourceIndex": 1,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar1",
+                "Material": "A615Gr60",
+                "XCenter": "5.02309182409415",
+                "YCenter": "4.61933964190101",
+                "Rotation": "0",
+                "Height": "6.69291338582677",
+                "Width": "6.69291338582677",
+                "TieBarSize": "#3",
+                "TieArea": "0.109999999403954",
+                "ZOrder": "2"
+              }
+            },
+            {
+              "sourceIndex": 2,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar2",
+                "Material": "A615Gr60",
+                "XCenter": "19.0313255200373",
+                "YCenter": "4.75278870740166",
+                "Rotation": "0",
+                "Height": "6.69291338582677",
+                "Width": "6.69291338582677",
+                "TieBarSize": "#3",
+                "TieArea": "0.109999999403954",
+                "ZOrder": "3"
+              }
+            },
+            {
+              "sourceIndex": 3,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar3",
+                "Material": "A615Gr60",
+                "XCenter": "19.0978022467951",
+                "YCenter": "14.7907744478369",
+                "Rotation": "0",
+                "Height": "6.69291338582677",
+                "Width": "6.69291338582677",
+                "TieBarSize": "#3",
+                "TieArea": "0.109999999403954",
+                "ZOrder": "4"
+              }
+            }
+          ]
+        },
+        {
+          "tableKey": "Section Designer Shapes - Reinforcing Along Shape Edges",
+          "fields": [
+            {
+              "key": "SectionType",
+              "name": "Section Type",
+              "description": "This is one of the following items indicating whether the associated section is a frame section or a pier section: Frame, Pier.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "SectionName",
+              "name": "Section Name",
+              "description": "The name of the associated frame or pier section.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "ShapeName",
+              "name": "Shape Name",
+              "description": "The name of the shape.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "ShapeComp",
+              "name": "Shape Component",
+              "description": "The shape component with which the rebar is associated. Where applicable, it is one of the following: Flange, Top Flange, Bottom Flange, Left Flange, Right Flange, Web, Left Web, Right Web.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "EdgeID",
+              "name": "Edge ID",
+              "description": "The edge ID.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "RebarSize",
+              "name": "Rebar Size",
+              "description": "This is either a defined rebar size, User or None.  When it is User, the bar area is specified.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "Diameter",
+              "name": "Diameter",
+              "description": "The diameter of the rebar.",
+              "units": "in",
+              "isImportable": false
+            },
+            {
+              "key": "Area",
+              "name": "Area",
+              "description": "The area of the rebar.",
+              "units": "in2",
+              "isImportable": true
+            },
+            {
+              "key": "LayoutType",
+              "name": "Bar Layout Type",
+              "description": "This is one of the following items indicating whether the bar layout is specified by a maximum bar spacing or by a number of bars: Spacing, Number.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "MaxSpacing",
+              "name": "Maximum Bar Spacing",
+              "description": "The maximum bar spacing. This item only appies to the following bar layout type: Spacing.",
+              "units": "in",
+              "isImportable": true
+            },
+            {
+              "key": "NumberBars",
+              "name": "Number of Bars",
+              "description": "The number bars. This item only appies to the following bar layout type: Number.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "ClearCover",
+              "name": "Clear Cover to Rebar",
+              "description": "The clear cover to the inside face of the ties. This item does not apply to Reinforcing - Area Bar type shapes.",
+              "units": "in",
+              "isImportable": true
+            }
+          ],
+          "rows": [
+            {
+              "sourceIndex": 4,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar1",
+                "ShapeComp": "",
+                "EdgeID": "1",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814",
+                "LayoutType": "Spacing",
+                "MaxSpacing": "5.90551181102362",
+                "NumberBars": "",
+                "ClearCover": ""
+              }
+            },
+            {
+              "sourceIndex": 5,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar1",
+                "ShapeComp": "",
+                "EdgeID": "2",
+                "RebarSize": "#8",
+                "Area": "0.790000021457672",
+                "LayoutType": "Spacing",
+                "MaxSpacing": "5.90551181102362",
+                "NumberBars": "",
+                "ClearCover": ""
+              }
+            },
+            {
+              "sourceIndex": 6,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar1",
+                "ShapeComp": "",
+                "EdgeID": "3",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814",
+                "LayoutType": "Spacing",
+                "MaxSpacing": "5.90551181102362",
+                "NumberBars": "",
+                "ClearCover": ""
+              }
+            },
+            {
+              "sourceIndex": 7,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar1",
+                "ShapeComp": "",
+                "EdgeID": "4",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814",
+                "LayoutType": "Spacing",
+                "MaxSpacing": "5.90551181102362",
+                "NumberBars": "",
+                "ClearCover": ""
+              }
+            },
+            {
+              "sourceIndex": 8,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar2",
+                "ShapeComp": "",
+                "EdgeID": "1",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814",
+                "LayoutType": "Spacing",
+                "MaxSpacing": "5.90551181102362",
+                "NumberBars": "",
+                "ClearCover": ""
+              }
+            },
+            {
+              "sourceIndex": 9,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar2",
+                "ShapeComp": "",
+                "EdgeID": "2",
+                "RebarSize": "#8",
+                "Area": "0.790000021457672",
+                "LayoutType": "Spacing",
+                "MaxSpacing": "5.90551181102362",
+                "NumberBars": "",
+                "ClearCover": ""
+              }
+            },
+            {
+              "sourceIndex": 10,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar2",
+                "ShapeComp": "",
+                "EdgeID": "3",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814",
+                "LayoutType": "Spacing",
+                "MaxSpacing": "5.90551181102362",
+                "NumberBars": "",
+                "ClearCover": ""
+              }
+            },
+            {
+              "sourceIndex": 11,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar2",
+                "ShapeComp": "",
+                "EdgeID": "4",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814",
+                "LayoutType": "Spacing",
+                "MaxSpacing": "5.90551181102362",
+                "NumberBars": "",
+                "ClearCover": ""
+              }
+            },
+            {
+              "sourceIndex": 12,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar3",
+                "ShapeComp": "",
+                "EdgeID": "1",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814",
+                "LayoutType": "Spacing",
+                "MaxSpacing": "5.90551181102362",
+                "NumberBars": "",
+                "ClearCover": ""
+              }
+            },
+            {
+              "sourceIndex": 13,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar3",
+                "ShapeComp": "",
+                "EdgeID": "2",
+                "RebarSize": "#8",
+                "Area": "0.790000021457672",
+                "LayoutType": "Spacing",
+                "MaxSpacing": "5.90551181102362",
+                "NumberBars": "",
+                "ClearCover": ""
+              }
+            },
+            {
+              "sourceIndex": 14,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar3",
+                "ShapeComp": "",
+                "EdgeID": "3",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814",
+                "LayoutType": "Spacing",
+                "MaxSpacing": "5.90551181102362",
+                "NumberBars": "",
+                "ClearCover": ""
+              }
+            },
+            {
+              "sourceIndex": 15,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar3",
+                "ShapeComp": "",
+                "EdgeID": "4",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814",
+                "LayoutType": "Spacing",
+                "MaxSpacing": "5.90551181102362",
+                "NumberBars": "",
+                "ClearCover": ""
+              }
+            }
+          ]
+        },
+        {
+          "tableKey": "Section Designer Shapes - Reinforcing At Shape Corners",
+          "fields": [
+            {
+              "key": "SectionType",
+              "name": "Section Type",
+              "description": "This is one of the following items indicating whether the associated section is a frame section or a pier section: Frame, Pier.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "SectionName",
+              "name": "Section Name",
+              "description": "The name of the associated frame or pier section.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "ShapeName",
+              "name": "Shape Name",
+              "description": "The name of the shape.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "ShapeComp",
+              "name": "Shape Component",
+              "description": "The shape component with which the rebar is associated. Where applicable, it is one of the following: Flange, Top Flange, Bottom Flange, Left Flange, Right Flange, Web, Left Web, Right Web.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "CornerID",
+              "name": "Corner ID",
+              "description": "The corner ID.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "RebarSize",
+              "name": "Rebar Size",
+              "description": "This is either a defined rebar size, User or None.  When it is User, the bar area is specified.",
+              "units": "",
+              "isImportable": true
+            },
+            {
+              "key": "Diameter",
+              "name": "Diameter",
+              "description": "The diameter of the rebar.",
+              "units": "in",
+              "isImportable": false
+            },
+            {
+              "key": "Area",
+              "name": "Area",
+              "description": "The area of the rebar.",
+              "units": "in2",
+              "isImportable": true
+            }
+          ],
+          "rows": [
+            {
+              "sourceIndex": 4,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar1",
+                "ShapeComp": "",
+                "CornerID": "1",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814"
+              }
+            },
+            {
+              "sourceIndex": 5,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar1",
+                "ShapeComp": "",
+                "CornerID": "2",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814"
+              }
+            },
+            {
+              "sourceIndex": 6,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar1",
+                "ShapeComp": "",
+                "CornerID": "3",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814"
+              }
+            },
+            {
+              "sourceIndex": 7,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar1",
+                "ShapeComp": "",
+                "CornerID": "4",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814"
+              }
+            },
+            {
+              "sourceIndex": 8,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar2",
+                "ShapeComp": "",
+                "CornerID": "1",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814"
+              }
+            },
+            {
+              "sourceIndex": 9,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar2",
+                "ShapeComp": "",
+                "CornerID": "2",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814"
+              }
+            },
+            {
+              "sourceIndex": 10,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar2",
+                "ShapeComp": "",
+                "CornerID": "3",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814"
+              }
+            },
+            {
+              "sourceIndex": 11,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar2",
+                "ShapeComp": "",
+                "CornerID": "4",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814"
+              }
+            },
+            {
+              "sourceIndex": 12,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar3",
+                "ShapeComp": "",
+                "CornerID": "1",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814"
+              }
+            },
+            {
+              "sourceIndex": 13,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar3",
+                "ShapeComp": "",
+                "CornerID": "2",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814"
+              }
+            },
+            {
+              "sourceIndex": 14,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar3",
+                "ShapeComp": "",
+                "CornerID": "3",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814"
+              }
+            },
+            {
+              "sourceIndex": 15,
+              "values": {
+                "SectionType": "Pier",
+                "SectionName": "Pier1",
+                "ShapeName": "RectBar3",
+                "ShapeComp": "",
+                "CornerID": "4",
+                "RebarSize": "#6",
+                "Area": "0.439999997615814"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

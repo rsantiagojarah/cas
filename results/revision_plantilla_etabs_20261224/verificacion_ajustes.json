@@ -1,0 +1,553 @@
+{
+  "scope": "Cambios autorizados: CM a SuperDead y Fc de CONC210 a 210 kgf/cm2. Sin análisis ni cambios de código.",
+  "backup": "C:\\Users\\rsant\\Desktop\\ProyectosPy\\cas\\results\\revision_plantilla_etabs_20261224\\Plantilla_antes_ajustes_222158.EDB",
+  "corrected": "C:\\Users\\rsant\\Desktop\\Plantilla_CAS_20261224.EDB",
+  "after": {
+    "state": {
+      "filePath": "C:\\Users\\rsant\\Desktop\\Plantilla_CAS_20261224.$et",
+      "presentUnits": "lb_in_F",
+      "isLocked": false,
+      "points": 0,
+      "frames": 0,
+      "areas": 0,
+      "capturedAtUtc": "2026-12-25T03:24:53.1926262+00:00"
+    },
+    "patterns": {
+      "items": [
+        {
+          "name": "CM",
+          "loadType": "SuperDead",
+          "selfWeightMultiplier": 0,
+          "automaticCode": null,
+          "automaticCodeStatus": "not_applicable"
+        },
+        {
+          "name": "CV",
+          "loadType": "Live",
+          "selfWeightMultiplier": 0,
+          "automaticCode": null,
+          "automaticCodeStatus": "not_applicable"
+        },
+        {
+          "name": "CVT",
+          "loadType": "Live",
+          "selfWeightMultiplier": 0,
+          "automaticCode": null,
+          "automaticCodeStatus": "not_applicable"
+        },
+        {
+          "name": "PP",
+          "loadType": "Dead",
+          "selfWeightMultiplier": 1,
+          "automaticCode": null,
+          "automaticCodeStatus": "not_applicable"
+        },
+        {
+          "name": "SISMOX",
+          "loadType": "Quake",
+          "selfWeightMultiplier": 0,
+          "automaticCode": "User Coefficient",
+          "automaticCodeStatus": "reported"
+        },
+        {
+          "name": "SISMOX+",
+          "loadType": "Quake",
+          "selfWeightMultiplier": 0,
+          "automaticCode": "User Coefficient",
+          "automaticCodeStatus": "reported"
+        },
+        {
+          "name": "SISMOX-",
+          "loadType": "Quake",
+          "selfWeightMultiplier": 0,
+          "automaticCode": "User Coefficient",
+          "automaticCodeStatus": "reported"
+        },
+        {
+          "name": "SISMOY",
+          "loadType": "Quake",
+          "selfWeightMultiplier": 0,
+          "automaticCode": "User Coefficient",
+          "automaticCodeStatus": "reported"
+        },
+        {
+          "name": "SISMOY+",
+          "loadType": "Quake",
+          "selfWeightMultiplier": 0,
+          "automaticCode": "User Coefficient",
+          "automaticCodeStatus": "reported"
+        },
+        {
+          "name": "SISMOY-",
+          "loadType": "Quake",
+          "selfWeightMultiplier": 0,
+          "automaticCode": "User Coefficient",
+          "automaticCodeStatus": "reported"
+        },
+        {
+          "name": "~LLRF",
+          "loadType": "Other",
+          "selfWeightMultiplier": 0,
+          "automaticCode": null,
+          "automaticCodeStatus": "not_applicable"
+        }
+      ],
+      "total": 11,
+      "offset": 0,
+      "limit": 100,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F"
+    },
+    "concrete": {
+      "name": "CONC210",
+      "kind": "Concrete",
+      "unitSystem": "lb_in_F",
+      "values": {
+        "Fc": 2986.9020944951085,
+        "FcsFactor": 0,
+        "StrainAtFc": 0.00221914,
+        "StrainUltimate": 0.005,
+        "FrictionAngle": 0,
+        "DilatationalAngle": 0,
+        "SSType": 2,
+        "SSHysType": 4,
+        "FinalSlope": -0.1,
+        "Temperature": 0
+      },
+      "valueUnits": {
+        "Fc": "F/L^2",
+        "FcsFactor": "1",
+        "StrainAtFc": "1",
+        "StrainUltimate": "1",
+        "FrictionAngle": "deg",
+        "DilatationalAngle": "deg",
+        "SSType": "CSI code",
+        "SSHysType": "CSI code",
+        "FinalSlope": "1",
+        "Temperature": "current temperature unit"
+      },
+      "text": {},
+      "flags": {
+        "IsLightweight": false
+      }
+    },
+    "materials": {
+      "items": [
+        {
+          "name": "4000Psi",
+          "materialType": "Concrete",
+          "symmetryCode": 0,
+          "weightDensity": 0.08680555556,
+          "massDensity": 0.0002248332521,
+          "youngModuli": [
+            3604996.5
+          ],
+          "poissonRatios": [
+            0.2
+          ],
+          "thermalCoefficients": [
+            0.0000055
+          ],
+          "shearModuli": [
+            1502081.875
+          ],
+          "mechanicalDataStatus": "isotropic"
+        },
+        {
+          "name": "A416Gr270",
+          "materialType": "Tendon",
+          "symmetryCode": 3,
+          "weightDensity": 0.283564814814815,
+          "massDensity": 0.000734455290352564,
+          "youngModuli": [
+            28500000
+          ],
+          "poissonRatios": [],
+          "thermalCoefficients": [
+            0.0000065
+          ],
+          "shearModuli": [],
+          "mechanicalDataStatus": "uniaxial"
+        },
+        {
+          "name": "A615Gr60",
+          "materialType": "Rebar",
+          "symmetryCode": 3,
+          "weightDensity": 0.283564814814815,
+          "massDensity": 0.000734455290352564,
+          "youngModuli": [
+            29000000
+          ],
+          "poissonRatios": [],
+          "thermalCoefficients": [
+            0.0000065
+          ],
+          "shearModuli": [],
+          "mechanicalDataStatus": "uniaxial"
+        },
+        {
+          "name": "A992Fy50",
+          "materialType": "Steel",
+          "symmetryCode": 0,
+          "weightDensity": 0.283564814814815,
+          "massDensity": 0.000734455290352564,
+          "youngModuli": [
+            29000000
+          ],
+          "poissonRatios": [
+            0.3
+          ],
+          "thermalCoefficients": [
+            0.0000065
+          ],
+          "shearModuli": [
+            11153846.153846154
+          ],
+          "mechanicalDataStatus": "isotropic"
+        },
+        {
+          "name": "ALBAÑILERIA",
+          "materialType": "NoDesign",
+          "symmetryCode": 0,
+          "weightDensity": 0.06864185026027773,
+          "massDensity": 0.0001777878236832604,
+          "youngModuli": [
+            462258.626908211
+          ],
+          "poissonRatios": [
+            0.2
+          ],
+          "thermalCoefficients": [
+            0.0000055
+          ],
+          "shearModuli": [
+            192607.76121175458
+          ],
+          "mechanicalDataStatus": "isotropic"
+        },
+        {
+          "name": "ALIGERADOH20",
+          "materialType": "Concrete",
+          "symmetryCode": 0,
+          "weightDensity": 0,
+          "massDensity": 0,
+          "youngModuli": [
+            3091737.192324503
+          ],
+          "poissonRatios": [
+            0.2
+          ],
+          "thermalCoefficients": [
+            0.0000055
+          ],
+          "shearModuli": [
+            1288223.8301352095
+          ],
+          "mechanicalDataStatus": "isotropic"
+        },
+        {
+          "name": "CONC210",
+          "materialType": "Concrete",
+          "symmetryCode": 0,
+          "weightDensity": 0.08670549506561398,
+          "massDensity": 0.00022457409307359208,
+          "youngModuli": [
+            3091737.192324503
+          ],
+          "poissonRatios": [
+            0.2
+          ],
+          "thermalCoefficients": [
+            0.0000055
+          ],
+          "shearModuli": [
+            1288223.8301352095
+          ],
+          "mechanicalDataStatus": "isotropic"
+        }
+      ],
+      "total": 7,
+      "offset": 0,
+      "limit": 100,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F"
+    },
+    "combinations": {
+      "items": [
+        {
+          "name": "0.9CM+SX",
+          "combinationTypeCode": 0,
+          "combinationType": "LinearAdditive",
+          "members": [
+            {
+              "referenceType": "LoadCase",
+              "name": "Dead",
+              "scaleFactor": 0.9
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CM",
+              "scaleFactor": 0.9
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "SPX",
+              "scaleFactor": 1
+            }
+          ]
+        },
+        {
+          "name": "0.9CM+SY",
+          "combinationTypeCode": 0,
+          "combinationType": "LinearAdditive",
+          "members": [
+            {
+              "referenceType": "LoadCase",
+              "name": "Dead",
+              "scaleFactor": 0.9
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CM",
+              "scaleFactor": 0.9
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "SPY",
+              "scaleFactor": 1
+            }
+          ]
+        },
+        {
+          "name": "1.25(CM+CV)+SX",
+          "combinationTypeCode": 0,
+          "combinationType": "LinearAdditive",
+          "members": [
+            {
+              "referenceType": "LoadCase",
+              "name": "Dead",
+              "scaleFactor": 1.25
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CM",
+              "scaleFactor": 1.25
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "Live",
+              "scaleFactor": 1.25
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CVT",
+              "scaleFactor": 1.25
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "SPX",
+              "scaleFactor": 1
+            }
+          ]
+        },
+        {
+          "name": "1.25(CM+CV)+SY",
+          "combinationTypeCode": 0,
+          "combinationType": "LinearAdditive",
+          "members": [
+            {
+              "referenceType": "LoadCase",
+              "name": "Dead",
+              "scaleFactor": 1.25
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CM",
+              "scaleFactor": 1.25
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "Live",
+              "scaleFactor": 1.25
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CVT",
+              "scaleFactor": 1.25
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "SPY",
+              "scaleFactor": 1
+            }
+          ]
+        },
+        {
+          "name": "1.4CM+1.7CV",
+          "combinationTypeCode": 0,
+          "combinationType": "LinearAdditive",
+          "members": [
+            {
+              "referenceType": "LoadCase",
+              "name": "Dead",
+              "scaleFactor": 1.4
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CM",
+              "scaleFactor": 1.4
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "Live",
+              "scaleFactor": 1.7
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CVT",
+              "scaleFactor": 1.7
+            }
+          ]
+        },
+        {
+          "name": "CSERV",
+          "combinationTypeCode": 0,
+          "combinationType": "LinearAdditive",
+          "members": [
+            {
+              "referenceType": "LoadCase",
+              "name": "Dead",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "Live",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CVT",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CM",
+              "scaleFactor": 1
+            }
+          ]
+        },
+        {
+          "name": "CSERVSX",
+          "combinationTypeCode": 0,
+          "combinationType": "LinearAdditive",
+          "members": [
+            {
+              "referenceType": "LoadCase",
+              "name": "Dead",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "Live",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CVT",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CM",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "SPX",
+              "scaleFactor": 0.8
+            }
+          ]
+        },
+        {
+          "name": "CSERVSY",
+          "combinationTypeCode": 0,
+          "combinationType": "LinearAdditive",
+          "members": [
+            {
+              "referenceType": "LoadCase",
+              "name": "Dead",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "Live",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CVT",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "CM",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCase",
+              "name": "SPY",
+              "scaleFactor": 0.8
+            }
+          ]
+        },
+        {
+          "name": "ENVOLVENTE",
+          "combinationTypeCode": 1,
+          "combinationType": "Envelope",
+          "members": [
+            {
+              "referenceType": "LoadCombo",
+              "name": "1.4CM+1.7CV",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCombo",
+              "name": "1.25(CM+CV)+SX",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCombo",
+              "name": "1.25(CM+CV)+SY",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCombo",
+              "name": "0.9CM+SX",
+              "scaleFactor": 1
+            },
+            {
+              "referenceType": "LoadCombo",
+              "name": "0.9CM+SY",
+              "scaleFactor": 1
+            }
+          ]
+        }
+      ],
+      "total": 9,
+      "offset": 0,
+      "limit": 100,
+      "nextOffset": null,
+      "unitSystem": "lb_in_F"
+    }
+  },
+  "changes": [
+    {
+      "pattern": "CM",
+      "field": "loadType",
+      "before": "Live",
+      "after": "SuperDead"
+    }
+  ],
+  "materialsUnchanged": true,
+  "combinationsUnchanged": true
+}
