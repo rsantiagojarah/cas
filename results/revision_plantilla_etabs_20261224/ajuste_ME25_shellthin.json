@@ -1,0 +1,13 @@
+{
+  "model": "C:\\Users\\rsant\\AppData\\Local\\Computers and Structures\\ETABS 19\\Default.EDB",
+  "section": "ME25",
+  "before_shell_type": "Membrane",
+  "after_shell_type": "ShellThin",
+  "material": "CONC210",
+  "thickness_cm": 25.0,
+  "other_wall_properties_unchanged": true,
+  "modifiers_unchanged": true,
+  "MA25_unchanged": true,
+  "MA25_shell_type": "Membrane",
+  "analysis_executed": false
+}

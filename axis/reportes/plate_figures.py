@@ -1,0 +1,54 @@
+"""Figuras desde resultados persistidos; no consulta modelos ni recalcula capacidades."""
+
+import math
+import numpy as np
+
+
+def figures(data, output):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    paths = {}
+    for index, (name, section) in enumerate(data.get("sections", {}).items(), 1):
+        if "error" in section:
+            continue
+        cases = [case for wall in data["walls"] for story in wall["stories"] if story["section"] == name for case in story.get("cases", [])]
+        definition = section["definition"]
+        fig, ax = plt.subplots(figsize=(7, 2.6))
+        from axis.reportes.section_drawing import draw_section
+
+        draw_section(ax, definition)
+        candidates = [case for case in cases if case.get("c_nominal", {}).get("c_cm") is not None]
+        if candidates:
+            governing = max(candidates, key=lambda case: case.get("radial_ratio") or 0)
+            neutral = governing["c_nominal"]
+            angle = math.radians(neutral["normal_angle_deg"])
+            normal = np.array([math.cos(angle), math.sin(angle)])
+            all_points = np.array([p for outer, _ in definition["regions"] for p in outer])
+            center = all_points.mean(axis=0)
+            # CAD import centers the concrete centroid; use its persisted value for the plane.
+            origin = np.asarray(section.get("properties", {}).get("centroid_cm", [0, 0]))
+            level = ((all_points - origin) @ normal).max() - neutral["c_cm"]
+            point = origin + normal * level
+            tangent = np.array([-normal[1], normal[0]]) * np.linalg.norm(np.ptp(all_points, axis=0)) * 0.8
+            line = np.array([point - tangent, point + tangent])
+            ax.plot(line[:, 0], line[:, 1], "r--", label=f"c nominal={neutral['c_cm']:.2f} cm")
+            ax.legend(fontsize=8)
+        ax.set(aspect="equal", xlabel="local 2 [cm]", ylabel="local 3 [cm]", title=f"{name}: geometría y barras importadas")
+        bounds = np.array([p for outer, _ in definition["regions"] for p in outer])
+        lower, upper = bounds.min(axis=0), bounds.max(axis=0)
+        margin = np.maximum(upper - lower, 5) * 0.15
+        ax.set_xlim(lower[0] - margin[0], upper[0] + margin[0])
+        ax.set_ylim(lower[1] - margin[1], upper[1] + margin[1])
+        ax.margins(0.15)
+        fig.tight_layout()
+        geometry_path = output / f"section_{index}_geometry.png"
+        fig.savefig(geometry_path, dpi=160, bbox_inches="tight", pad_inches=0.1)
+        plt.close(fig)
+        from axis.reportes.plate_surface_plot import draw_surfaces
+
+        diagram_path, principal_path = draw_surfaces(name, section, cases, output, index)
+        paths[name] = (geometry_path, diagram_path, principal_path)
+    return paths

@@ -1,0 +1,394 @@
+{
+  "base": {
+    "summary": [
+      {
+        "Story": "S1",
+        "Unique_Name": "C1",
+        "Ratio_Max": 0.41227469939189826,
+        "Axis": 2,
+        "Zone": "Mid",
+        "Estado": "CUMPLE",
+        "Motivo": ""
+      }
+    ],
+    "end": [
+      {
+        "Axis": 2,
+        "Zone": "End",
+        "Spacing_cm": 7.0,
+        "Lo_cm": 50.0,
+        "Estado": "CUMPLE",
+        "S_Applicable_Limit": 7.62,
+        "Ash_s_Required": 0.2329411764705883
+      },
+      {
+        "Axis": 2,
+        "Zone": "Mid",
+        "Spacing_cm": 12.0,
+        "Lo_cm": 50.0,
+        "Estado": "CUMPLE",
+        "S_Applicable_Limit": 12.0,
+        "Ash_s_Required": 0.2329411764705883
+      },
+      {
+        "Axis": 3,
+        "Zone": "End",
+        "Spacing_cm": 7.0,
+        "Lo_cm": 50.0,
+        "Estado": "CUMPLE",
+        "S_Applicable_Limit": 7.62,
+        "Ash_s_Required": 0.16235294117647062
+      },
+      {
+        "Axis": 3,
+        "Zone": "Mid",
+        "Spacing_cm": 12.0,
+        "Lo_cm": 50.0,
+        "Estado": "CUMPLE",
+        "S_Applicable_Limit": 12.7,
+        "Ash_s_Required": 0.16235294117647062
+      }
+    ]
+  },
+  "seccion_20x40_porticos": {
+    "note": "Caso sintético de control de geometría, sin conexión ETABS/CAD",
+    "properties": [
+      {
+        "Story": "S1",
+        "Unique_Name": "C1",
+        "fc": 280,
+        "h2": 20,
+        "h3": 40,
+        "Ag": 800
+      }
+    ],
+    "settings": [
+      {
+        "story": "S1",
+        "unique_name": "C1",
+        "mode": "design",
+        "rectangular_confirmed": true,
+        "cover_cm": 3,
+        "diameter_mm": 10,
+        "fyt": 4200,
+        "spacing_step_cm": 0.5,
+        "minimum_spacing_cm": 2.5,
+        "legs2": 4,
+        "legs3": 4,
+        "hx2_cm": 20,
+        "hx3_cm": 20,
+        "clear_height_cm": 300,
+        "d2_cm": 14,
+        "d3_cm": 32,
+        "db_min_mm": 12.7,
+        "db_max_mm": 12.7,
+        "gravity_shear2_tf": 0,
+        "gravity_shear3_tf": 0
+      }
+    ],
+    "summary": [
+      {
+        "Story": "S1",
+        "Unique_Name": "C1",
+        "Ratio_Max": 0.550635145387295,
+        "Axis": 2,
+        "Zone": "End",
+        "Estado": "CUMPLE",
+        "Motivo": ""
+      }
+    ],
+    "checks": [
+      {
+        "Axis": 2,
+        "Zone": "End",
+        "Detail_Rule": "21.6",
+        "Spacing_cm": 6.5,
+        "Pu_Vc": -50,
+        "Checks": {
+          "Resistencia": true,
+          "Seccion": true,
+          "Separacion": true,
+          "Acero": true,
+          "Diametro": true,
+          "Ramas": true,
+          "Longitud": true
+        },
+        "Estado": "CUMPLE",
+        "Motivo": ""
+      },
+      {
+        "Axis": 2,
+        "Zone": "Mid",
+        "Detail_Rule": "21.6",
+        "Spacing_cm": 7.0,
+        "Pu_Vc": -50,
+        "Checks": {
+          "Resistencia": true,
+          "Seccion": true,
+          "Separacion": true,
+          "Acero": true,
+          "Diametro": true,
+          "Ramas": true,
+          "Longitud": true
+        },
+        "Estado": "CUMPLE",
+        "Motivo": ""
+      },
+      {
+        "Axis": 3,
+        "Zone": "End",
+        "Detail_Rule": "21.6",
+        "Spacing_cm": 6.5,
+        "Pu_Vc": -50,
+        "Checks": {
+          "Resistencia": true,
+          "Seccion": true,
+          "Separacion": true,
+          "Acero": true,
+          "Diametro": true,
+          "Ramas": true,
+          "Longitud": true
+        },
+        "Estado": "CUMPLE",
+        "Motivo": ""
+      },
+      {
+        "Axis": 3,
+        "Zone": "Mid",
+        "Detail_Rule": "21.6",
+        "Spacing_cm": 7.0,
+        "Pu_Vc": -50,
+        "Checks": {
+          "Resistencia": true,
+          "Seccion": true,
+          "Separacion": true,
+          "Acero": true,
+          "Diametro": true,
+          "Ramas": true,
+          "Longitud": true
+        },
+        "Estado": "CUMPLE",
+        "Motivo": ""
+      }
+    ]
+  },
+  "torsion_maxmin": {
+    "threshold_P0_tf_m": 0.3358000713544891,
+    "threshold_Pminus100_tf_m": 0.853290346880276,
+    "T_test_tf_m": 0.5945452091173826,
+    "summary": [
+      {
+        "Story": "S1",
+        "Unique_Name": "C1",
+        "Ratio_Max": 0.4621560810084193,
+        "Axis": 2,
+        "Zone": "Mid",
+        "Estado": "CUMPLE",
+        "Motivo": ""
+      }
+    ],
+    "screen": {
+      "passes": true,
+      "checks": [
+        {
+          "case": "U",
+          "step": "Max",
+          "station": 0,
+          "T": 0.0,
+          "Limit": 0.3358000713544891,
+          "negligible": true
+        },
+        {
+          "case": "U",
+          "step": "Min",
+          "station": 0,
+          "T": 0.5945452091173826,
+          "Limit": 0.853290346880276,
+          "negligible": true
+        },
+        {
+          "case": "U",
+          "step": "Max",
+          "station": 3,
+          "T": 0.0,
+          "Limit": 0.3358000713544891,
+          "negligible": true
+        },
+        {
+          "case": "U",
+          "step": "Min",
+          "station": 3,
+          "T": 0.5945452091173826,
+          "Limit": 0.853290346880276,
+          "negligible": true
+        }
+      ],
+      "rule": "11.6.1(c)"
+    },
+    "cross_vertex": {
+      "passes": false,
+      "checks": [
+        {
+          "case": null,
+          "step": null,
+          "station": null,
+          "T": 0.5945452091173826,
+          "Limit": 0.3358000713544891,
+          "negligible": false
+        }
+      ],
+      "rule": "11.6.1(c)"
+    }
+  },
+  "cm_transverse_case": {
+    "calculated": [
+      {
+        "Story": "S1",
+        "Unique_Name": "C1",
+        "M1_X": -5.0,
+        "M2_X": 10.0,
+        "Cm_X": 0.4,
+        "M1_Y": -5.0,
+        "M2_Y": 10.0,
+        "Cm_Y": 0.4
+      }
+    ],
+    "ratio_Pu_Pc": 0.6,
+    "delta_code": 2.0000000000000004,
+    "delta_Cm1": 5.000000000000001
+  },
+  "low_longitudinal_ratio": {
+    "accepted_by_fiber_engine": true,
+    "area_cm2": 1200.0,
+    "steel_cm2": 1.1309733552923256,
+    "rho": 0.0009424777960769379
+  },
+  "independent_formula_checks": [
+    {
+      "name": "P0 tf",
+      "calculated": 335.38796037409105,
+      "independent": 335.38796037409105,
+      "passes": true
+    },
+    {
+      "name": "Pure compression design limit tf",
+      "calculated": 187.81725780949097,
+      "independent": 187.817257809491,
+      "passes": true
+    },
+    {
+      "name": "Pure tension design tf",
+      "calculated": 47.50088092227767,
+      "independent": 47.500880922277666,
+      "passes": true
+    },
+    {
+      "name": "Phi interpolation P=0",
+      "calculated": 0.9,
+      "independent": 0.9,
+      "passes": true
+    },
+    {
+      "name": "Phi interpolation P=10000",
+      "calculated": 0.849438202247191,
+      "independent": 0.849438202247191,
+      "passes": true
+    },
+    {
+      "name": "Phi interpolation P=50000",
+      "calculated": 0.7,
+      "independent": 0.7,
+      "passes": true
+    },
+    {
+      "name": "Phi interpolation P=150000",
+      "calculated": 0.7,
+      "independent": 0.7,
+      "passes": true
+    },
+    {
+      "name": "EI",
+      "calculated": 5625000000.0,
+      "independent": 5625000000.0,
+      "passes": true
+    },
+    {
+      "name": "Pc",
+      "calculated": 761543.5494667714,
+      "independent": 761543.5494667714,
+      "passes": true
+    },
+    {
+      "name": "Delta",
+      "calculated": 1.3333333333333333,
+      "independent": 1.3333333333333333,
+      "passes": true
+    },
+    {
+      "name": "Vc tf",
+      "calculated": 11.42888836959757,
+      "independent": 11.42888836959757,
+      "passes": true
+    },
+    {
+      "name": "Vs maximum tf",
+      "calculated": 35.971850945690505,
+      "independent": 35.971850945690505,
+      "passes": true
+    },
+    {
+      "name": "Av/s minimum cm2/cm",
+      "calculated": 0.025492905324448208,
+      "independent": 0.025492905324448208,
+      "passes": true
+    },
+    {
+      "name": "Vs required tf",
+      "calculated": 41.51228810099067,
+      "independent": 41.51228810099067,
+      "passes": true
+    },
+    {
+      "name": "Phi Vn tf",
+      "calculated": 40.29062841799487,
+      "independent": 40.29062841799487,
+      "passes": true
+    },
+    {
+      "name": "M2 eccentricity m",
+      "calculated": 0.027000000000000003,
+      "independent": 0.027,
+      "passes": true
+    },
+    {
+      "name": "M3 eccentricity m",
+      "calculated": 0.024,
+      "independent": 0.024,
+      "passes": true
+    }
+  ],
+  "seismic_material_strength": {
+    "fc_kgf_cm2": 180,
+    "fc_MPa": 17.65197,
+    "accepted_fiber_engine": true,
+    "shear_summary": [
+      {
+        "Story": "S1",
+        "Unique_Name": "C1",
+        "Ratio_Max": 0.420698081462174,
+        "Axis": 2,
+        "Zone": "Mid",
+        "Estado": "CUMPLE",
+        "Motivo": ""
+      }
+    ]
+  },
+  "verification": {
+    "command": ".venv/Scripts/python.exe -B scripts/verify.py",
+    "architecture": "correcta",
+    "passed": 602,
+    "seconds": 339.17,
+    "source_modified": false,
+    "real_models_connected": false
+  }
+}

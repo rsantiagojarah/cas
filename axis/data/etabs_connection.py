@@ -12,6 +12,7 @@ try:
     import comtypes
     import comtypes.client
     import pythoncom
+
     ETABS_AVAILABLE = True
 except ImportError:
     ETABS_AVAILABLE = False
@@ -20,9 +21,9 @@ except ImportError:
 _cached_connection: Optional[Tuple[Any, Any, Any]] = None
 
 
-def conectar_con_etabs() -> Optional[Tuple[Any, Any, Any]]:
+def conectar_con_etabs(*, preserve_units: bool = False) -> Optional[Tuple[Any, Any, Any]]:
     """
-    Conecta con ETABS mediante COM. Cachea la conexión para reutilizarla.
+    Conecta con ETABS mediante COM. preserve_units conserva las unidades actuales.
 
     Returns:
         Tupla (SapModel, myETABSObject, helper) o None si falla.
@@ -61,15 +62,18 @@ def conectar_con_etabs() -> Optional[Tuple[Any, Any, Any]]:
             return None
 
         SapModel = myETABSObject.SapModel
-        Tn_m_C = 12
-        SapModel.SetPresentUnits(Tn_m_C)
+        if not preserve_units:
+            SapModel.SetPresentUnits(12)
 
-        _cached_connection = (SapModel, myETABSObject, helper)
-        return _cached_connection
+        connection = (SapModel, myETABSObject, helper)
+        if not preserve_units:
+            _cached_connection = connection
+        return connection
 
     except Exception as e:
         print(f"⚠ Error inesperado en conexión: {e}")
         import traceback
+
         traceback.print_exc()
         return None
 

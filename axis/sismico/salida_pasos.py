@@ -10,11 +10,14 @@ from typing import Optional, Any
 
 import pandas as pd
 from axis.sismico.salida_analisis import (
-    _ascii_plot_sa, paso13_espectro, paso14_cortante_minima, paso15_hipotesis,
+    _ascii_plot_sa,
+    paso13_espectro,
+    paso14_cortante_minima,
+    paso15_hipotesis,
 )
 
-from axis.cli.tables import format_table
-from axis.cli.colors import heading, arrow, ok, fail, table_label, dim, bold
+from axis.presentation.tables import format_table
+from axis.presentation.colors import heading, arrow, ok, fail, table_label, dim, bold
 from axis.sismico.tables_e030 import (
     TABLA_ZONA,
     TABLA_PERFIL_DESC,

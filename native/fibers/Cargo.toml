@@ -1,0 +1,17 @@
+[package]
+name = "cas-fibers-native"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.83"
+
+[lib]
+name = "cas_fibers_native"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "=0.27.2", features = ["extension-module", "abi3-py39"] }
+rayon = "1.10"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

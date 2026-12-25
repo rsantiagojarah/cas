@@ -23,3 +23,11 @@ class InvalidInput(Exception):
     """Entrada o parámetros inválidos."""
 
     pass
+
+
+class FeatureUnavailable(InvalidInput):
+    """Una función opcional está deshabilitada, retirada o no puede cargar sus dependencias."""
+
+
+class DuplicateOperationError(ValueError):
+    """Dos implementaciones intentan registrar una misma operación."""

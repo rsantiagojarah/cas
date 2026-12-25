@@ -1,0 +1,13 @@
+---
+description: Arquitectura y reglas permanentes de CAS
+alwaysApply: true
+---
+
+- Leer y cumplir `AGENTS.md` en la raíz del repositorio.
+- La especificación vigente es `docs/architecture.md`.
+- Monolito modular Python; SOLID, DRY y KISS.
+- Máximo 250 líneas físicas por archivo; excepciones justificadas en
+  `docs/architecture-exceptions.json`.
+- Separar cálculos, casos de uso, adaptadores y presentación.
+- Mantener contratos compatibles y módulos opcionales independientes.
+- Ejecutar `python scripts/verify.py` antes de finalizar cambios funcionales.

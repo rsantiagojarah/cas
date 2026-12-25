@@ -28,6 +28,7 @@ def get_table(
     alternate_names: Optional[list[str]] = None,
     log: bool = True,
     use_cache: bool = True,
+    preserve_units: bool = False,
 ) -> Optional[pd.DataFrame]:
     """
     Obtiene una tabla de ETABS como DataFrame. Cachea el resultado para
@@ -55,7 +56,7 @@ def get_table(
         return None
 
     try:
-        resultado = conectar_con_etabs()
+        resultado = conectar_con_etabs(preserve_units=True) if preserve_units else conectar_con_etabs()
         if resultado is None:
             if log:
                 print("⚠ Error: No se pudo establecer conexión con ETABS")
@@ -72,9 +73,7 @@ def get_table(
 
         for name in names_to_try:
             try:
-                table = SapModel.DatabaseTables.GetTableForDisplayArray(
-                    name, GroupName=group_name
-                )
+                table = SapModel.DatabaseTables.GetTableForDisplayArray(name, GroupName=group_name)
                 used_name = name
                 break
             except Exception as e:
@@ -112,5 +111,6 @@ def get_table(
         if log:
             print(f"⚠ Error inesperado al leer tabla '{table_name}': {e}")
             import traceback
+
             traceback.print_exc()
         return None
