@@ -136,3 +136,10 @@ Véase [columnas-cortante.md](columnas-cortante.md).
 antes de consultar la caché y la huella incluye geometría, barras, materiales,
 precisión, versión del algoritmo y backend. No se reutilizan dictámenes estructurales.
 Los resultados y reportes públicos mantienen sus formatos. Véase [motor-rust.md](motor-rust.md).
+
+La generación `sismo 2026 estaticos generar` reutiliza el control puro de cortante mínimo.
+`sismico/estaticos_calculos.py` y `estaticos_combinaciones.py` calculan el patrón adoptado;
+`application/seismic_statics.py` coordina captura, persistencia, aplicación y análisis explícitos.
+Los adaptadores `data/seismic_*` preservan procedencia, unidades, definiciones ajenas y
+selecciones CSI. `reportes/seismic_statics.py` presenta únicamente resultados calculados.
+El comando se carga mediante el descriptor sísmico existente; véase [sismo-estaticos-2026.md](sismo-estaticos-2026.md).

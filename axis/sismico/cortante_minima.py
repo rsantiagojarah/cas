@@ -39,7 +39,7 @@ def evaluar_cortante_minima(basal_est, basal_din, tablas, ia=1.0, ip=1.0):
         if tabla is not None and {"story", "outputcase", columna}.issubset(tabla.columns):
             tabla_out = tabla[["story", "outputcase", columna]].copy()
             tabla_out.columns = ["Story", "OutputCase", columna.upper()]
-        datos = {"estado": "sin_verificar", "motivo": "Falta un cortante basal valido, distinto de cero, en Story1.",
+        datos = {"estado": "sin_verificar", "motivo": "Falta un cortante basal válido, distinto de cero, en el nivel basal.",
                  "cortante_estatico": est, "cortante_dinamico": din, "umbral": umbral,
                  "ratio": None, "cortante_minima_requerida": None, "requiere_escalar": None,
                  "factor_escala": None, "cortante_dinamico_escalado": None, "ratio_escalado": None,

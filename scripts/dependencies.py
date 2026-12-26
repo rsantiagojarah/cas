@@ -18,6 +18,8 @@ def is_calculation(module):
         or name
         in {
             "cortante_minima",
+            "estaticos_calculos",
+            "estaticos_combinaciones",
             "espectro_etabs_2026",
             "etapa2_edificio",
             "modal_analisis",

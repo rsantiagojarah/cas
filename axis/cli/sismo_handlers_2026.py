@@ -22,6 +22,11 @@ def handle_sismo_2026(args: list[str]) -> str:
     if not args:
         return _sismo_help_2026()
     sub = args[0].lower()
+    if sub == "estaticos":
+        from axis.cli.sismo_estaticos import handle_sismo_estaticos
+
+        help_requested = len(args) == 1 or args[1].lower() == "help" or any(arg in ("-h", "--help") for arg in args)
+        return handle_sismo_estaticos(args[1:], None if help_requested else _get_project_path())
     if sub == "results":
         return handle_sismo_results(args[1:])
     if sub == "separacion":
@@ -127,6 +132,10 @@ def handle_sismo_calcular(
     }
     if parametros_extra:
         parametros.update(parametros_extra)
+    if result.get("model_context"):
+        parametros["modelo_etabs"] = result["model_context"]
+    if result.get("datos_cort"):
+        parametros["cortante_minimo"] = {key: value for key, value in result["datos_cort"].items() if key != "tabla"}
     resultado += _registrar_analisis_2026(path, parametros, md_partes, salidas, edit_id)
     if save_name:
         from axis.reportes.docx_sismo import generar_docx_sismo

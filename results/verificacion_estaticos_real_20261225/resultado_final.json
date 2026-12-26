@@ -1,0 +1,56 @@
+{
+  "status": "ANALIZADO_Y_CONTRASTADO",
+  "model": {
+    "path": "c:\\users\\rsant\\desktop\\diseño_vivienda_estevan\\vivienda_estevan_e030_2026.edb"
+  },
+  "units": 1,
+  "locked": true,
+  "geometry": {
+    "points": 160,
+    "frames": 183,
+    "areas": 84
+  },
+  "target_base_tf": {
+    "X": 62.76,
+    "Y": 62.76
+  },
+  "adjustment": {
+    "X": 1.2294697486043757,
+    "Y": 1.1209669443539418
+  },
+  "generated_cases": 6,
+  "generated_combinations": 216,
+  "analysis": {
+    "status": "ANALIZADO_Y_CONTRASTADO",
+    "maximum_shear_error_tf": 1.929024399771606e-06,
+    "cases": [
+      "CAS_ES_X_E0",
+      "CAS_ES_X_EM",
+      "CAS_ES_X_EP",
+      "CAS_ES_Y_E0",
+      "CAS_ES_Y_EM",
+      "CAS_ES_Y_EP",
+      "CAS_RS_X",
+      "CAS_RS_Y",
+      "CAS_RS_Z",
+      "CM",
+      "CVT",
+      "Dead",
+      "Live",
+      "Modal",
+      "SISMOX",
+      "SISMOX+",
+      "SISMOX-",
+      "SISMOY",
+      "SISMOY+",
+      "SISMOY-",
+      "SPX",
+      "SPY"
+    ]
+  },
+  "original_spectrum_properties_preserved": true,
+  "self_weight_PP": 1,
+  "report": "c:\\users\\rsant\\desktop\\diseño_vivienda_estevan\\CAS_Muros_Estevan\\Trabajo\\Estevan\\results\\sismo_estaticos_2026\\20261225_204435_030833\\resumen.md",
+  "backup": "c:\\users\\rsant\\desktop\\diseño_vivienda_estevan\\CAS_Muros_Estevan\\Trabajo\\Estevan\\results\\sismo_estaticos_2026\\20261225_204435_030833\\vivienda_estevan_e030_2026_antes_estaticos.EDB",
+  "analysis_refreshed_after_explicit_save": true
+}

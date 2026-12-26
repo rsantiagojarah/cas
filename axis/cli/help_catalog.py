@@ -124,6 +124,7 @@ HELP_MAP = {
         "  Nuevo flujo: cas sismo 2026 <sentido> Z U perfil R Ia Ip Material\n"
         "  Exportar ETABS 2026: cas sismo 2026 <sentido> Z U perfil R Ia Ip Sa\n"
         "  Persistencia 2026: list | show [id] | delete <id> | edit <id> ... | report [nom]\n"
+        "  Estaticos: cas sismo 2026 estaticos generar | cas sismo 2026 estaticos help\n"
         "  Espectro directo: cas espectro Z U S Tp Tl Ia Ip R"
     ),
     "irregular": (

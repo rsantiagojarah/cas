@@ -20,6 +20,8 @@ def _sismo_help_2026() -> str:
         "  cas sismo 2026 rapido <sentido> Z U perfil R Material <cod_altura> <cod_planta> [nombre_guardar]\n"
         "  Ej: cas sismo 2026 rapido X 3 C S2 8 concreto rb,masa tors\n\n"
         "Irregularidades:\n"
+        "  cas sismo 2026 estaticos generar             Plan por diferencias espectrales\n"
+        "  cas sismo 2026 estaticos help                Aplicar cargas y analizar\n\n"
         "  cas sismo 2026 irregularidades               (muestra tablas de codigos)\n"
         "  cas sismo 2026 irregularidades calcular <cod_altura> <cod_planta>\n\n"
         "Separacion:\n"

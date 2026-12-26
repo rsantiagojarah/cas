@@ -20,3 +20,10 @@ def read_story_metadata(sap, length_m):
             raise ValueError("Elevación o altura ETABS inválida.")
         stories[name] = {"height_cm": height * length_m * 100, "elevation_cm": elevation * length_m * 100}
     return stories
+
+
+def lowest_story(metadata):
+    active = {name: row for name, row in metadata.items() if row["height_cm"] > 0}
+    if not active:
+        raise ValueError("No hay pisos físicos con altura positiva.")
+    return min(active, key=lambda name: active[name]["elevation_cm"])

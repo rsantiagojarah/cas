@@ -101,6 +101,8 @@ HELP_LINES = [
     "Sismo E.030:",
     "  sismo <sentido> Z U perfil R Ia Ip Material     Ej: X 3 C S2 8 1 1 concreto",
     "  sismo 2026 <sentido> Z U perfil R Ia Ip Material",
+    "  sismo 2026 estaticos generar                    Plan de fuerzas estáticas desde el espectral",
+    "  sismo 2026 estaticos help                       Aplicar en ETABS y analizar",
     "  sismo 2026 <sentido> Z U perfil R Ia Ip Sa      Exportar tabla Unicode ETABS (Periodo, Sa/g)",
     "  sismo rapido <sentido> Z U perfil R Material <cod_altura> <cod_planta>",
     "  sismo 2026 rapido <sentido> Z U perfil R Material <cod_altura> <cod_planta>",

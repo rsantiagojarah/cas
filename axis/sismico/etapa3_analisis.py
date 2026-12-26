@@ -170,9 +170,12 @@ def cortante_basal_dinamico_etabs(
     }
 
 
-def verificar_cortante_minima_etabs(log: bool = True, ia: float = 1.0, ip: float = 1.0) -> dict[str, Any]:
+def verificar_cortante_minima_etabs(log: bool = True, ia: float = 1.0, ip: float = 1.0, *, story_name="Story1") -> dict[str, Any]:
     """Calcula el factor de escala; deja sin verificar los basales ausentes o nulos."""
-    return evaluar_cortante_minima(
-        cortante_basal_paso10_etabs(log=log), cortante_basal_dinamico_etabs(log=log),
+    result = evaluar_cortante_minima(
+        cortante_basal_paso10_etabs(story_name=story_name, log=log), cortante_basal_dinamico_etabs(story_name=story_name, log=log),
         story_forces_dinamico_etabs(log=log), ia=ia, ip=ip,
     )
+    for data in result.values():
+        data["piso_basal"] = story_name
+    return result

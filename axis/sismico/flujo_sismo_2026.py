@@ -108,6 +108,8 @@ def ejecutar_analisis_sismico(
     y obtención de datos desde la fuente. Retorna un único dict con todo
     lo necesario para presentación (CLI) o reporte PDF.
     """
+    context_reader = getattr(source, "get_model_context", None)
+    context = context_reader() if context_reader else None
     z = obtener_z(zona)
     advertencias: list[str] = []
     params = obtener_parametros_sitio(perfil, zona)
@@ -142,10 +144,13 @@ def ejecutar_analisis_sismico(
         source, sentido, zona, categoria, perfil, r0, ia, ip, material, log=log
     )
     verificacion = datos["verificacion_sistema"]
+    if context_reader and context != context_reader():
+        raise InvalidInput("El modelo ETABS cambió durante el análisis sísmico.")
     if verificacion["estado"] != "compatible":
         advertencias.append("Sistema/R0 " + verificacion["estado"] + ": " + "; ".join(verificacion["motivos"]))
     return {
         **datos,
+        "model_context": context,
         "z": z,
         "u": u,
         "s_val": s_val,

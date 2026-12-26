@@ -29,6 +29,17 @@ class EtabsSource(DataSource):
     def __init__(self, materiales_muros=None):
         self.materiales_muros = materiales_muros
 
+    def get_model_context(self):
+        from axis.data.seismic_definitions import model_context
+
+        connection = conectar_con_etabs(preserve_units=True)
+        if connection is None:
+            return None
+        try:
+            return model_context(connection[0])
+        except ValueError:
+            return None
+
     def get_periodo_fundamental(self, log: bool = True) -> Optional[dict[str, Any]]:
         return periodo_fundamental_etabs(log=log)
 
@@ -50,7 +61,16 @@ class EtabsSource(DataSource):
         ip: float = 1.0,
         log: bool = True,
     ) -> Optional[dict[str, Any]]:
-        return verificar_cortante_minima_etabs(log=log, ia=ia, ip=ip)
+        from axis.data.plate_forces import CSI_UNITS, LENGTH_M
+        from axis.data.plate_stories import lowest_story, read_story_metadata
+
+        connection = conectar_con_etabs(preserve_units=True)
+        if connection is None:
+            return verificar_cortante_minima_etabs(log=log, ia=ia, ip=ip)
+        sap = connection[0]
+        length = CSI_UNITS[int(sap.GetPresentUnits())][1]
+        story = lowest_story(read_story_metadata(sap, LENGTH_M[length]))
+        return verificar_cortante_minima_etabs(log=log, ia=ia, ip=ip, story_name=story)
 
     def get_clasificacion_sistema(
         self,
