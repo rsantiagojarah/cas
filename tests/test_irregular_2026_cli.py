@@ -9,6 +9,20 @@ from axis.sismico.irregularidades_verificacion_2026 import verificar_diafragma a
 
 
 class TestIrregular2026Cli(unittest.TestCase):
+    def test_relacion_gobernante_entre_adyacentes(self) -> None:
+        from axis.sismico import irregularidades_verificacion_2026 as ver
+
+        for verificar in (ver.verificar_masa_todos, ver.verificar_geometrica_vertical_todos):
+            for valores in ([100, 160, 160, 80], [160, 160, 100, 80]):
+                with self.subTest(control=verificar.__name__, valores=valores):
+                    filas = verificar(valores)
+                    self.assertEqual(filas[1]["ratio"], 1.6)
+                    self.assertTrue(filas[1]["existe"])
+                    self.assertFalse(filas[-1]["aplica"])
+            regular = verificar([100, 120, 150, 40])[1]
+            self.assertEqual(regular["ratio"], 1.2)
+            self.assertFalse(regular["existe"])
+
     def test_help_menciona_2026(self) -> None:
         salida = handle_irregular_2026([])
         self.assertIn("E.030 2026", salida)

@@ -60,7 +60,7 @@ def verificar_masa_todos(pesos: list[float], hay_sotano: bool = False) -> list[d
             r = ps[i] / ps[i + 1]
             if r > 1.5:
                 existe = True
-            ratio = round(r, 4)
+            ratio = round(r if ratio is None else max(ratio, r), 4)
         resultados.append(
             {
                 "piso": i + 1,
@@ -113,7 +113,7 @@ def verificar_geometrica_vertical_todos(dimensiones: list[float]) -> list[dict]:
             r = ds[i] / ds[i + 1]
             if r > 1.3:
                 existe = True
-            ratio = round(r, 4)
+            ratio = round(r if ratio is None else max(ratio, r), 4)
         resultados.append(
             {
                 "piso": i + 1,
