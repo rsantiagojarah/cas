@@ -75,6 +75,15 @@ def _registrar_analisis_2026(
     return f"\n\n" + ok(f"Guardado (id: {aid})")
 
 
+def _separar_base(args):
+    if "--base" not in args:
+        return args, None
+    i = args.index("--base")
+    if args.count("--base") != 1 or i + 1 >= len(args) or not args[i+1].strip() or args[i+1].startswith("--"):
+        raise InvalidInput("Use --base <nivel de apoyo> una sola vez.")
+    return args[:i] + args[i+2:], args[i+1].strip()
+
+
 def handle_sismo_calcular(
     args: list[str],
     edit_id: str | None = None,
@@ -83,6 +92,7 @@ def handle_sismo_calcular(
     """Flujo E.030: orquestación en flujo_sismo, presentación aquí."""
     from axis.data.etabs_table_reader import clear_table_cache
 
+    args, base = _separar_base(args)
     clear_table_cache()
     if len(args) < 8:
         raise InvalidInput(
@@ -110,7 +120,7 @@ def handle_sismo_calcular(
         raise InvalidInput("Material: concreto, acero, albañileria, madera o emdl.")
     save_name = args[8].strip() if len(args) > 8 else ""
     path = _get_project_path()
-    source = EtabsSource()
+    source = EtabsSource(base=base) if base else EtabsSource()
     result = ejecutar_analisis_sismico(source, sentido, zona, categoria, perfil, r0, ia, ip, material, path, log=False)
     if abs(ia - 1.0) > 1e-6 or abs(ip - 1.0) > 1e-6:
         result.setdefault("advertencias", []).append(
@@ -120,6 +130,8 @@ def handle_sismo_calcular(
     resultado = "\n".join(salidas)
     parametros = {
         "modo": "manual",
+        "base": base,
+        "nivel_base": (result.get("cl") or {}).get("nivel_base"),
         "sentido": sentido,
         "zona": zona,
         "categoria": categoria,
@@ -161,6 +173,9 @@ def handle_sismo_rapido(args: list[str], edit_id: str | None = None) -> str:
     """
     if len(args) < 8:
         raise InvalidInput("Uso: cas sismo rapido <sentido> Z U perfil R Material <cod_altura> <cod_planta> [nombre_guardar]")
+    args, base = _separar_base(args)
+    if len(args) < 8:
+        raise InvalidInput("Faltan parametros de sismo rapido.")
     sentido, z, u, perfil, r = args[0], args[1], args[2], args[3], args[4]
     material, cod_altura, cod_planta = args[5], args[6], args[7]
     nombre = args[8] if len(args) > 8 else ""
@@ -182,6 +197,8 @@ def handle_sismo_rapido(args: list[str], edit_id: str | None = None) -> str:
     normales = [sentido, z, u, perfil, r, ia_txt, ip_txt, material]
     if nombre:
         normales.append(nombre)
+    if base:
+        normales.extend(["--base", base])
     cab = _resumen_factores(factores)
     if advertencias:
         cab += "\n\n" + "\n".join(f"ADVERTENCIA: {msg}" for msg in advertencias)

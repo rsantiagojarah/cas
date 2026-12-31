@@ -38,21 +38,31 @@ def evaluar_reparto(aportes, basal, eje, tolerancia_relativa=0.005, tolerancia_a
                  "basal": abs(basal), "columnas": abs(columnas), "muros": abs(muros),
                  "pct_columnas": pcol, "pct_muros": pmur, "error_equilibrio": error,
                  "tolerancia_equilibrio": tolerancia, "aportes": aportes, "grupos": grupos}
+    # Conservar la componente transversal en el equilibrio, pero no atribuirla al sistema en el plano.
+    planos = [a for a in aportes if a["tipo"] == "muro" and a.get("eje") in (None, eje)]
+    en_plano = sum(a["f" + eje] for a in planos)
+    porcentaje = 100 * en_plano / basal
+    resultado.update(muros_plano=abs(en_plano), pct_plano=porcentaje, transversal=(muros - en_plano) / basal * 100)
+    alb = sum(a["f" + eje] for a in planos if a["material"] == "albanileria")
     desconocidos = sum(abs(a["f" + eje]) for a in aportes if a["material"] == "desconocido")
     if desconocidos > tolerancia_absoluta:
         resultado.update(estado="pendiente", motivos=["Hay elementos resistentes con material no identificado; declare su familia."])
     elif abs(grupos.get("acero", 0)) > tolerancia_absoluta:
         resultado.update(estado="pendiente", motivos=["El subtipo sismorresistente del acero requiere verificacion especifica."])
-    elif abs(grupos.get("albanileria", 0)) > tolerancia_absoluta:
-        concreto_muros = sum(a["f" + eje] for a in aportes if a["tipo"] == "muro" and a["material"] == "concreto_armado")
+    elif not 0 <= porcentaje <= 100:
+        resultado.update(estado="pendiente", motivos=["Aporte en el plano fuera de rango."])
+    elif clasificar_porcentaje(porcentaje) != clasificar_porcentaje(pmur):
+        resultado.update(estado="pendiente", motivos=["Los aportes transversales cambian la clasificacion. Revisar el sistema."])
+    elif abs(alb) > tolerancia_absoluta:
+        concreto_muros = sum(a["f" + eje] for a in planos if a["material"] == "concreto_armado")
         if abs(concreto_muros) > tolerancia_absoluta:
             resultado.update(estado="pendiente", motivos=["Coexisten muros de concreto y albanileria en esta direccion; revisar sistema mixto."])
-        elif grupos["albanileria"] / basal >= 0.70:
+        elif alb / basal >= 0.70:
             resultado.update(sistema="albanileria", r0_max=3.0)
         else:
             resultado.update(estado="pendiente", motivos=["Reparto mixto con albanileria: la clasificacion automatica no es concluyente."])
     else:
-        resultado["sistema"] = clasificar_porcentaje(pmur)
+        resultado["sistema"] = clasificar_porcentaje(porcentaje)
         resultado["r0_max"] = {"portico": 8.0, "dual": 7.0, "muros_estructurales": 6.0}[resultado["sistema"]]
     return resultado
 

@@ -12,6 +12,7 @@ def _sismo_help_2026() -> str:
         "Analisis sismico E.030 2026 (un sentido X o Y):\n"
         "  cas sismo 2026 <sentido> Z U perfil R Ia Ip Material [nombre_guardar]\n"
         "  cas sismo 2026 <sentido> Z U perfil R Ia Ip Sa\n\n"
+        "  --base P1   Corte sobre el nivel P1 para clasificar y verificar el cortante minimo. Sin opcion usa la base inferior.\n"
         "8 parametros obligatorios: sentido=X|Y, Z=1-4, U=A-D, perfil=S0-S5, R=8|7|6|5|4|3.5|3, Ia, Ip, Material|Sa\n"
         "Opcional 9º parametro 'nombre_guardar': guarda en results/ Markdown (.md) y Word (.docx).\n\n"
         "Material: concreto|acero|albañileria|madera|emdl. Ej: cas sismo 2026 X 3 C S2 8 1 1 concreto\n"

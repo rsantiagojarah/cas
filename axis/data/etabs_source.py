@@ -26,7 +26,8 @@ from axis.sismico.sistema_estructural import clasificar_sistema_estructural_etab
 class EtabsSource(DataSource):
     """Fuente de datos que lee desde ETABS (tablas Database Tables vía COM)."""
 
-    def __init__(self, materiales_muros=None):
+    def __init__(self, materiales_muros=None, base=None):
+        self.base = base
         self.materiales_muros = materiales_muros
 
     def get_model_context(self):
@@ -61,15 +62,15 @@ class EtabsSource(DataSource):
         ip: float = 1.0,
         log: bool = True,
     ) -> Optional[dict[str, Any]]:
-        from axis.data.plate_forces import CSI_UNITS, LENGTH_M
-        from axis.data.plate_stories import lowest_story, read_story_metadata
+        from axis.data.etabs_base import nivel_base, minimo_reacciones
 
         connection = conectar_con_etabs(preserve_units=True)
         if connection is None:
             return verificar_cortante_minima_etabs(log=log, ia=ia, ip=ip)
         sap = connection[0]
-        length = CSI_UNITS[int(sap.GetPresentUnits())][1]
-        story = lowest_story(read_story_metadata(sap, LENGTH_M[length]))
+        nivel, _, story, global_ = nivel_base(sap, self.base)
+        if global_ and hasattr(sap.DatabaseTables, "GetAllTables"):
+            return minimo_reacciones(ia, ip, nivel)
         return verificar_cortante_minima_etabs(log=log, ia=ia, ip=ip, story_name=story)
 
     def get_clasificacion_sistema(
@@ -82,6 +83,7 @@ class EtabsSource(DataSource):
             cortante_basal_x=cortante_basal_x,
             cortante_basal_y=cortante_basal_y,
             materiales_muros=self.materiales_muros,
+            story_cortante=self.base,
             log=log,
         )
 

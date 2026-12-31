@@ -48,15 +48,16 @@ def fuerzas_columnas(tabla, barras, caso, cota, tolerancia):
         if longitud <= tolerancia or abs(i[2] - j[2]) <= tolerancia:
             raise ValueError(f"Barra {nombre}: geometria no valida para el corte.")
         extremo_i = i[2] < j[2]
-        if abs(min(i[2], j[2]) - cota) > tolerancia:
-            raise ValueError(f"Barra {nombre}: extremo inferior fuera del corte.")
+        if not min(i[2], j[2]) <= cota + tolerancia < max(i[2], j[2]):
+            raise ValueError(f"Barra {nombre}: fuera del corte.")
+        estacion = longitud * (cota - i[2]) / (j[2] - i[2])
         estaciones = pd.to_numeric(df.station, errors="coerce")
         seleccion = df.uniquename.astype(str).eq(str(nombre)) & np.isclose(
-            estaciones, 0.0 if extremo_i else longitud, atol=tolerancia, rtol=0
+            estaciones, estacion, atol=tolerancia, rtol=0
         )
         filas = df[seleccion]
         if len(filas) != 1:
-            raise ValueError(f"Barra {nombre}: se esperaba una fila en el extremo inferior; hay {len(filas)}.")
+            raise ValueError(f"Barra {nombre}: se esperaba una fila en el corte; hay {len(filas)}.")
         fila = filas.iloc[0]
         fuerza = transformar_fuerza(barra["matrix"], [fila.p, fila.v2, fila.v3])
         # Accion del elemento sobre el lado inferior del corte: -I, +J.
@@ -81,12 +82,21 @@ def fuerzas_muros(tabla, muros, nudos, caso, cota, tolerancia):
             if punto not in nudos:
                 raise ValueError(f"Nudo {punto}: faltan coordenadas o ejes locales.")
             alturas.append(nudos[punto]["z"])
-        filas = filas[np.isclose(alturas, cota, atol=tolerancia, rtol=0)]
+        filas["z"] = alturas
+        minimas = filas.groupby("shellelm").z.transform("min")
+        maximas = filas.groupby("shellelm").z.transform("max")
+        atraviesa = (minimas <= cota + tolerancia) & (maximas > cota + tolerancia)
+        if (atraviesa & (minimas < cota - tolerancia)).any():
+            raise ValueError(f"Muro {nombre}: dividir la malla en el plano de corte.")
+        if (maximas > cota + tolerancia).any():
+            filas = filas[atraviesa & np.isclose(alturas, cota, atol=tolerancia, rtol=0)]
+        else:
+            filas = filas[np.isclose(alturas, cota, atol=tolerancia, rtol=0)]
         if filas.empty or filas.duplicated(["shellelm", "joint"]).any():
             raise ValueError(f"Muro {nombre}: corte nodal ausente o duplicado.")
         total = np.zeros(3)
         for fila in filas.itertuples():
             total += transformar_fuerza(nudos[str(fila.joint)]["matrix"], [fila.f1, fila.f2, fila.f3])
-        resultados.append({"elemento": str(nombre), "tipo": "muro", "material": muro["material"],
+        resultados.append({"elemento": str(nombre), "tipo": "muro", "material": muro["material"], "eje": muro.get("eje"),
                            "fx": float(total[0]), "fy": float(total[1])})
     return resultados

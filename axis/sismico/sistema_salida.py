@@ -8,7 +8,9 @@ def paso15_sistema(clasificacion, sentido, verificacion=None):
     eje = sentido.lower()
     datos = (clasificacion or {}).get("direcciones", {}).get(eje, {})
     salida = heading(f"15 - Revision del sistema estructural (sentido {sentido})\n")
-    salida += f"Caso: {datos.get('caso', 'sin verificar')} | Piso: {datos.get('story', 'sin verificar')}\n"
+    salida += f"Caso: {datos.get('caso', 'sin verificar')} | Referencia de corte: {datos.get('story', 'sin verificar')}\n"
+    if clasificacion and clasificacion.get("nivel_base"):
+        salida += f"Base sismica: {clasificacion['nivel_base']} | Cota: {clasificacion['cota']:g} m\n"
     if "pct_columnas" in datos:
         filas = [
             {"Elemento": nombre, "Cortante (tonf)": round(datos[clave], 4), "% del basal": pct}
@@ -19,6 +21,9 @@ def paso15_sistema(clasificacion, sentido, verificacion=None):
             )
         ]
         salida += format_table(filas) + "\n"
+        if "pct_plano" in datos:
+            salida += f"Muros en el plano: {datos['muros_plano']:.4f} tonf ({datos['pct_plano']:.2f} % del basal)\n"
+            salida += f"Muros transversales: {datos['transversal']:.2f} % del basal (solo equilibrio)\n"
         salida += f"Error de equilibrio: {datos['error_equilibrio']:.6g} tonf\n"
     salida += f"Estado: {datos.get('estado', 'pendiente')}\n"
     if datos.get("sistema"):

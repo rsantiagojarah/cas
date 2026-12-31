@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from axis.data.etabs_base import nivel_base, reacciones_base
 from axis.data.etabs_connection import conectar_con_etabs
 from axis.data.etabs_table_reader import get_table
 from axis.sismico.sistema_fuerzas import normalizar
@@ -31,7 +32,7 @@ def matriz_nudo(sap, nombre):
 
 
 def leer_datos_sistema(story=None, log=False, materiales_muros=None):
-    conexion = conectar_con_etabs()
+    conexion = conectar_con_etabs(preserve_units=True)
     if conexion is None:
         raise ValueError("No se pudo conectar con ETABS.")
     sap = conexion[0]
@@ -47,28 +48,32 @@ def leer_datos_sistema(story=None, log=False, materiales_muros=None):
 
 def _leer(sap, story, log, materiales_muros):
     def tabla(nombre, columnas):
-        return normalizar(get_table(nombre, log=log, use_cache=False), columnas)
+        return normalizar(get_table(nombre, log=log, use_cache=False, preserve_units=True), columnas)
+
+    catalogo = _salida(sap.DatabaseTables.GetAllTables(), "catalogo de tablas")
+    vacias = dict(zip(catalogo[1], catalogo[4]))
+
+    def conectividad(nombre, campos):
+        if vacias.get(nombre):
+            import pandas as pd
+            return pd.DataFrame(columns=campos)
+        return tabla(nombre, campos)
 
     puntos = tabla("Point Object Connectivity", ("uniquename", "x", "y", "z"))
     puntos = {str(r.uniquename): [float(r.x), float(r.y), float(r.z)] for r in puntos.itertuples()}
-    columnas = tabla("Column Object Connectivity", ("uniquename", "story", "uniquepti", "uniqueptj"))
-    paredes = tabla("Wall Object Connectivity", ("uniquename", "story", "uniquept1", "uniquept2", "uniquept3", "uniquept4"))
-    objetos = []
-    for r in columnas.itertuples():
-        objetos.append((str(r.story), min(puntos[str(r.uniquepti)][2], puntos[str(r.uniqueptj)][2])))
-    for r in paredes.itertuples():
-        objetos.append((str(r.story), min(puntos[str(getattr(r, f"uniquept{k}"))][2] for k in range(1, 5))))
-    if story is not None:
-        objetos = [r for r in objetos if r[0].strip().casefold() == story.strip().casefold()]
-    if not objetos:
-        raise ValueError("No hay elementos verticales para identificar el nivel de corte.")
-    cota = min(r[1] for r in objetos)
-    candidatos = {s for s, z in objetos if abs(z - cota) < 1e-6}
-    if len(candidatos) != 1:
-        raise ValueError("Nivel basal ambiguo: indique el piso de corte.")
-    story = candidatos.pop()
-    columnas = columnas[columnas.story.astype(str).eq(story)]
-    paredes = paredes[paredes.story.astype(str).eq(story)]
+    columnas = conectividad("Column Object Connectivity", ("uniquename", "story", "uniquepti", "uniqueptj"))
+    paredes = conectividad("Wall Object Connectivity", ("uniquename", "story", "uniquept1", "uniquept2", "uniquept3", "uniquept4"))
+    nivel, cota, superior, global_ = nivel_base(sap, story)
+
+    def cruza(ids):
+        zs = [puntos[str(i)][2] for i in ids]
+        return min(zs) <= cota + 1e-6 < max(zs)
+
+    columnas = columnas.loc[[cruza([r.uniquepti, r.uniqueptj]) for r in columnas.itertuples()]]
+    paredes = paredes.loc[[cruza([r.uniquept1, r.uniquept2, r.uniquept3, r.uniquept4]) for r in paredes.itertuples()]]
+    if columnas.empty and paredes.empty:
+        raise ValueError("No hay elementos verticales sobre la base elegida.")
+    story = "Base Reactions" if global_ else superior
     materiales = {}
 
     def material(nombre):
@@ -90,14 +95,17 @@ def _leer(sap, story, log, materiales_muros):
         nombre = str(r.uniquename)
         seccion = _salida(sap.FrameObj.GetSection(nombre), f"seccion {nombre}")[0]
         mat = _salida(sap.PropFrame.GetMaterial(seccion), f"material de {seccion}")[0]
-        override = _salida(sap.FrameObj.GetMaterialOverwrite(nombre), f"sobrescritura de material {nombre}")[0]
+        override = None
+        if not vacias.get("Frame Assignments - Material Overwrites"):
+            override = _salida(sap.FrameObj.GetMaterialOverwrite(nombre), f"sobrescritura de material {nombre}")[0]
         if override and str(override).casefold() not in ("default", "none"):
             mat = override
         barras[nombre] = {"i": puntos[str(r.uniquepti)], "j": puntos[str(r.uniqueptj)],
                           "matrix": _salida(sap.FrameObj.GetTransformationMatrix(nombre), f"ejes {nombre}")[0],
                           "material": material(mat)}
-    asignaciones = tabla("Area Assignments - Section Properties", ("uniquename", "sectprop"))
-    asignaciones = asignaciones.set_index("uniquename").sectprop.to_dict()
+    if not paredes.empty:
+        asignaciones = tabla("Area Assignments - Section Properties", ("uniquename", "sectprop"))
+        asignaciones = asignaciones.set_index("uniquename").sectprop.to_dict()
     muros = {}
     for r in paredes.itertuples():
         nombre = str(r.uniquename)
@@ -106,7 +114,10 @@ def _leer(sap, story, log, materiales_muros):
         override = _salida(sap.AreaObj.GetMaterialOverwrite(nombre), f"sobrescritura de material {nombre}")[0]
         if override and str(override).casefold() not in ("default", "none"):
             mat = override
-        muros[nombre] = {"material": material(mat), "nombre_material": mat}
+        coords = np.array([puntos[str(i)] for i in (r.uniquept1, r.uniquept2, r.uniquept3, r.uniquept4)])
+        dx, dy = np.ptp(coords[:, :2], axis=0)
+        eje = "x" if dy < 1e-6 else "y" if dx < 1e-6 else None
+        muros[nombre] = {"material": material(mat), "nombre_material": mat, "eje": eje}
     fuerzas_muros = tabla("Element Joint Forces - Shells", ("uniquename", "outputcase", "joint")) if muros else None
     nudos = {}
     if muros:
@@ -120,8 +131,8 @@ def _leer(sap, story, log, materiales_muros):
             if abs(alturas[nombre] - cota) < 1e-6:
                 matriz = matriz_nudo(sap, nombre)
             nudos[nombre] = {"z": alturas[nombre], "matrix": matriz}
-    return {"story": story, "cota": cota, "tolerancia_z": 1e-6, "barras": barras, "muros": muros,
+    return {"story": story, "nivel_base": nivel, "cota": cota, "tolerancia_z": 1e-6, "barras": barras, "muros": muros,
             "nudos": nudos, "materiales": materiales,
             "columnas": tabla("Element Forces - Columns", ("uniquename", "outputcase")) if barras else None,
             "fuerzas_muros": fuerzas_muros,
-            "story_forces": tabla("Story Forces", ("story", "outputcase", "location", "vx", "vy"))}
+            "story_forces": reacciones_base() if global_ else tabla("Story Forces", ("story", "outputcase", "location", "vx", "vy"))}

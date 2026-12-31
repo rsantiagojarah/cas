@@ -6,7 +6,7 @@ from axis.sismico.sistema_clasificacion import evaluar_reparto, clasificar_porce
 
 
 def clasificar_datos_sistema(datos, basales=None):
-    resultado = {"direcciones": {}, "story": datos["story"], "cota": datos["cota"],
+    resultado = {"nivel_base": datos.get("nivel_base"), "direcciones": {}, "story": datos["story"], "cota": datos["cota"],
                  "materiales": datos.get("materiales", {}), "unidad_fuerza": "tonf"}
     for eje, caso in (("x", "SISMOX"), ("y", "SISMOY")):
         try:
