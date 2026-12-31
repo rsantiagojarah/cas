@@ -7,3 +7,8 @@ native/**/target/
 *.pyd
 *.whl
 .surface-cache/
+
+# Salidas locales de CAS y ensayos de desarrollo
+/results/
+/test_cort_flow/results/
+/tmp/
