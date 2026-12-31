@@ -7,6 +7,8 @@ from axis.cli.tables import format_table
 from axis.sismico.irregularidades_persistencia import guardar_analisis, actualizar_analisis
 from axis.sismico.irregularidades_etabs import obtener_rigidez_cortante_etabs
 from axis.cli.irregular_context import _V, _cmd, _current_config, _extraer_sentido, _get_project_path, _parse_float, _store
+from axis.cli.irregular_areas import resistencia_por_areas
+from axis.cli.irregular_context import CFG_2026
 from axis.cli.irregular_input import _no_aplica_generico
 
 
@@ -73,6 +75,8 @@ def _cmd_resistencia(args: list[str], edit_id: str | None = None) -> str:
     if len(resto) == 1 and resto[0].lower() in ("no-aplica", "no_aplica"):
         return _no_aplica_generico("resistencia", sentido, "Ia", 1.0, edit_id)
     if len(resto) == 1 and resto[0].lower() == "etabs":
+        if _current_config() is CFG_2026:
+            return resistencia_por_areas(_get_project_path(), sentido, edit_id, _store())
         datos_etabs = obtener_rigidez_cortante_etabs(sentido)
         if datos_etabs is None or not datos_etabs.get("vs"):
             raise InvalidInput("No se pudieron obtener cortantes desde ETABS (Story Stiffness/Forces).")

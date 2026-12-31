@@ -21,6 +21,8 @@ def _irregular_help() -> str:
         + f"Altura ({ta}):\n"
         + f"  {p} rigidez X|Y no-aplica | etabs | k1 k2 k3 ... kn\n"
         + f"  {p} resistencia X|Y no-aplica | etabs | V1 V2 V3 ... Vn\n"
+        + ("    ETABS compara areas por material (preliminar, sin Ia). V1...Vn son capacidades desde la base.\n"
+           if _current_config() is CFG_2026 else "")
         + f"  {p} masa X|Y [sotano|no-sotano] no-aplica | etabs | P1 P2 ...\n"
         + f"  {p} geometrica-vertical X|Y no-aplica | D1 D2 D3 ... Dn\n"
         + f"  {p} discontinuidad no-aplica | L1 d1 L2 d2 ...\n\n"

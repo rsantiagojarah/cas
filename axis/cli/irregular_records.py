@@ -18,7 +18,8 @@ def _cmd_list(args: list[str]) -> str:
     if not items:
         return "No hay analisis guardados."
     filas = [
-        {"ID": a["id"], "Tipo": a["tipo"], "Sentido": a["sentido"], "Factor": a["factor"], "Fecha": a.get("timestamp", "")[:19]}
+        {"ID": a["id"], "Tipo": a["tipo"], "Sentido": a["sentido"], "Factor": a["factor"] if a["factor"] is not None else "Pendiente",
+         "Fecha": a.get("timestamp", "")[:19]}
         for a in items
     ]
     return heading("Analisis de irregularidades guardados\n") + format_table(filas)
@@ -35,6 +36,10 @@ def _cmd_show(args: list[str]) -> str:
     a = obtener_analisis(path, aid, store_name=_store())
     if not a:
         return f"Analisis '{aid}' no encontrado."
+    if a.get("factor") is None:
+        meta = a["metadata"]
+        return "\n".join(["Areas preliminares. Ia pendiente.", meta["modelo"],
+                          format_table(a["filas"], decimal_places=4), *meta["avisos"]])
     lineas = [
         heading(f"Analisis {a['id']} - {a['tipo']} sentido {a['sentido']}\n"),
         f"Factor {a.get('factor_tipo', 'Ia')}: {a['factor']}",

@@ -87,11 +87,12 @@ def _cmd_report(args: list[str]) -> str:
     salidas = [heading(f"{titulo_rep}\n") + dim("=" * 50) + "\n"]
     md_partes = [f"# {titulo_rep}\n"]
 
+    pendientes = [a for a in analisis if a.get("factor") is None]
     resumen = [
         {
             "Tipo": a.get("tipo", ""),
             "Sentido": "-" if a.get("tipo") in TIPOS_SIN_SENTIDO else a.get("sentido", ""),
-            "Factor": f"{a.get('factor_tipo', '')}={a.get('factor', 1.0)}",
+            "Factor": "Ia pendiente" if a in pendientes else f"{a.get('factor_tipo', '')}={a.get('factor', 1.0)}",
             "ID": a.get("id", ""),
             "Fecha": str(a.get("timestamp", ""))[:19],
         }
@@ -109,20 +110,25 @@ def _cmd_report(args: list[str]) -> str:
         filas = a.get("filas", [])
         titulo_bloque = f"{tipo}\n" if a.get("tipo") in TIPOS_SIN_SENTIDO else f"{tipo} - Sentido {sentido}\n"
         bloque = heading(titulo_bloque) + arrow(f"Factor {factor_tipo}: ") + str(factor) + "\n\n" + format_table(filas, decimal_places=1)
+        if a in pendientes:
+            meta = a["metadata"]
+            bloque = "\n".join([titulo_bloque, "Areas preliminares. Ia pendiente.", meta["modelo"],
+                                 format_table(filas, decimal_places=4), *meta["avisos"]])
         salidas.append(sep + bloque)
         md_partes.append(_paso_a_markdown(bloque))
 
-    factores_ia = [float(a.get("factor", 1.0)) for a in analisis if a.get("factor_tipo") == "Ia"]
+    factores_ia = [float(a.get("factor", 1.0)) for a in analisis if a.get("factor_tipo") == "Ia" and a not in pendientes]
     factores_ip = [float(a.get("factor", 1.0)) for a in analisis if a.get("factor_tipo") == "Ip"]
     ia_rep = min(factores_ia) if factores_ia else 1.0
     ip_rep = min(factores_ip) if factores_ip else 1.0
     bloque_fact = heading("Factores de irregularidad consolidados\n") + format_table(
-        [{"Factor": "Ia (altura)", "Valor": ia_rep}, {"Factor": "Ip (planta)", "Valor": ip_rep}],
+        [{"Factor": "Ia (altura)", "Valor": "Pendiente" if pendientes else ia_rep},
+         {"Factor": "Ip (planta)", "Valor": "Pendiente" if pendientes and not factores_ip else ip_rep}],
         decimal_places=2,
     )
     salidas.append(sep + bloque_fact)
     md_partes.append(_paso_a_markdown(bloque_fact))
-    if _current_config() is CFG_2026:
+    if _current_config() is CFG_2026 and not pendientes:
         bloque_sig = dim(
             f"Siguiente paso: cas sismo 2026 irregularidades calcular <cod_alt> <cod_planta>\n"
             f"  o cas sismo 2026 rapido <sentido> Z U perfil R Material <cod_alt> <cod_planta>\n"
